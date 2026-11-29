@@ -508,7 +508,7 @@ function goToSelectedJobDetail() {
       id="execution"
       ref="executionEl"
       data-theme="dark"
-      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-4 py-20 sm:px-6 md:py-32 lg:px-8 xl:px-12"
+      class="relative min-h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-4 py-20 sm:px-6 md:py-32 lg:px-8 xl:px-12"
     >
       <!-- degrade fond, effet deep ambient -->
       <div
@@ -821,7 +821,7 @@ function goToSelectedJobDetail() {
       id="parlons-ia"
       ref="parlonsIaEl"
       data-theme="dark"
-      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center pt-24 pb-6 sm:py-20"
+      class="relative min-h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center pt-24 pb-6 sm:pt-28 sm:pb-20"
     >
       <!-- halo central derriere la grille de cartes -->
       <div
@@ -959,7 +959,7 @@ function goToSelectedJobDetail() {
       id="offres"
       ref="jobsEl"
       data-theme="light"
-      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center px-8 pt-24 pb-6 text-center sm:py-24 md:py-32 lg:px-24"
+      class="relative min-h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center px-8 pt-24 pb-6 text-center sm:py-24 md:py-32 lg:px-24"
     >
       <!-- en tete, fondu vers le haut -->
       <div
@@ -986,13 +986,13 @@ function goToSelectedJobDetail() {
       <!-- defilement horizontal offres -->
       <div
         v-if="dataJobs.length > 0"
-        class="mx-auto mt-4 flex w-full max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto pb-4 hide-scrollbar sm:mt-10 md:grid md:grid-cols-3 md:gap-12 md:overflow-visible md:pb-0"
+        class="mx-auto mt-4 flex w-full max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto pb-4 hide-scrollbar sm:mt-10 lg:grid lg:grid-cols-3 lg:gap-12 lg:overflow-visible lg:pb-0"
       >
         <!-- cache ombre mobile -->
         <div
           v-for="(job, index) in dataJobs"
           :key="index"
-          class="relative flex w-[85vw] min-h-[260px] shrink-0 cursor-pointer snap-center flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none md:w-auto md:min-h-[400px] md:p-12 md:shadow-2xl"
+          class="relative flex w-[85vw] min-h-[260px] shrink-0 cursor-pointer snap-center flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none lg:w-auto lg:min-h-[400px] lg:p-12 lg:shadow-2xl"
           :style="{ transitionDelay: isJobsVisible ? `${index * 150}ms` : '0ms' }"
           :class="
             isJobsVisible

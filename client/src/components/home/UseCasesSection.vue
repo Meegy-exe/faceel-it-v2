@@ -64,7 +64,7 @@ const CASE_STUDIES: CaseStudy[] = [
     id="realisations"
     ref="realisationsEl"
     data-theme="light"
-    class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center py-10 sm:py-20"
+    class="relative min-h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center pt-24 pb-10 sm:pt-28 sm:pb-20"
   >
     <!-- en tete, fondu vers le haut -->
     <div
@@ -84,7 +84,7 @@ const CASE_STUDIES: CaseStudy[] = [
     </div>
 
     <div
-      class="mx-auto mt-6 grid w-full max-w-6xl grid-cols-1 gap-4 px-4 sm:mt-10 sm:gap-6 md:grid-cols-2 lg:gap-8"
+      class="mx-auto mt-6 grid w-full max-w-6xl grid-cols-1 gap-4 px-4 sm:mt-10 sm:gap-6 sm:grid-cols-2 lg:gap-8"
     >
       <!-- `study.to` : cas client réel documenté par sa propre page (ex.
              Boulanger) la carte entière devient un lien ; absent pour les

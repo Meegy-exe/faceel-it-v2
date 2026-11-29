@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ref, computed, watch, useTemplateRef } from 'vue'
+import { ref, computed, watch, useTemplateRef, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import TheFooter from '@/components/layout/TheFooter.vue'
+import { OFFERS, type JobOffer } from '@/data/jobOffers'
 import { scrollRevealClass, useScrollReveal } from '@/composables/useScrollReveal'
 import { useSeo } from '@/composables/useSeo'
 
@@ -9,9 +10,8 @@ useSeo({
   title: 'Consulter nos offres',
   description:
     // seo local
-    "Offres d'emploi IT de Faceel-IT, ESN à Wasquehal : CDI, CDD et stages dans les métiers du " +
-    'numérique en métropole lilloise et Hauts-de-France. Consultants SAP, Data Engineers, ' +
-    'Architectes, Développeurs - trouvez votre mission.',
+    "Offres d'emploi IT de Faceel-IT, ESN à Wasquehal : IA Engineer et Data Engineer en CDI " +
+    'dans la métropole lilloise. Rejoignez la Business Unit Data & IA.',
 })
 
 const router = useRouter()
@@ -29,236 +29,33 @@ function goToSelectedOfferDetail() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Données mock  à remplacer par un appel API une fois le back disponible.   */
-/* -------------------------------------------------------------------------- */
-
-interface JobOffer {
-  id: number
-  title: string
-  location: string
-  category: string
-  contract: 'CDI' | 'CDD' | 'Stage' | 'Alternance'
-  level: string
-  metier: string
-  description: string
-  date: string
-  /** Technologies citées par l'offre  vide pour les postes sans stack
-   *  technique propre (conseil, architecture SI, Scrum Master…). */
-  stack: string[]
-}
-
-const OFFERS: JobOffer[] = [
-  {
-    id: 1,
-    title: 'Data Engineer (H/F)',
-    location: 'Lille',
-    category: 'Data',
-    contract: 'CDI',
-    level: '3 à 5 ans',
-    metier: 'Data et intelligence artificielle',
-    date: 'Publié il y a 9 mois',
-    description:
-      "Pour un client dans le secteur du retail, vous rejoindrez une équipe en charge de la mise en place et de l'optimisation des pipelines de données. Vous développerez et maintiendrez des flux fiables, structurerez les architectures data et assurerez l'intégrité et la qualité des informations utilisées par les équipes business et analytics, dans un environnement Agile et orienté performance.",
-    stack: ['Python', 'SQL', 'Airflow'],
-  },
-  {
-    id: 2,
-    title: 'Consultante / Consultant fonctionnel - Expert S4HANA SAP SD',
-    location: 'Lille, Toulouse, Paris',
-    category: 'Solutions SaaS',
-    contract: 'CDI',
-    level: 'Plus de 10 ans',
-    metier: 'Business Analyst',
-    date: 'Publié il y a 3 mois',
-    description:
-      "Vous intégrerez une équipe projet pour accompagner la transformation SAP S/4HANA de nos clients industriels. Vous serez en charge de l'analyse des besoins fonctionnels, de la conception des solutions et de la conduite du changement auprès des équipes métier.",
-    stack: ['SAP S/4HANA', 'SAP SD'],
-  },
-  {
-    id: 3,
-    title: 'Architecte solutions - Microsoft Azure',
-    location: 'Lyon, Remote',
-    category: 'Cloud & Infrastructure',
-    contract: 'CDI',
-    level: '6 à 10 ans',
-    metier: 'Architecture',
-    date: 'Publié il y a 2 semaines',
-    description:
-      "Vous interviendrez en tant qu'Architecte Cloud principal sur des projets de migration et de modernisation d'infrastructures vers Microsoft Azure. Vous définirez les architectures cibles, accompagnerez les équipes techniques et assurerez la conformité des solutions déployées.",
-    stack: ['Microsoft Azure'],
-  },
-  {
-    id: 4,
-    title: 'Business Analyst - Transformation digitale retail',
-    location: 'Lille',
-    category: 'Conseil',
-    contract: 'CDD',
-    level: '0 à 2 ans',
-    metier: 'Business Analyst',
-    date: 'Publié il y a 1 mois',
-    description:
-      "Dans le cadre d'un programme de transformation digitale pour un acteur majeur du retail, vous contribuerez à la définition des besoins fonctionnels, à la rédaction des spécifications et au pilotage des recettes utilisateurs. Bonne maîtrise des méthodes Agile requise.",
-    stack: [],
-  },
-  {
-    id: 5,
-    title: 'Développeur fullstack - React / Node.js',
-    location: 'Toulouse',
-    category: 'Développement',
-    contract: 'CDI',
-    level: '3 à 5 ans',
-    metier: 'Développement',
-    date: 'Publié il y a 5 mois',
-    description:
-      "Vous rejoindrez une squad produit pour développer et maintenir des applications web en React et Node.js. Vous participerez aux cérémonies Agile, contribuerez aux revues de code et serez acteur de l'amélioration continue des pratiques d'ingénierie au sein de l'équipe.",
-    stack: ['React', 'Node.js'],
-  },
-  {
-    id: 6,
-    title: 'Stage - Data Scientist junior IA générative',
-    location: 'Paris',
-    category: 'Data & IA',
-    contract: 'Stage',
-    level: '0 à 2 ans',
-    metier: 'Data et intelligence artificielle',
-    date: 'Publié il y a 1 semaine',
-    description:
-      "Dans le cadre d'un stage de fin d'études, vous travaillerez sur des cas d'usage d'intelligence artificielle générative. Vous participerez à la conception de pipelines de traitement de données et à l'évaluation de modèles de langage dans un environnement orienté recherche appliquée.",
-    stack: ['Python'],
-  },
-  {
-    id: 7,
-    title: 'Développeur Android (H/F)',
-    location: 'Lille',
-    category: 'Digital',
-    contract: 'CDI',
-    level: '3 à 5 ans',
-    metier: 'Développeur',
-    date: 'Publié il y a 2 mois',
-    description:
-      'Vous rejoindrez une équipe mobile pour concevoir et maintenir des applications Android natives (Kotlin) à forte volumétrie. Vous travaillerez en étroite collaboration avec les équipes design et backend dans un cycle Agile.',
-    stack: ['Android', 'Kotlin'],
-  },
-  {
-    id: 8,
-    title: 'Développeur(se) Fullstack Vue / Node.js',
-    location: 'Wasquehal',
-    category: 'Digital',
-    contract: 'CDI',
-    level: '0 à 2 ans',
-    metier: 'Développeur',
-    date: 'Publié il y a 3 semaines',
-    description:
-      "Vous interviendrez sur l'ensemble de la chaîne applicative (Vue 3, Node.js) d'une plateforme métier interne. Vous participerez aux choix d'architecture frontend et à la mise en place de bonnes pratiques de test.",
-    stack: ['Vue.js', 'Node.js'],
-  },
-  {
-    id: 9,
-    title: 'Ingénieur DevOps (H/F)',
-    location: 'Métropole Lilloise',
-    category: 'Cloud & Infrastructure',
-    contract: 'CDI',
-    level: '6 à 10 ans',
-    metier: 'Architecte d’Entreprise',
-    date: 'Publié il y a 1 mois',
-    description:
-      "Vous industrialisez les pipelines CI/CD et l'infrastructure cloud de nos clients (conteneurisation, supervision, sécurité). Vous accompagnez les équipes de développement vers une démarche DevOps mature.",
-    stack: ['Docker', 'CI/CD'],
-  },
-  {
-    id: 10,
-    title: 'Tech Lead Java (H/F)',
-    location: 'Lille',
-    category: 'Digital',
-    contract: 'CDI',
-    level: 'Plus de 10 ans',
-    metier: 'Développeur',
-    date: 'Publié il y a 4 mois',
-    description:
-      "Vous encadrez techniquement une équipe de développeurs Java/Spring sur un projet métier critique. Vous garantissez la qualité du code, les choix d'architecture et la montée en compétence de l'équipe.",
-    stack: ['Java', 'Spring'],
-  },
-  {
-    id: 11,
-    title: 'Data Analyst (H/F)',
-    location: 'Wasquehal',
-    category: 'Data & IA',
-    contract: 'CDI',
-    level: '0 à 2 ans',
-    metier: 'Data Analyst',
-    date: 'Publié il y a 2 semaines',
-    description:
-      'Vous produisez des tableaux de bord et analyses pour accompagner la prise de décision de nos clients. Vous travaillez sur des outils de BI (Power BI) et participez à la fiabilisation des données sources.',
-    stack: ['Power BI', 'SQL'],
-  },
-  {
-    id: 12,
-    title: 'Alternance - Développeur Fullstack',
-    location: 'Lille',
-    category: 'Digital',
-    contract: 'Alternance',
-    level: '0 à 2 ans',
-    metier: 'Développeur',
-    date: 'Publié il y a 1 semaine',
-    description:
-      'En alternance, vous contribuez au développement de fonctionnalités sur une application web Vue/Node.js, encadré par un développeur senior. Formation Bac+4/5 en informatique requise.',
-    stack: ['Vue.js', 'Node.js'],
-  },
-  {
-    id: 13,
-    title: 'Scrum Master / Transformation Agile',
-    location: 'Métropole Lilloise',
-    category: 'Conseil',
-    contract: 'CDI',
-    level: '3 à 5 ans',
-    metier: 'Transformation manager',
-    date: 'Publié il y a 6 mois',
-    description:
-      "Vous accompagnez plusieurs équipes produit dans l'adoption et l'amélioration continue des pratiques Agile. Vous facilitez les rituels Scrum et diffusez une culture d'amélioration continue.",
-    stack: [],
-  },
-  {
-    id: 14,
-    title: 'Responsable Applicatif PLM (H/F)',
-    location: 'Wasquehal',
-    category: 'Digital',
-    contract: 'CDI',
-    level: '6 à 10 ans',
-    metier: 'Responsable d’Application',
-    date: 'Publié il y a 5 mois',
-    description:
-      "Vous pilotez le maintien en conditions opérationnelles et les évolutions d'une application PLM métier. Vous coordonnez les équipes techniques et les utilisateurs clés côté client.",
-    stack: ['PLM'],
-  },
-  {
-    id: 15,
-    title: "Architecte d'Entreprise",
-    location: 'Lille',
-    category: 'Digital',
-    contract: 'CDI',
-    level: 'Plus de 10 ans',
-    metier: 'Architecte d’Entreprise',
-    date: 'Publié il y a 2 mois',
-    description:
-      "Vous définissez la cible d'architecture SI de nos clients grands comptes, en cohérence avec leur stratégie métier. Vous cadrez les projets de transformation et en garantissez la cohérence technique globale.",
-    stack: [],
-  },
-]
-
-/* -------------------------------------------------------------------------- */
 /* Filtres                                                                     */
 /* -------------------------------------------------------------------------- */
 
-const LEVELS = ['0 à 2 ans', '3 à 5 ans', '6 à 10 ans', 'Plus de 10 ans']
+// Catalogue complet, volontairement independant des offres en ligne : un
+// filtre peut afficher "0 offre" (message de reinitialisation plus bas) sans
+// que l'option disparaisse. L'union avec les offres evite qu'une future offre
+// soit introuvable si on oublie de l'ajouter ici.
+const LEVELS = [...new Set(['Junior', 'Confirmé', 'Senior', ...OFFERS.flatMap((o) => o.levelTags)])]
 const METIERS = [
-  'Responsable d’Application',
-  'Architecte d’Entreprise',
-  'Développeur',
-  'Transformation manager',
-  'Business Analyst',
-  'Responsable d’applications',
-  'Data Engineer',
-  'Data Analyst',
+  ...new Set([
+    // Data & IA
+    'Data Engineer',
+    'Data Analyst',
+    'Data Scientist',
+    'IA Engineer',
+    // Digital
+    'Développeur',
+    'Architecte d’Entreprise',
+    'Responsable d’Application',
+    // Product
+    'Product Owner',
+    'Product Manager',
+    'UX/UI Designer',
+    'Business Analyst',
+    'Transformation manager',
+    ...OFFERS.map((o) => o.metier),
+  ]),
 ]
 /** Liste stricte des BUs officielles  fixée indépendamment des valeurs
  *  libres de `category` sur les offres mock. BU Cloud retirée. */
@@ -274,13 +71,12 @@ const selectedMetiers = ref<string[]>([])
 // recupere le filtre bu de l'url
 const activeBuFilter = typeof route.query.bu === 'string' ? route.query.bu : ''
 const selectedCategories = ref<string[]>(activeBuFilter ? [activeBuFilter] : [])
-/** Filtre par stack technique  sélection unique, '' = « Toutes ». */
-const selectedStack = ref('')
+/** Filtre par stack technique : multi-sélection, [] = « Toutes les stacks ». */
+const selectedStacks = ref<string[]>([])
 
 const isLevelsOpen = ref(false)
 const isMetiersOpen = ref(false)
 const isCategoriesOpen = ref(false)
-const isStackOpen = ref(false)
 
 /* Tokens extraits de toutes les offres pour l'autocomplétion. */
 const suggestions = computed(() => {
@@ -300,13 +96,65 @@ const suggestions = computed(() => {
   return [...pool].filter((s) => s.toLowerCase().includes(q) && s.toLowerCase() !== q).slice(0, 6)
 })
 
-/** Liste unique et dédoublonnée de toutes les technologies renseignées sur
- *  les offres, triée alphabétiquement pour un ordre d'affichage stable. */
-const availableStacks = computed(() => {
-  const pool = new Set<string>()
-  OFFERS.forEach((o) => o.stack.forEach((tech) => pool.add(tech)))
-  return [...pool].sort((a, b) => a.localeCompare(b))
+// Catalogue des stacks des 3 BUs, independant des offres en ligne (meme logique
+// que LEVELS/METIERS plus haut). Complete par les stacks des offres.
+const STACK_CATALOG = [
+  // Data & IA
+  'Python',
+  'SQL',
+  'PySpark',
+  'Pandas',
+  'AWS',
+  'Databricks',
+  'Airflow',
+  'LangChain',
+  'LangGraph',
+  'RAG',
+  'LLM',
+  'MCP',
+  'AI Act',
+  // Digital
+  'Vue.js',
+  'React',
+  'TypeScript',
+  'JavaScript',
+  'Java',
+  'Spring Boot',
+  'Node.js',
+  'Docker',
+  'CI/CD',
+  'Cloud',
+  // Product
+  'Jira',
+  'Figma',
+  'Scrum',
+  'Product Discovery',
+]
+
+/** Catalogue + stacks des offres, dedoublonne et trie pour un ordre stable. */
+const availableStacks = computed(() =>
+  [...new Set([...STACK_CATALOG, ...OFFERS.flatMap((o) => o.stack)])].sort((a, b) =>
+    a.localeCompare(b),
+  ),
+)
+
+const isStackOpen = ref(false)
+const stackMenuEl = useTemplateRef<HTMLElement>('stackMenuEl')
+
+const stackLabel = computed(() => {
+  const n = selectedStacks.value.length
+  if (n === 0) return 'Toutes les stacks'
+  return n <= 2 ? selectedStacks.value.join(', ') : `${n} stacks sélectionnées`
 })
+
+// fermeture au clic exterieur : listener pose seulement cote client (SSG)
+function onDocumentClick(e: MouseEvent) {
+  if (isStackOpen.value && !stackMenuEl.value?.contains(e.target as Node)) {
+    isStackOpen.value = false
+  }
+}
+onMounted(() => document.addEventListener('click', onDocumentClick))
+onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick))
 
 const filteredOffers = computed(() => {
   const q = searchQuery.value.toLowerCase().trim()
@@ -319,11 +167,13 @@ const filteredOffers = computed(() => {
       !o.description.toLowerCase().includes(q)
     )
       return false
-    if (selectedLevels.value.length && !selectedLevels.value.includes(o.level)) return false
+    if (selectedLevels.value.length && !o.levelTags.some((t) => selectedLevels.value.includes(t)))
+      return false
     if (selectedMetiers.value.length && !selectedMetiers.value.includes(o.metier)) return false
     if (selectedCategories.value.length && !selectedCategories.value.includes(o.category))
       return false
-    if (selectedStack.value && !o.stack.includes(selectedStack.value)) return false
+    if (selectedStacks.value.length && !o.stack.some((t) => selectedStacks.value.includes(t)))
+      return false
     return true
   })
 })
@@ -348,6 +198,24 @@ function selectSuggestion(suggestion: string) {
   currentPage.value = 1
 }
 
+const hasActiveFilters = computed(
+  () =>
+    !!searchQuery.value.trim() ||
+    selectedStacks.value.length > 0 ||
+    selectedLevels.value.length > 0 ||
+    selectedMetiers.value.length > 0 ||
+    selectedCategories.value.length > 0,
+)
+
+function resetFilters() {
+  searchQuery.value = ''
+  selectedStacks.value = []
+  selectedLevels.value = []
+  selectedMetiers.value = []
+  selectedCategories.value = []
+  currentPage.value = 1
+}
+
 function clearGroup(group: 'levels' | 'metiers' | 'categories') {
   if (group === 'levels') selectedLevels.value = []
   else if (group === 'metiers') selectedMetiers.value = []
@@ -355,7 +223,7 @@ function clearGroup(group: 'levels' | 'metiers' | 'categories') {
 }
 
 watch(
-  [selectedLevels, selectedMetiers, selectedCategories, selectedStack],
+  [selectedLevels, selectedMetiers, selectedCategories, selectedStacks],
   () => {
     currentPage.value = 1
   },
@@ -507,26 +375,28 @@ watch(currentPage, () => {
             </ul>
           </div>
 
-          <!-- ② filtres en haut, liste en dessous -->
-          <div class="flex flex-col gap-6">
-            <!-- filtres en haut : bloc pleine largeur au-dessus de la liste -->
+          <!-- ② mobile : filtres au-dessus de la liste. Des lg : colonne de
+               filtres a droite (order-2), liste a gauche. -->
+          <div class="flex flex-col gap-6 lg:flex-row lg:items-start">
             <aside
               aria-label="Filtres"
-              class="w-full rounded-2xl bg-white p-5 ring-1 ring-gray-200 sm:p-6"
+              class="w-full rounded-2xl bg-white p-5 ring-1 ring-gray-200 sm:p-6 lg:order-2 lg:w-80 lg:shrink-0"
             >
-              <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div
+                class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-stretch"
+              >
                 <h2 class="font-display text-lg font-bold text-primary-900">Filtres</h2>
                 <RouterLink
                   :to="{ name: 'candidature-spontanee' }"
-                  class="flex w-full items-center justify-center gap-2 rounded-xl bg-accent-500 px-5 py-3 text-sm font-bold text-primary-950 transition-colors hover:bg-accent-400 sm:w-auto"
+                  class="flex w-full items-center justify-center gap-2 rounded-xl bg-accent-500 px-5 py-3 text-sm font-bold text-primary-950 transition-colors hover:bg-accent-400 sm:w-auto lg:w-full"
                 >
                   Candidature spontanée
                 </RouterLink>
               </div>
 
-              <!-- grille plutot qu'empilement : limite la hauteur sur desktop -->
+              <!-- 2 colonnes en tablette, empilement dans la colonne laterale desktop -->
               <div
-                class="mt-5 grid grid-cols-1 gap-5 border-t border-gray-200 pt-5 sm:grid-cols-2 lg:grid-cols-4"
+                class="mt-5 grid grid-cols-1 gap-5 border-t border-gray-200 pt-5 sm:grid-cols-2 lg:grid-cols-1"
               >
                 <!-- Métiers -->
                 <div>
@@ -687,19 +557,24 @@ watch(currentPage, () => {
                   </div>
                 </div>
 
-                <!-- Stack technique : sélection unique (pas de v-model array comme
-                   les groupes ci-dessus), affichée en badges empilés plutôt
-                   qu'en cases à cocher. -->
-                <div>
+                <!-- Stack technique : multi-sélection dans un menu déroulant
+                   compact (évite une grille de badges). -->
+                <div ref="stackMenuEl" class="relative" @keydown.escape="isStackOpen = false">
+                  <span
+                    id="stack-filter-label"
+                    class="block text-xs font-semibold uppercase tracking-wider text-gray-500"
+                  >
+                    Stack technique
+                  </span>
                   <button
                     type="button"
-                    class="flex w-full items-center justify-between gap-2 bg-transparent text-left"
+                    aria-haspopup="true"
+                    aria-labelledby="stack-filter-label"
                     :aria-expanded="isStackOpen"
+                    class="mt-3 flex w-full items-center justify-between gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 text-left text-sm text-primary-900 outline-none focus-visible:ring-2 focus-visible:ring-accent-500"
                     @click="isStackOpen = !isStackOpen"
                   >
-                    <span class="text-xs font-semibold uppercase tracking-wider text-gray-500">
-                      Stack technique
-                    </span>
+                    <span class="truncate">{{ stackLabel }}</span>
                     <svg
                       class="size-4 shrink-0 text-primary-950 transition-transform duration-200 motion-reduce:transition-none"
                       :class="isStackOpen ? 'rotate-180' : ''"
@@ -716,30 +591,35 @@ watch(currentPage, () => {
                       />
                     </svg>
                   </button>
-                  <div v-show="isStackOpen">
-                    <button
-                      v-if="selectedStack"
-                      class="mt-3 text-xs text-primary-900/60 hover:text-primary-900 hover:underline"
-                      @click="selectedStack = ''"
-                    >
-                      Effacer
-                    </button>
-                    <div class="mt-3 flex max-h-60 flex-wrap gap-2 overflow-y-auto pr-1">
+
+                  <div
+                    v-show="isStackOpen"
+                    class="absolute left-0 right-0 z-30 mt-1 rounded-lg bg-white shadow-lg ring-1 ring-gray-200"
+                  >
+                    <div v-if="selectedStacks.length" class="px-3 pt-2">
                       <button
-                        v-for="stack in availableStacks"
-                        :key="stack"
                         type="button"
-                        class="rounded-full px-3 py-1 text-xs font-medium transition-colors"
-                        :class="
-                          selectedStack === stack
-                            ? 'bg-accent-500 text-white'
-                            : 'border border-gray-300 bg-white text-primary-900/70 hover:border-accent-500'
-                        "
-                        @click="selectedStack = selectedStack === stack ? '' : stack"
+                        class="text-xs text-primary-900/60 hover:text-primary-900 hover:underline"
+                        @click="selectedStacks = []"
                       >
-                        {{ stack }}
+                        Effacer
                       </button>
                     </div>
+                    <ul class="max-h-60 space-y-2.5 overflow-y-auto p-3">
+                      <li v-for="stack in availableStacks" :key="stack">
+                        <label
+                          class="flex cursor-pointer items-center gap-3 text-sm text-primary-900/70 transition-colors hover:text-primary-900"
+                        >
+                          <input
+                            v-model="selectedStacks"
+                            type="checkbox"
+                            :value="stack"
+                            class="h-4 w-4 rounded accent-accent-500"
+                          />
+                          {{ stack }}
+                        </label>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </div>
@@ -752,15 +632,25 @@ watch(currentPage, () => {
                le navigateur borne (clamp) sa position de scroll au nouveau
                maximum, ce qui se perçoit comme un saut/recentrage automatique
                independant du `window.scrollTo` de changement de page ci-dessous. -->
-            <div class="min-h-[60vh]">
+            <div class="min-h-[60vh] min-w-0 lg:order-1 lg:flex-1">
               <p class="mb-4 text-sm text-primary-900/50">
                 {{ filteredOffers.length }}
                 {{ filteredOffers.length !== 1 ? 'offres disponibles' : 'offre disponible' }}
               </p>
 
-              <p v-if="pagedOffers.length === 0" class="py-16 text-center text-primary-900/50">
-                Aucune offre ne correspond à votre recherche.
-              </p>
+              <div v-if="pagedOffers.length === 0" class="py-16 text-center">
+                <p class="text-primary-900/50">
+                  Aucune offre ne correspond à votre recherche pour le moment.
+                </p>
+                <button
+                  v-if="hasActiveFilters"
+                  type="button"
+                  class="mt-4 rounded-lg bg-gray-100 px-5 py-2.5 text-sm font-semibold text-primary-900 transition-colors hover:bg-gray-200"
+                  @click="resetFilters"
+                >
+                  Réinitialiser les filtres
+                </button>
+              </div>
 
               <ul v-else class="space-y-4">
                 <li
@@ -773,7 +663,6 @@ watch(currentPage, () => {
                   <div class="flex items-start justify-between gap-4">
                     <h3 class="font-semibold text-primary-900">{{ offer.title }}</h3>
                     <div class="flex shrink-0 items-center gap-2">
-                      <span class="text-xs text-gray-400">{{ offer.date }}</span>
                       <button
                         type="button"
                         aria-label="Aperçu rapide de l'offre"
@@ -929,7 +818,7 @@ watch(currentPage, () => {
             <h2 class="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
               {{ selectedOffer.title }}
             </h2>
-            <p class="mt-0.5 text-sm text-white/60">Faceel IT · {{ selectedOffer.date }}</p>
+            <p class="mt-0.5 text-sm text-white/60">Faceel IT</p>
           </div>
           <button
             type="button"
@@ -979,13 +868,12 @@ watch(currentPage, () => {
             <span
               class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-primary-900/70"
             >
-              <!-- Télétravail : TODO  à récupérer depuis l'API -->
-              Hybride
+              {{ selectedOffer.workMode }}
             </span>
             <span
               class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-primary-900/70"
             >
-              <!-- Salaire : TODO  à récupérer depuis l'API -->
+              <!-- Salaire : TODO  non communique sur l'annonce LinkedIn -->
               Salaire selon profil
             </span>
           </div>
@@ -994,53 +882,26 @@ watch(currentPage, () => {
           <h3 class="mt-6 mb-2 text-lg font-bold text-[#000066]">Le poste</h3>
           <p class="text-sm leading-relaxed text-primary-900/70">{{ selectedOffer.description }}</p>
 
-          <!-- Missions (TODO : à connecter au champ API dédié) -->
           <h3 class="mt-6 mb-2 text-lg font-bold text-[#000066]">Vos missions</h3>
           <ul class="space-y-2 text-sm text-primary-900/70">
-            <li class="flex items-start gap-2">
+            <li
+              v-for="mission in selectedOffer.missions"
+              :key="mission.title"
+              class="flex items-start gap-2"
+            >
               <span class="mt-1 size-1.5 shrink-0 rounded-full bg-[#12D80A]" aria-hidden="true" />
-              Analyser les besoins fonctionnels et techniques en collaboration avec les équipes
-              métier.
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 size-1.5 shrink-0 rounded-full bg-[#12D80A]" aria-hidden="true" />
-              Concevoir et implémenter les solutions dans le respect des standards de qualité du
-              client.
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 size-1.5 shrink-0 rounded-full bg-[#12D80A]" aria-hidden="true" />
-              Participer aux rituels Agile (sprint planning, daily, retrospective) et aux revues de
-              code.
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 size-1.5 shrink-0 rounded-full bg-[#12D80A]" aria-hidden="true" />
-              Assurer la documentation technique et la montée en compétence des équipes.
+              <span>
+                <strong class="font-semibold text-primary-900">{{ mission.title }}</strong>
+                : {{ mission.text }}
+              </span>
             </li>
           </ul>
 
-          <!-- Profil (TODO : à connecter au champ API dédié) -->
           <h3 class="mt-6 mb-2 text-lg font-bold text-[#000066]">Votre profil</h3>
           <ul class="space-y-2 text-sm text-primary-900/70">
-            <li class="flex items-start gap-2">
+            <li v-for="item in selectedOffer.profil" :key="item" class="flex items-start gap-2">
               <span class="mt-1 size-1.5 shrink-0 rounded-full bg-[#12D80A]" aria-hidden="true" />
-              Diplômé(e) Bac+5 (école d'ingénieurs, université) avec une spécialisation dans le
-              domaine concerné.
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 size-1.5 shrink-0 rounded-full bg-[#12D80A]" aria-hidden="true" />
-              Expérience significative en environnement de conseil ou ESN sur des missions
-              similaires.
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 size-1.5 shrink-0 rounded-full bg-[#12D80A]" aria-hidden="true" />
-              Autonomie, rigueur et excellent relationnel client vous êtes à l'aise en prise de
-              parole.
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="mt-1 size-1.5 shrink-0 rounded-full bg-[#12D80A]" aria-hidden="true" />
-              Maîtrise des outils et méthodologies propres à la BU
-              <strong class="font-semibold text-primary-900">{{ selectedOffer.metier }}</strong
-              >.
+              {{ item }}
             </li>
           </ul>
         </div>

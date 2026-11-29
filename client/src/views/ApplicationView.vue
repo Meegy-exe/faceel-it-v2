@@ -2,127 +2,11 @@
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { useSeo } from '@/composables/useSeo'
+import { OFFERS } from '@/data/jobOffers'
 import TheFooter from '@/components/layout/TheFooter.vue'
 import PrivacyNoticeModal from '@/components/ui/PrivacyNoticeModal.vue'
 
 const route = useRoute()
-
-interface JobOffer {
-  id: number
-  title: string
-  location: string
-  category: string
-  contract: 'CDI' | 'CDD' | 'Stage'
-  level: string
-  description: string
-  date: string
-  keyPoints: string[]
-}
-
-const OFFERS: JobOffer[] = [
-  {
-    id: 1,
-    title: 'Data Engineer (H/F)',
-    location: 'Lille',
-    category: 'Data',
-    contract: 'CDI',
-    level: 'Expérimentés',
-    date: 'Publié il y a 9 mois',
-    description:
-      "Pour un client dans le secteur du retail, vous rejoindrez une équipe en charge de la mise en place et de l'optimisation des pipelines de données, dans un environnement Agile et orienté performance.",
-    keyPoints: [
-      "3+ ans d'expérience en ingénierie des données",
-      'Maîtrise de Python et SQL',
-      'Expérience sur les environnements cloud (Azure de préférence)',
-      'Goût pour le travail en équipe et les environnements Agile',
-    ],
-  },
-  {
-    id: 2,
-    title: 'Consultante / Consultant fonctionnel - Expert S4HANA SAP SD',
-    location: 'Lille, Toulouse, Paris',
-    category: 'Solutions SaaS',
-    contract: 'CDI',
-    level: 'Expérimentés',
-    date: 'Publié il y a 3 mois',
-    description:
-      "Vous intégrerez une équipe projet pour accompagner la transformation SAP S/4HANA de nos clients industriels, en charge de l'analyse des besoins fonctionnels et de la conduite du changement.",
-    keyPoints: [
-      'Expérience confirmée sur SAP SD ou S/4HANA',
-      'Capacité à animer des ateliers fonctionnels',
-      'Maîtrise de la gestion du changement',
-      'Mobilité sur les sites clients (Lille, Toulouse, Paris)',
-    ],
-  },
-  {
-    id: 3,
-    title: 'Architecte solutions - Microsoft Azure',
-    location: 'Lyon, Remote',
-    category: 'Cloud & Infrastructure',
-    contract: 'CDI',
-    level: 'Expérimentés',
-    date: 'Publié il y a 2 semaines',
-    description:
-      "Vous interviendrez en tant qu'Architecte Cloud principal sur des projets de migration et de modernisation d'infrastructures vers Microsoft Azure.",
-    keyPoints: [
-      'Certification Azure Solutions Architect souhaitée',
-      "Expérience en conception d'architectures cloud complexes",
-      'Maîtrise des services Azure (AKS, ADF, Azure DevOps)',
-      'Télétravail partiel possible',
-    ],
-  },
-  {
-    id: 4,
-    title: 'Business Analyst - Transformation digitale retail',
-    location: 'Lille',
-    category: 'Conseil',
-    contract: 'CDD',
-    level: 'Etudiants / Jeunes diplômés',
-    date: 'Publié il y a 1 mois',
-    description:
-      "Dans le cadre d'un programme de transformation digitale pour un acteur majeur du retail, vous contribuerez à la définition des besoins fonctionnels et au pilotage des recettes utilisateurs.",
-    keyPoints: [
-      'Formation Bac+4/5 en management, informatique ou équivalent',
-      'Première expérience en analyse fonctionnelle appréciée',
-      'Aisance relationnelle et sens de la pédagogie',
-      'Maîtrise des outils de gestion de projet (Jira, Confluence)',
-    ],
-  },
-  {
-    id: 5,
-    title: 'Développeur fullstack - React / Node.js',
-    location: 'Toulouse',
-    category: 'Développement',
-    contract: 'CDI',
-    level: 'Expérimentés',
-    date: 'Publié il y a 5 mois',
-    description:
-      'Vous rejoindrez une squad produit pour développer et maintenir des applications web en React et Node.js, en participant activement aux cérémonies Agile.',
-    keyPoints: [
-      '3+ ans en développement fullstack React / Node.js',
-      'Bonne maîtrise de TypeScript',
-      'Expérience en revues de code et pratiques CI/CD',
-      'Appétence pour la qualité logicielle',
-    ],
-  },
-  {
-    id: 6,
-    title: 'Stage - Data Scientist junior IA générative',
-    location: 'Paris',
-    category: 'Data & IA',
-    contract: 'Stage',
-    level: 'Etudiants / Jeunes diplômés',
-    date: 'Publié il y a 1 semaine',
-    description:
-      "Dans le cadre d'un stage de fin d'études, vous travaillerez sur des cas d'usage d'intelligence artificielle générative et à l'évaluation de modèles de langage.",
-    keyPoints: [
-      'Formation Bac+4/5 en data science, IA ou équivalent',
-      'Connaissances en Python et frameworks ML (PyTorch, HuggingFace)',
-      'Curiosité pour les LLMs et les approches RAG',
-      'Stage de 4 à 6 mois',
-    ],
-  },
-]
 
 /** Route `candidature-spontanee` : pas de `:id`, donc aucune offre à afficher. */
 const isSpontaneous = computed(() => !route.params.id)
@@ -326,7 +210,7 @@ function handleSubmit() {
               Prérequis
             </p>
             <ul class="space-y-3">
-              <li v-for="point in offer!.keyPoints" :key="point" class="flex items-start gap-3">
+              <li v-for="point in offer!.profil" :key="point" class="flex items-start gap-3">
                 <span
                   class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#12D80A]"
                   aria-hidden="true"

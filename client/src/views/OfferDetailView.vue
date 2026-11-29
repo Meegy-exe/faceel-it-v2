@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useSeo } from '@/composables/useSeo'
+import { OFFERS } from '@/data/jobOffers'
 import photoDataIa from '@/assets/images/photos/f-it-01.jpg'
 import photoDigital from '@/assets/images/photos/f-it-02.jpg'
 import photoProduct from '@/assets/images/photos/f-it-03.jpg'
@@ -13,129 +14,6 @@ onMounted(() => {
   window.scrollTo(0, 0)
   document.querySelector('#app')?.scrollTo(0, 0)
 })
-
-/* -------------------------------------------------------------------------- */
-/* Données mock à remplacer par un appel API une fois le back disponible.   */
-/* -------------------------------------------------------------------------- */
-
-interface JobOffer {
-  id: number
-  title: string
-  location: string
-  category: string
-  contract: 'CDI' | 'CDD' | 'Stage'
-  level: string
-  metier: string
-  description: string
-  date: string
-}
-
-const OFFERS: JobOffer[] = [
-  {
-    id: 1,
-    title: 'Data Engineer (H/F)',
-    location: 'Lille',
-    category: 'Data',
-    contract: 'CDI',
-    level: 'Expérimentés',
-    metier: 'Data et intelligence artificielle',
-    date: 'Publié il y a 9 mois',
-    description:
-      "Pour un client dans le secteur du retail, vous rejoindrez une équipe en charge de la mise en place et de l'optimisation des pipelines de données. Vous développerez et maintiendrez des flux fiables, structurerez les architectures data et assurerez l'intégrité et la qualité des informations utilisées par les équipes business et analytics, dans un environnement Agile et orienté performance.",
-  },
-  {
-    id: 2,
-    title: 'Consultante / Consultant fonctionnel - Expert S4HANA SAP SD',
-    location: 'Lille, Toulouse, Paris',
-    category: 'Solutions SaaS',
-    contract: 'CDI',
-    level: 'Expérimentés',
-    metier: 'Business Analyst',
-    date: 'Publié il y a 3 mois',
-    description:
-      "Vous intégrerez une équipe projet pour accompagner la transformation SAP S/4HANA de nos clients industriels. Vous serez en charge de l'analyse des besoins fonctionnels, de la conception des solutions et de la conduite du changement auprès des équipes métier.",
-  },
-  {
-    id: 3,
-    title: 'Architecte solutions - Microsoft Azure',
-    location: 'Lyon, Remote',
-    category: 'Cloud & Infrastructure',
-    contract: 'CDI',
-    level: 'Expérimentés',
-    metier: 'Architecture',
-    date: 'Publié il y a 2 semaines',
-    description:
-      "Vous interviendrez en tant qu'Architecte Cloud principal sur des projets de migration et de modernisation d'infrastructures vers Microsoft Azure. Vous définirez les architectures cibles, accompagnerez les équipes techniques et assurerez la conformité des solutions déployées.",
-  },
-  {
-    id: 4,
-    title: 'Business Analyst - Transformation digitale retail',
-    location: 'Lille',
-    category: 'Conseil',
-    contract: 'CDD',
-    level: 'Etudiants / Jeunes diplômés',
-    metier: 'Business Analyst',
-    date: 'Publié il y a 1 mois',
-    description:
-      "Dans le cadre d'un programme de transformation digitale pour un acteur majeur du retail, vous contribuerez à la définition des besoins fonctionnels, à la rédaction des spécifications et au pilotage des recettes utilisateurs.",
-  },
-  {
-    id: 5,
-    title: 'Développeur fullstack - React / Node.js',
-    location: 'Toulouse',
-    category: 'Développement',
-    contract: 'CDI',
-    level: 'Expérimentés',
-    metier: 'Développement',
-    date: 'Publié il y a 5 mois',
-    description:
-      "Vous rejoindrez une squad produit pour développer et maintenir des applications web en React et Node.js. Vous participerez aux cérémonies Agile, contribuerez aux revues de code et serez acteur de l'amélioration continue des pratiques d'ingénierie.",
-  },
-  {
-    id: 6,
-    title: 'Stage - Data Scientist junior IA générative',
-    location: 'Paris',
-    category: 'Data & IA',
-    contract: 'Stage',
-    level: 'Etudiants / Jeunes diplômés',
-    metier: 'Data et intelligence artificielle',
-    date: 'Publié il y a 1 semaine',
-    description:
-      "Dans le cadre d'un stage de fin d'études, vous travaillerez sur des cas d'usage d'intelligence artificielle générative. Vous participerez à la conception de pipelines de traitement de données et à l'évaluation de modèles de langage.",
-  },
-]
-
-const MISSIONS = [
-  'Concevoir et développer des pipelines de données fiables et scalables',
-  'Optimiser les performances des flux de traitement (batch et streaming) dans un environnement cloud',
-  'Structurer les architectures data (lakehouse, data warehouse) selon les besoins métier et les exigences de performance',
-  "Garantir l'intégrité, la qualité et la traçabilité des données tout au long de leur cycle de vie",
-  'Collaborer au quotidien avec les équipes analytics, data science et business pour répondre aux enjeux de consommation de la donnée',
-  "Contribuer aux cérémonies Agile (sprint planning, daily, retrospective) et à la culture ingénierie de l'équipe",
-]
-
-const TECH_STACK = [
-  'Langages : Python, SQL, Scala',
-  'Orchestration : Apache Airflow, Azure Data Factory',
-  'Traitement distribué : Apache Spark, Databricks',
-  'Stockage : Azure Data Lake, Delta Lake, PostgreSQL',
-  'Versioning & CI/CD : Git, Azure DevOps',
-]
-
-const PROFIL = [
-  "3+ ans d'expérience en ingénierie des données",
-  'Maîtrise de Python et SQL ; connaissance de Spark appréciée',
-  'Expérience sur les environnements cloud, Azure de préférence',
-  'Autonomie, rigueur et sens du service client',
-  'Goût pour le travail en équipe et les environnements Agile',
-]
-
-/** Sépare le libellé (avant " : ") du reste pour le mettre en gras dans le
- *  template  seul TECH_STACK suit ce format "Libellé : valeurs". */
-function splitTechLabel(entry: string) {
-  const [label, ...rest] = entry.split(' : ')
-  return { label, rest: rest.join(' : ') }
-}
 
 const offer = computed(
   () => OFFERS.find((o) => String(o.id) === String(route.params.id)) ?? OFFERS[0]!,
@@ -289,7 +167,7 @@ useSeo({
         <!-- aligne a gauche : correspond au reste de la page -->
         <div class="mx-auto flex w-full max-w-4xl flex-col items-start text-left">
           <p class="mb-4 text-sm text-white">
-            Équipe RH Faceel-IT · {{ offer.date }} · 3 min de lecture
+            Équipe RH Faceel-IT · 3 min de lecture
           </p>
 
           <h1 class="font-display text-display text-balance text-white">
@@ -396,30 +274,32 @@ useSeo({
               Tes missions seront les suivantes
             </h2>
             <ul class="space-y-3">
-              <li v-for="mission in MISSIONS" :key="mission" class="flex items-start gap-3">
+              <li
+                v-for="mission in offer.missions"
+                :key="mission.title"
+                class="flex items-start gap-3"
+              >
                 <span
                   class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"
                   aria-hidden="true"
                 />
-                <span class="text-base leading-relaxed text-primary-900/70">{{ mission }}</span>
+                <span class="text-base leading-relaxed text-primary-900/70">
+                  <strong class="font-semibold text-primary-900">{{ mission.title }}</strong>
+                  : {{ mission.text }}
+                </span>
               </li>
             </ul>
           </section>
 
           <section>
             <h2 class="text-xl font-bold text-primary-900 mb-4">Ton environnement technique</h2>
-            <ul class="space-y-3">
-              <li v-for="tech in TECH_STACK" :key="tech" class="flex items-start gap-3">
-                <span
-                  class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"
-                  aria-hidden="true"
-                />
-                <span class="text-base leading-relaxed text-primary-900/70">
-                  <strong class="font-semibold text-primary-900">{{
-                    splitTechLabel(tech).label
-                  }}</strong
-                  >{{ ' : ' + splitTechLabel(tech).rest }}
-                </span>
+            <ul class="flex flex-wrap gap-2">
+              <li
+                v-for="tech in offer.stack"
+                :key="tech"
+                class="rounded-full bg-gray-100 px-3 py-1 text-sm font-medium text-primary-900/70"
+              >
+                {{ tech }}
               </li>
             </ul>
           </section>
@@ -427,7 +307,7 @@ useSeo({
           <section>
             <h2 class="text-xl font-bold text-primary-900 mb-4">Ton profil</h2>
             <ul class="space-y-3">
-              <li v-for="item in PROFIL" :key="item" class="flex items-start gap-3">
+              <li v-for="item in offer.profil" :key="item" class="flex items-start gap-3">
                 <span
                   class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"
                   aria-hidden="true"
@@ -437,8 +317,21 @@ useSeo({
             </ul>
           </section>
 
-          <!-- CTA -->
-          <div class="pt-4 border-t border-gray-200">
+          <section>
+            <h2 class="text-xl font-bold text-primary-900 mb-4">Ce que Faceel-IT t'offre</h2>
+            <ul class="space-y-3">
+              <li v-for="item in offer.avantages" :key="item" class="flex items-start gap-3">
+                <span
+                  class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500"
+                  aria-hidden="true"
+                />
+                <span class="text-base leading-relaxed text-primary-900/70">{{ item }}</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- CTA : empile sur mobile, cote a cote des sm -->
+          <div class="flex flex-col gap-3 pt-4 border-t border-gray-200 sm:flex-row">
             <RouterLink
               :to="{ name: 'offre-postuler', params: { id: offer.id } }"
               class="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-500 px-8 py-4 text-base font-semibold text-primary-900 transition-all duration-200 hover:bg-accent-500/90 hover:shadow-lg hover:shadow-accent-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
@@ -452,6 +345,22 @@ useSeo({
                 />
               </svg>
             </RouterLink>
+            <a
+              :href="offer.linkedinUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-100 px-8 py-4 text-base font-semibold text-primary-900 transition-colors duration-200 hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2"
+            >
+              Voir l'offre sur LinkedIn
+              <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"
+                />
+                <path
+                  d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"
+                />
+              </svg>
+            </a>
           </div>
         </article>
 
@@ -542,6 +451,7 @@ useSeo({
        SECTION 3  OFFRES SIMILAIRES (flux naturel, fond gris pour séparer)
        ================================================================== -->
   <section
+    v-if="similarOffers.length"
     id="similaires"
     data-theme="light"
     class="flex flex-col justify-center bg-white py-12 px-4 sm:px-6 lg:px-8"

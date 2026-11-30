@@ -47,9 +47,8 @@ import type { CardTone } from './types'
  * mécanisme qui protège un utilisateur clavier/lecteur d'écran, pas un
  * `aria-live`.
  *
- * FLÈCHE UNIQUE, AUX EXTRÉMITÉS ABSOLUES DE LA SECTION (V0.1.18, « naked
- * slider », cf. ADR 22 remplace la disposition V0.1.16/ADR 20 qui flanquait
- * la carte dès `md:`). La région (`relative`) s'étend sur toute la largeur
+ * FLÈCHE UNIQUE, AUX EXTRÉMITÉS ABSOLUES DE LA SECTION (« naked slider »,
+ * cf. ADR 22). La région (`relative`) s'étend sur toute la largeur
  * disponible ; le bouton est `absolute`, ancré au bord droit
  * (`right-4 md:right-8 lg:right-12`), à toutes les tailles d'écran. Le
  * padding horizontal de la diapositive (cf. template) laisse toujours la
@@ -69,37 +68,20 @@ import type { CardTone } from './types'
  * son `aria-label` et sa cible cliquable ne changent pas, seul son rendu
  * visuel au repos s'atténue.
  *
- * FLÈCHE « PLATE », SANS CONTOUR, COULEURS CONDITIONNELLES PAR TONE (V0.1.25,
- * cf. `docs/DECISIONS.md`) nouvelle demande client, indépendante du flou
- * posé en V0.1.24 (le flou/l'opacité au repos restent inchangés, seule
- * l'apparence « au clair » change) :
- *   - `ring-1 ring-primary-900/10`, `shadow-soft` et la bascule de couleur au
- *     survol (`hover:bg-primary-900 hover:text-white hover:ring-accent-500/60`)
- *     sont retirés : plus aucun contour, la flèche est un simple disque de
- *     couleur pleine, au repos comme au survol (seuls le flou et l'opacité
- *     changent désormais entre ces deux états, cf. `ARROW_TONE`) ;
- *   - Couleurs pilotées par `tone` (`ARROW_TONE`, même patron que
- *     `COUNTER_TONE` ci-dessous) : `bg-white text-primary-950` sur fond clair
- *     (19,7:1, AAA, skill `a11y-color-check`), `bg-primary-900 text-white`
- *     sur fond sombre (17,6:1, AAA) ;
- *   - **Correctif de contraste incidental sur l'anneau de focus clavier.**
- *     `focus-visible:outline-primary-900` restait posé sans varier selon le
- *     fond avant ce ticket : calculé (skill `a11y-color-check`), il donnait
- *     **≈1,1:1 sur `bg-primary-950`** (fond Secteurs) et **1:1 sur
- *     `bg-primary-900`** (fond RSE, couleur strictement identique à l'anneau)
- *     un anneau de focus quasiment invisible sur ces deux sections, jamais
- *     remarqué faute d'y avoir retouché cette ligne depuis. `ARROW_TONE`
- *     bascule l'anneau vers `outline-accent-500` sur `tone="dark"` (9,1:1 sur
- *     `bg-primary-900`, valeur déjà documentée dans `main.css` ; 10,2:1 sur
- *     `bg-primary-950`) même convention déjà en place ailleurs sur fond
- *     sombre (`MegaMenu.vue`, encart et lien d'évitement d'`App.vue`) ;
- *     `outline-primary-900` reste inchangé sur `tone="light"` (déjà correct).
- *     Ce correctif n'était pas demandé par le brief V0.1.25, mais la classe
- *     concernée était déjà celle réécrite pour ce ticket (retrait des
- *     contours) : corriger un défaut de contraste visible dans le diff plutôt
- *     que le reconduire à l'identique suit la même discipline déjà posée en
- *     ADR 22 pour le compteur de ce même composant ;
- *   - Icône plus grasse : `stroke-width` du SVG porté de `2` à `3`.
+ * FLÈCHE « PLATE », SANS CONTOUR, COULEURS CONDITIONNELLES PAR TONE
+ * Aucun contour : un simple disque de couleur pleine, au repos comme au
+ * survol (seuls le flou et l'opacité changent entre ces deux états, cf.
+ * `ARROW_TONE`). Couleurs pilotées par `tone` (même patron que
+ * `COUNTER_TONE` ci-dessous) : `bg-white text-primary-950` sur fond clair
+ * (19,7:1, AAA, skill `a11y-color-check`), `bg-primary-900 text-white` sur
+ * fond sombre (17,6:1, AAA).
+ *
+ * Anneau de focus clavier : `outline-primary-900` donnait ≈1,1:1 sur
+ * `bg-primary-950` et 1:1 sur `bg-primary-900` (anneau quasi invisible).
+ * `ARROW_TONE` bascule donc vers `outline-accent-500` sur `tone="dark"`
+ * (9,1:1 sur `bg-primary-900`, 10,2:1 sur `bg-primary-950`), même convention
+ * que `MegaMenu.vue` et le lien d'évitement d'`App.vue` ; `outline-primary-900`
+ * reste correct sur `tone="light"`.
  */
 const props = withDefaults(
   defineProps<{

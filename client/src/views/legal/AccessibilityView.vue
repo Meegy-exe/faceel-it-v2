@@ -14,7 +14,6 @@ useSeo({
       <h1 class="font-display text-4xl font-extrabold tracking-tight text-primary-900">
         Déclaration d'accessibilité
       </h1>
-      <!-- maj texte accessibilite -->
       <p class="mt-3 text-sm text-primary-900/50">Dernière mise à jour : 5 Novembre 2026</p>
 
       <div class="mt-12 space-y-12 text-base leading-relaxed text-primary-900/80">

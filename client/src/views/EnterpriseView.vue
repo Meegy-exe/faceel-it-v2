@@ -33,10 +33,6 @@ useSeo({
     'plus de 170 projets réalisés.',
 })
 
-/* -------------------------------------------------------------------------- */
-/* Animations d'apparition au défilement                                      */
-/* -------------------------------------------------------------------------- */
-
 const introEl = useTemplateRef<HTMLElement>('introEl')
 const introReveal = useScrollReveal(introEl)
 const offresEl = useTemplateRef<HTMLElement>('offresEl')
@@ -47,10 +43,6 @@ const valeursEl = useTemplateRef<HTMLElement>('valeursEl')
 const valeursReveal = useScrollReveal(valeursEl)
 const recoEl = useTemplateRef<HTMLElement>('recoEl')
 const recoReveal = useScrollReveal(recoEl)
-
-/* -------------------------------------------------------------------------- */
-/* Section reco clients  carrousel de temoignages                            */
-/* -------------------------------------------------------------------------- */
 
 interface ClientTestimonial {
   quote: string
@@ -93,7 +85,6 @@ function nextClientTestimonial() {
 }
 
 const clientTestimonialEl = useTemplateRef<HTMLElement>('clientTestimonialEl')
-// carrousel temoignages : balayage tactile en plus des fleches
 useSwipe(clientTestimonialEl, {
   threshold: 50,
   onSwipeEnd(_event, direction) {
@@ -101,10 +92,6 @@ useSwipe(clientTestimonialEl, {
     else if (direction === 'right') prevClientTestimonial()
   },
 })
-
-/* -------------------------------------------------------------------------- */
-/* Compteurs animés chiffres clés                                             */
-/* -------------------------------------------------------------------------- */
 
 /**
  * Valeurs fournies telles quelles par le brief  aucune valeur inventée
@@ -166,10 +153,6 @@ watch(statsReveal, (state, previous) => {
   animateCount(statProjets, STAT_PROJETS)
   animateCount(statClients, STAT_CLIENTS)
 })
-
-/* -------------------------------------------------------------------------- */
-/* Valeurs & croissance                                                       */
-/* -------------------------------------------------------------------------- */
 
 interface ValueBlock {
   title: string
@@ -235,7 +218,6 @@ function chartX(index: number) {
   return CHART_X_MIN + (index / (CA_POINTS.length - 1)) * (CHART_X_MAX - CHART_X_MIN)
 }
 
-// axe vertical ca : meme fonction que les points, les paliers restent alignes
 function chartY(value: number) {
   const ratio = (value - CHART_SCALE_MIN) / (CHART_SCALE_MAX - CHART_SCALE_MIN)
   return CHART_Y_BOTTOM - ratio * (CHART_Y_BOTTOM - CHART_Y_TOP)
@@ -267,7 +249,6 @@ const CHART_PATH = computed(() =>
  *  mesurer la longueur exacte au pixel près. */
 const GROWTH_DASH_LENGTH = 500
 
-// vraies donnees ca : encarts sous le graphique
 interface CaHighlight {
   title: string
   description: string
@@ -299,9 +280,7 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
        dans le dépôt (routes.ts / App.vue), ce conteneur local est donc le
        seul mécanisme réel de snap sur cette page. -->
   <div class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory">
-    <!-- ==================================================================
-       1. INTRODUCTION  sombre, titre à gauche / texte à droite.
-       ================================================================== -->
+    <!-- 1. INTRODUCTION  sombre, titre à gauche / texte à droite. -->
     <section
       id="introduction"
       data-theme="dark"
@@ -345,8 +324,7 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
-       2. NOS OFFRES DE SERVICES  clair, deux cartes plein écran.
+    <!-- 2. NOS OFFRES DE SERVICES  clair, deux cartes plein écran.
 
        Cartes en SURFACE SOMBRE (`bg-primary-900`) À L'INTÉRIEUR d'une
        section `data-theme="light"` : c'est ce qui permet au titre de
@@ -398,9 +376,7 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
-       3. PHILOSOPHIE & CHIFFRES CLÉS  sombre, accroche géante + compteurs.
-       ================================================================== -->
+    <!-- 3. PHILOSOPHIE & CHIFFRES CLÉS  sombre, accroche géante + compteurs. -->
     <section
       id="philosophie"
       data-theme="dark"
@@ -448,9 +424,7 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
-       4. VALEURS & CROISSANCE clair, bento (4 blocs + courbe SVG).
-       ================================================================== -->
+    <!-- 4. VALEURS & CROISSANCE clair, bento (4 blocs + courbe SVG). -->
     <section
       id="valeurs"
       data-theme="light"
@@ -494,10 +468,8 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
           <div
             class="flex flex-col justify-center rounded-card bg-white p-6 ring-1 ring-primary-900/8 shadow-soft sm:p-8"
           >
-            <!-- fix contraste texte -->
             <p class="text-eyebrow uppercase text-primary-700">Croissance</p>
 
-            <!-- grille de lecture : colonne d'axe a gauche, svg + axe annees a droite -->
             <div class="mt-4 grid grid-cols-[3rem_1fr] gap-2">
               <!-- axe vertical ca : couleurs solides wcag -->
               <div class="flex flex-col justify-between py-1 text-right">
@@ -508,7 +480,6 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
 
               <div>
                 <svg viewBox="0 0 400 220" class="h-auto w-full" aria-hidden="true">
-                  <!-- une ligne de grille par palier, alignee sur chartY -->
                   <line
                     v-for="tick in Y_AXIS_TICKS"
                     :key="`grid-${tick}`"
@@ -520,7 +491,6 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
                     class="text-gray-200"
                     stroke-width="1"
                   />
-                  <!-- une graduation par annee, generee depuis les vraies donnees -->
                   <path
                     v-for="point in CHART_POINTS"
                     :key="`tick-${point.year}`"
@@ -564,7 +534,6 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
           </div>
         </div>
 
-        <!-- 3 encarts sous le graphique -->
         <div class="mt-6 grid gap-4 sm:grid-cols-3">
           <div
             v-for="highlight in CA_HIGHLIGHTS"
@@ -580,10 +549,7 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
-       5. RECOMMANDATION  sombre, stat 89% + carrousel temoignages clients.
-       ================================================================== -->
-    <!-- section reco clients -->
+    <!-- 5. RECOMMANDATION  sombre, stat 89% + carrousel temoignages clients. -->
     <section
       id="recommandation"
       data-theme="dark"
@@ -601,7 +567,6 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
           de taux de recommandation parmi nos clients.
         </p>
 
-        <!-- carrousel temoignages -->
         <div class="mt-12 flex items-center justify-center gap-4">
           <button
             type="button"
@@ -668,9 +633,7 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
-       6. REFERENCES CLIENTS  section ref home, meme composant que HomeView.vue.
-       ================================================================== -->
+    <!-- 6. REFERENCES CLIENTS  section ref home, meme composant que HomeView.vue. -->
     <section
       id="references"
       data-theme="light"
@@ -679,11 +642,9 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
       <ReferencesSection />
     </section>
 
-    <!-- ==================================================================
-       7. FOOTER  repris dans le flux snap local (cf. HomeView.vue) ;
+    <!-- 7. FOOTER  repris dans le flux snap local (cf. HomeView.vue) ;
        App.vue masque son footer global pour cette route pour éviter le
-       doublon.
-       ================================================================== -->
+       doublon. -->
     <section
       data-theme="dark"
       class="h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-end bg-[#000066]"

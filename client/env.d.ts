@@ -17,6 +17,10 @@ declare global {
     readonly VITE_API_BASE_URL: string
     readonly VITE_USE_MOCKS: 'true' | 'false'
     readonly VITE_SITE_URL: string
+    readonly VITE_EMAILJS_SERVICE_ID?: string
+    readonly VITE_EMAILJS_CONTACT_TEMPLATE_ID?: string
+    readonly VITE_EMAILJS_APPLICATION_TEMPLATE_ID?: string
+    readonly VITE_EMAILJS_PUBLIC_KEY?: string
   }
 
   interface ImportMeta {

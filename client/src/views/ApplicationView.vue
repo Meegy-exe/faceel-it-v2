@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { sendApplicationEmail } from '@/services/emailService'
 import { useSeo } from '@/composables/useSeo'
 import { OFFERS } from '@/data/jobOffers'
 import TheFooter from '@/components/layout/TheFooter.vue'
@@ -40,6 +41,8 @@ const certifiesLocation = ref(false)
 const privacyAccepted = ref(false)
 const isPrivacyModalOpen = ref(false)
 const submitted = ref(false)
+const sending = ref(false)
+const sendError = ref('')
 
 function openPrivacyModal() {
   isPrivacyModalOpen.value = true
@@ -81,11 +84,28 @@ const isFormValid = computed(() => {
   return true
 })
 
-function handleSubmit() {
-  if (!isFormValid.value) return
-
-  /* TODO : connecter à l'API de candidature */
-  submitted.value = true
+async function handleSubmit() {
+  if (!isFormValid.value || sending.value) return
+  sending.value = true
+  sendError.value = ''
+  try {
+    await sendApplicationEmail({
+      firstName: firstName.value,
+      lastName: lastName.value,
+      email: email.value,
+      linkedinUrl: linkedinUrl.value,
+      motivation: motivation.value,
+      moreInfo: moreInfo.value,
+      position: offer.value ? offer.value.title : 'Candidature spontanée',
+      applicationType: isSpontaneous.value ? 'spontanee' : 'offre',
+      cvFileName: cvFile.value?.name ?? '',
+    })
+    submitted.value = true
+  } catch (e) {
+    sendError.value = e instanceof Error ? e.message : "L'envoi a échoué."
+  } finally {
+    sending.value = false
+  }
 }
 </script>
 
@@ -94,24 +114,18 @@ function handleSubmit() {
        route n'est pas dans `LOCAL_SNAP_FOOTER_ROUTES` (chemin dynamique
        `/offres/:id/postuler`, pas compatible avec le `Set` de chemins exacts
        d'App.vue) - exclue via les noms de route à la place, cf. App.vue. -->
-  <!-- flux standard mobile : pas de snap avant md -->
   <div
     class="flex flex-col h-auto min-h-screen w-full overflow-x-hidden overflow-y-visible snap-none scroll-smooth md:block md:h-dvh md:overflow-y-auto md:snap-y md:snap-mandatory"
   >
-    <!-- fix top gap : pt navbar deplace sur le bloc bleu en mobile -->
     <div
       class="flex-1 h-auto min-h-dvh w-full shrink-0 snap-none flex flex-col pt-0 md:pt-20 md:h-dvh md:snap-start md:snap-always lg:flex-row lg:pt-0"
     >
-      <!-- ============================================================
-         COLONNE GAUCHE - Résumé de l'offre (ou message spontané)
-         ============================================================ -->
-      <!-- espace jointure blue -->
+      <!-- Colonne gauche : résumé de l'offre (ou message spontané) -->
       <div
         data-theme="dark"
         class="w-full lg:w-1/2 lg:sticky lg:top-20 lg:h-[calc(100vh-5rem)] bg-gradient-to-b from-[#000066] via-[#000066] via-65% to-blue-800 text-white px-8 pt-24 pb-8 md:p-12 flex flex-col justify-center overflow-y-auto"
       >
         <template v-if="isSpontaneous">
-          <!-- Retour -->
           <RouterLink
             :to="{ name: 'offres' }"
             class="mb-10 inline-flex items-center gap-2 text-sm font-medium text-white transition-all hover:text-gray-200 hover:underline self-start"
@@ -144,7 +158,6 @@ function handleSubmit() {
         </template>
 
         <template v-else>
-          <!-- Retour -->
           <RouterLink
             :to="{ name: 'offre-detail', params: { id: offer!.id } }"
             class="mb-10 inline-flex items-center gap-2 text-sm font-medium text-white transition-all hover:text-gray-200 hover:underline self-start"
@@ -162,17 +175,14 @@ function handleSubmit() {
             Retour à l'offre
           </RouterLink>
 
-          <!-- Surtitre -->
           <p class="text-xs font-semibold uppercase tracking-widest text-blue-300 mb-3">
             Candidature pour
           </p>
 
-          <!-- Titre -->
           <h1 class="font-display text-3xl font-bold text-white leading-tight mb-6 lg:text-4xl">
             {{ offer!.title }}<span class="sr-only"> - ESN à Wasquehal</span>
           </h1>
 
-          <!-- Badges -->
           <div class="flex flex-wrap gap-2 mb-8">
             <span
               class="rounded-full border-none pr-3 pl-0 py-1 text-sm font-semibold text-accent-400"
@@ -204,7 +214,6 @@ function handleSubmit() {
             </span>
           </div>
 
-          <!-- Points clés -->
           <div>
             <p class="text-xs font-semibold uppercase tracking-widest text-blue-300 mb-4">
               Prérequis
@@ -222,15 +231,11 @@ function handleSubmit() {
         </template>
       </div>
 
-      <!-- ============================================================
-         COLONNE DROITE - Formulaire
-         ============================================================ -->
-      <!-- padding haut blanc -->
+      <!-- Colonne droite : formulaire -->
       <div
         data-theme="light"
         class="w-full lg:w-1/2 max-h-none overflow-y-visible bg-white px-8 pt-8 pb-4 md:max-h-screen md:overflow-y-auto md:p-12 md:pt-40 flex flex-col justify-center"
       >
-        <!-- Confirmation envoi -->
         <div
           v-if="submitted"
           class="rounded-2xl border border-green-200 bg-green-50 p-8 text-center"
@@ -271,7 +276,6 @@ function handleSubmit() {
           </h2>
 
           <form class="space-y-3" novalidate @submit.prevent="handleSubmit">
-            <!-- Prénom / Nom -->
             <div class="grid gap-4 sm:grid-cols-2">
               <div>
                 <label for="firstName" class="mb-1.5 block text-sm font-medium text-primary-900">
@@ -301,7 +305,6 @@ function handleSubmit() {
               </div>
             </div>
 
-            <!-- Email -->
             <div>
               <label for="email" class="mb-1.5 block text-sm font-medium text-primary-900">
                 Email <span class="text-red-500">*</span>
@@ -316,7 +319,6 @@ function handleSubmit() {
               />
             </div>
 
-            <!-- LinkedIn -->
             <div>
               <label for="linkedinUrl" class="mb-1.5 block text-sm font-medium text-primary-900">
                 Profil LinkedIn
@@ -331,7 +333,6 @@ function handleSubmit() {
               />
             </div>
 
-            <!-- Motivation -->
             <div>
               <label for="motivation" class="mb-1.5 block text-sm font-medium text-primary-900">
                 Parlez nous de vous <span class="text-red-500">*</span>
@@ -345,7 +346,6 @@ function handleSubmit() {
               />
             </div>
 
-            <!-- Questions -->
             <div>
               <label for="moreInfo" class="mb-1.5 block text-sm font-medium text-primary-900">
                 Que voudriez-vous savoir de plus ? <span class="text-red-500">*</span>
@@ -359,7 +359,6 @@ function handleSubmit() {
               />
             </div>
 
-            <!-- Upload CV -->
             <div>
               <p class="mb-1.5 text-sm font-medium text-primary-900">
                 CV <span class="text-red-500">*</span>
@@ -395,7 +394,6 @@ function handleSubmit() {
                     cvFile.name
                   }}</span>
                   <span v-else class="text-sm text-gray-500">
-                    <!-- texte cv mobile -->
                     <span class="block font-semibold text-[#000066] md:hidden"
                       >Ajouter votre CV</span
                     >
@@ -417,7 +415,6 @@ function handleSubmit() {
               </label>
             </div>
 
-            <!-- Certifications -->
             <div class="space-y-2 border-t border-gray-100 pt-3">
               <label
                 v-if="requiredCity"
@@ -468,20 +465,22 @@ function handleSubmit() {
               </label>
             </div>
 
-            <!-- Submit -->
+            <p v-if="sendError" role="alert" class="mb-3 text-sm font-medium text-red-700">
+              {{ sendError }}
+            </p>
             <button
               type="submit"
-              :disabled="!isFormValid"
+              :aria-busy="sending"
+              :disabled="!isFormValid || sending"
               class="w-full rounded-xl bg-[#12D80A] px-6 py-4 text-base font-semibold text-gray-900 transition-colors hover:bg-[#0fc009] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12D80A] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#12D80A]"
             >
-              Envoyer ma candidature
+              {{ sending ? 'Envoi en cours...' : 'Envoyer ma candidature' }}
             </button>
           </form>
         </template>
       </div>
     </div>
 
-    <!-- supprime bande bleue bas -->
     <section
       class="h-auto shrink-0 w-full snap-none flex flex-col justify-end bg-[#000066] md:h-dvh md:snap-start md:snap-always"
     >

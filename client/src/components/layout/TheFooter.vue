@@ -9,11 +9,9 @@ import { scrollRevealClass, useScrollReveal } from '@/composables/useScrollRevea
 import { useProfileStore } from '@/stores/useProfileStore'
 
 const isCookieModalOpen = ref(false)
-// ouvre la modale d'infos cookies (lien pied de page)
 function openCookieModal() {
   isCookieModalOpen.value = true
 }
-// pilote l'affichage conditionnel des cta du footer
 const profileStore = useProfileStore()
 
 const route = useRoute()
@@ -73,9 +71,6 @@ const whiteReveal = useScrollReveal(whiteEl)
     class="flex w-full shrink-0 flex-col"
     :class="fullPageScroll ? 'lg:flex lg:h-dvh lg:flex-col lg:snap-start lg:snap-always' : 'h-full'"
   >
-    <!-- ═══════════════════════════════════════════════════════════════════════
-         SECTION 1 : Fond bleu - marque, notes de satisfaction, coordonnées
-         ═══════════════════════════════════════════════════════════════════════ -->
     <section data-theme="dark" :class="blueSectionClass">
       <div
         ref="blueEl"
@@ -89,7 +84,6 @@ const whiteReveal = useScrollReveal(whiteEl)
         <div
           class="flex flex-col items-center gap-6 text-center [@media(min-height:651px)_and_(max-height:760px)]:gap-4 [@media(min-height:569px)_and_(max-height:650px)]:gap-3 [@media(max-height:568px)]:gap-4 lg:flex-row lg:items-start lg:gap-16 lg:text-left"
         >
-          <!-- Colonne gauche : identité -->
           <div class="flex-1">
             <img
               :src="logoSrc"
@@ -293,9 +287,6 @@ const whiteReveal = useScrollReveal(whiteEl)
       </div>
     </section>
 
-    <!-- ═══════════════════════════════════════════════════════════════════════
-         SECTION 2 : Fond blanc - navigation + CTAs + réseaux sociaux + copyright
-         ═══════════════════════════════════════════════════════════════════════ -->
     <section data-theme="light" :class="whiteSectionClass">
       <div
         ref="whiteEl"
@@ -312,7 +303,6 @@ const whiteReveal = useScrollReveal(whiteEl)
         <div
           class="grid grid-cols-2 gap-x-4 gap-y-8 [@media(max-width:1023px)_and_(max-height:610px)]:gap-y-4 md:grid-cols-3 lg:flex lg:items-start lg:gap-x-10"
         >
-          <!-- Nos BUs -->
           <nav aria-label="Nos BUs" class="lg:flex-1">
             <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">NOS BUs</p>
             <ul class="mt-5 space-y-3 text-sm">
@@ -343,7 +333,6 @@ const whiteReveal = useScrollReveal(whiteEl)
             </ul>
           </nav>
 
-          <!-- Notre agence -->
           <nav aria-label="Notre agence" class="lg:flex-1">
             <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">
               NOTRE AGENCE
@@ -368,7 +357,6 @@ const whiteReveal = useScrollReveal(whiteEl)
             </ul>
           </nav>
 
-          <!-- Informations légales -->
           <nav aria-label="Informations légales" class="col-span-2 md:col-span-1 lg:flex-1">
             <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">
               Informations légales
@@ -411,7 +399,6 @@ const whiteReveal = useScrollReveal(whiteEl)
             </ul>
           </nav>
 
-          <!-- Séparateur vertical + bloc contact. -->
           <div class="hidden lg:block lg:w-px lg:self-stretch lg:bg-gray-200" aria-hidden="true" />
 
           <div class="hidden lg:col-span-auto lg:block lg:w-64 lg:shrink-0 lg:p-0 lg:pl-2">
@@ -440,7 +427,6 @@ const whiteReveal = useScrollReveal(whiteEl)
           </div>
         </div>
 
-        <!-- CTAs de conversion -->
         <div
           class="mt-12 [@media(max-width:1023px)_and_(max-height:610px)]:mt-4 border-t border-gray-200 pt-10 [@media(max-width:1023px)_and_(max-height:610px)]:pt-4"
         >

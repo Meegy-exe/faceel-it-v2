@@ -53,17 +53,10 @@ const scrollRootEl = useTemplateRef<HTMLElement>('scrollRoot')
 const isDarkTheme = ref(true)
 
 /**
- * État d'ouverture du menu, POSSÉDÉ ICI mais plus rendu ici (V0.4).
+ * État d'ouverture du menu, possédé ici mais rendu par `MegaMenu.vue`.
  *
- * Le tiroir latéral « push » qui vivait dans cette coquille a été remplacé par
- * un bandeau horizontal en superposition, rendu par `MegaMenu.vue` : le menu
- * n'a plus AUCUN effet sur le layout (il ne pousse plus `<main>`, il le
- * recouvre), donc plus aucune raison d'être possédé par la coquille. Tout ce
- * qui restait ici accordéons dépliés, icônes par entrée, bouton de
- * fermeture  a suivi le balisage.
- *
- * Seul l'état d'ouverture reste ici, parce que `App.vue` doit le remettre à
- * zéro au changement de route (cf. `watch` plus bas).
+ * `App.vue` doit le remettre à zéro au changement de route (cf. `watch` plus
+ * bas) ; c'est la seule raison de le garder dans la coquille.
  */
 const menuOpen = ref(false)
 
@@ -101,9 +94,7 @@ useHead({
   titleTemplate: (title?: string) => title ?? 'Faceel-IT',
 })
 
-/** Coordonnées officielles (V0.1.13, ticket #15, cf. ADR 17)  fournies par
- * le client, reprises ici telles que transmises, pas des valeurs de
- * remplissage. */
+/** Coordonnées officielles fournies par le client, reprises telles que transmises. */
 const PHONE_DISPLAY = '03 59 61 71 88'
 const PHONE_HREF = 'tel:+33359617188'
 const EMAIL = 'contact@faceel-it.com'
@@ -122,20 +113,7 @@ const INSTAGRAM_HREF = 'https://www.instagram.com/faceelit/'
 const GLASSDOOR_HREF =
   'https://www.glassdoor.fr/Avis/Faceel-it-Lille-Avis-EI_IE4844076.0,9_IL.10,15_IM1111.htm'
 
-/**
- * Cible commune des deux CTA de conversion (header, menu mobile, footer).
- *
- * MESURE TEMPORAIRE (V0.1.13, ticket #14→#15, cf. ADR 17) : pointait vers
- * `{ path: '/', hash: '#contact' }` depuis V0.1.12, une section supprimée de
- * `HomeView.vue` en V0.1.13 (doublon avec ces mêmes CTA globaux). Un lien vers
- * une ancre qui n'existe plus ne provoquerait pas d'erreur visible (la page
- * resterait simplement sur place), mais romprait silencieusement la promesse
- * du bouton  pire qu'un lien mort visible. En l'absence de toute page dédiée
- * « contact » ou « recrutement » (site limité à `/`), le mailto direct est la
- * seule destination réelle qui reste : à remplacer par une vraie route dès
- * qu'une page contact existera.
- */
-/** Remplace l'ancien mailto provisoire  page /contact désormais disponible. */
+/** Cible commune des deux CTA de conversion (header, menu mobile, footer). */
 const CONTACT_TO = '/contact-entreprise'
 const REJOINDRE_TO = '/consulter-nos-offres'
 
@@ -147,9 +125,7 @@ const LOCAL_SNAP_FOOTER_ROUTES = new Set([
   '/consulter-nos-offres',
   '/login',
   '/chat',
-  // maj route entreprise
   '/client-chez-faceel-it',
-  // maj route consultant
   '/consultant-chez-faceel-it',
   '/qui-sommes-nous/notre-histoire',
   '/qui-sommes-nous/notre-collectif',
@@ -169,7 +145,6 @@ const LOCAL_SNAP_FOOTER_ROUTES = new Set([
  *  figurer dans un `Set` de chemins exacts. */
 const LOCAL_SNAP_FOOTER_ROUTE_NAMES = new Set(['offre-postuler', 'candidature-spontanee'])
 
-// sans anim footer : pages legales
 const NO_ANIM_FOOTER_ROUTE_NAMES = new Set([
   'mentions-legales',
   'politique-cookies',
@@ -209,7 +184,6 @@ const ArrowRightIcon: FunctionalComponent = () =>
       leave-to-class="opacity-0 blur-md scale-105"
     >
       <div v-if="profileStore.showSelector" class="fixed inset-0 z-[100] flex flex-col bg-white">
-        <!-- flex col mobile -->
         <div class="flex h-full w-full flex-1 flex-col md:flex-row overflow-hidden">
           <button
             type="button"
@@ -280,7 +254,6 @@ const ArrowRightIcon: FunctionalComponent = () =>
            plus bas) : même lien `/chat`, mêmes couleurs, en miniature pour
            tenir dans la barre sans en déformer la hauteur. -->
       <template #mobileChat>
-        <!-- fix wcag contrast + a11y label -->
         <router-link
           v-if="route.path !== '/chat'"
           to="/chat"
@@ -403,7 +376,6 @@ const ArrowRightIcon: FunctionalComponent = () =>
             </BaseButton>
           </template>
 
-          <!-- ordre et couleurs btn navbar : changer de profil (blanc) puis action (vert) -->
           <template v-else-if="profileStore.profile === 'entreprise'">
             <BaseButton
               variant="outline"
@@ -581,7 +553,6 @@ const ArrowRightIcon: FunctionalComponent = () =>
         class="bg-white/95 backdrop-blur-sm text-gray-800 text-sm md:text-base font-medium py-2.5 px-5 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-gray-100 cursor-default opacity-0 translate-x-2 pointer-events-none transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0"
         >Une question ?</span
       >
-      <!-- fix wcag contrast + a11y label -->
       <router-link
         to="/chat"
         aria-label="it - Ouvrir le ChatBot"

@@ -3,7 +3,6 @@ import { computed, useTemplateRef } from 'vue'
 import type { RouteLocationRaw } from 'vue-router'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 
-// anim realisations
 const realisationsEl = useTemplateRef<HTMLElement>('realisationsEl')
 const realisationsReveal = useScrollReveal(realisationsEl)
 const isRealisationsVisible = computed(() => realisationsReveal.value !== 'hidden')
@@ -53,20 +52,16 @@ const CASE_STUDIES: CaseStudy[] = [
     to: { name: 'reference-adeo' },
     bgColor: 'bg-[#059dab]',
   },
-  // retire cartes vides
 ]
 </script>
 
 <template>
-  <!-- SECTION 4 (Cas d'usage) galerie (portfolio immersif, image + overlay). -->
-  <!-- fix hauteur mobile -->
   <section
     id="realisations"
     ref="realisationsEl"
     data-theme="light"
     class="relative min-h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center pt-24 pb-10 sm:pt-28 sm:pb-20"
   >
-    <!-- en tete, fondu vers le haut -->
     <div
       class="mx-auto max-w-3xl px-4 text-center"
       :class="
@@ -89,7 +84,6 @@ const CASE_STUDIES: CaseStudy[] = [
       <!-- `study.to` : cas client réel documenté par sa propre page (ex.
              Boulanger) la carte entière devient un lien ; absent pour les
              autres (mockups), qui restent de simples `<div>`. -->
-      <!-- cascade cartes -->
       <component
         :is="study.to ? 'RouterLink' : 'div'"
         v-for="(study, index) in CASE_STUDIES"

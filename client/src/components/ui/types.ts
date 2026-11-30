@@ -11,10 +11,6 @@ import type { RouteLocationRaw } from 'vue-router'
  * `features/` ni de `views/`. Aucun type métier ici, uniquement du visuel.
  */
 
-/* -------------------------------------------------------------------------- */
-/* BaseButton                                                                 */
-/* -------------------------------------------------------------------------- */
-
 /**
  * `accent` est un aplat de vert plein - ce qui semble contredire la règle de
  * `CardTone` (l'accent jamais en surface). Ce n'est pas une contradiction :
@@ -30,10 +26,6 @@ export type ButtonVariant = 'primary' | 'outline' | 'ghost' | 'accent'
 
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
-/* -------------------------------------------------------------------------- */
-/* Cible de navigation                                                        */
-/* -------------------------------------------------------------------------- */
-
 /**
  * Destination d'un élément cliquable. `to` produit un `<RouterLink>`, `href`
  * un `<a>`, l'absence des deux un `<button>`. Les deux restent optionnels pour
@@ -43,10 +35,6 @@ export interface Navigable {
   to?: RouteLocationRaw
   href?: string
 }
-
-/* -------------------------------------------------------------------------- */
-/* MegaMenu                                                                   */
-/* -------------------------------------------------------------------------- */
 
 /** Lien terminal d'un panneau de méga-menu. */
 export interface MegaMenuLink extends Navigable {
@@ -73,14 +61,6 @@ export type FooterColumn = MegaMenuColumn
 /**
  * Entrée de premier niveau. Avec `columns` elle devient une section
  * accordéon du tiroir (Sidebar, cf. `MegaMenu.vue`) ; sans, un simple lien.
- *
- * `MegaMenuFeature`/`feature` (encart mis en avant à droite d'un panneau
- * déroulant desktop) a été retiré en V0.1.24 avec le pivot vers un menu
- * latéral (cf. `docs/DECISIONS.md`) : sans consommateur (`mainNav.ts` n'a
- * jamais posé ce champ) et sans plus aucun panneau desktop pour l'accueillir
- * - même principe que le retrait d'un composant entièrement orphelin
- * (`DataCore`/`WaveRibbon`…), appliqué ici à un champ de type plutôt qu'à un
- * composant entier.
  */
 export interface MegaMenuEntry extends Navigable {
   /** Identifiant stable : sert d'ancre à `aria-controls`. Doit être unique. */
@@ -88,10 +68,6 @@ export interface MegaMenuEntry extends Navigable {
   label: string
   columns?: MegaMenuColumn[]
 }
-
-/* -------------------------------------------------------------------------- */
-/* HighlightCard                                                              */
-/* -------------------------------------------------------------------------- */
 
 /**
  * Palette de la carte au repos. Le survol inverse toujours vers le sombre.
@@ -122,10 +98,6 @@ export type CardTone = 'light' | 'dark'
  * type sert désormais les deux composants, pas uniquement `HighlightCard`.
  */
 export type CardSize = 'md' | 'lg'
-
-/* -------------------------------------------------------------------------- */
-/* AnimatedBackground                                                         */
-/* -------------------------------------------------------------------------- */
 
 export type BackgroundVariant = 'pixels' | 'grid' | 'aurora'
 

@@ -9,7 +9,6 @@ useSeo({
     "Politique de cookies de Faceel-IT, ESN à Wasquehal : cookies utilisés sur le site et gestion de vos préférences.",
 })
 
-// meme pattern que TheFooter
 const isCookieModalOpen = ref(false)
 </script>
 
@@ -19,7 +18,6 @@ const isCookieModalOpen = ref(false)
       <h1 class="font-display text-4xl font-extrabold tracking-tight text-primary-900">
         Politique de gestion des cookies
       </h1>
-      <!-- maj texte cookies -->
       <p class="mt-3 text-sm text-primary-900/50">Dernière mise à jour : 5 Novembre 2026</p>
 
       <div class="mt-12 space-y-12 text-base leading-relaxed text-primary-900/80">
@@ -54,7 +52,6 @@ const isCookieModalOpen = ref(false)
             site ne pourrait pas fonctionner correctement sans eux.
           </p>
 
-          <!-- cookies techniques uniquement -->
           <div class="mt-8">
             <h3 class="text-xl font-bold text-primary-900">Cookies strictement nécessaires</h3>
             <p class="mt-3">

@@ -87,7 +87,6 @@ function resetSportTimer() {
   }, 5_000)
 }
 
-// clic manuel sur la fleche : avance + relance le minuteur
 function handleNextEventsSlideClick() {
   nextEventsSlide()
   resetSportTimer()
@@ -102,9 +101,7 @@ watch(evenementsReveal, (state) => {
   }
 })
 
-/* -------------------------------------------------------------------------- */
 /* Nos événements galerie photo                                             */
-/* -------------------------------------------------------------------------- */
 
 interface EventPhoto {
   src: string
@@ -167,13 +164,11 @@ onBeforeUnmount(() => {
       leave-to-class="opacity-0 -translate-y-4"
       mode="out-in"
     >
-      <!-- SLIDE 1 : galerie événements équipe -->
       <div v-if="activeEventsSlide === 'events'" key="events" class="w-full min-h-0">
         <header
           class="mx-auto max-w-3xl text-center transition-all duration-700 ease-out motion-reduce:transition-none"
           :class="scrollRevealClass(evenementsReveal)"
         >
-          <!-- titre en gras -->
           <h2
             class="mt-4 font-display font-bold text-3xl leading-tight text-balance text-primary-900 [@media(max-height:885px)]:text-2xl md:text-display"
           >
@@ -185,7 +180,6 @@ onBeforeUnmount(() => {
           </p>
         </header>
 
-        <!-- Grille bento masquée sur mobile, visible à partir de sm: -->
         <ul
           class="mx-auto mt-12 hidden w-full max-w-6xl grid-cols-2 auto-rows-[9rem] gap-4 sm:grid sm:grid-cols-4 sm:auto-rows-[10rem] lg:auto-rows-[12rem]"
         >
@@ -205,7 +199,6 @@ onBeforeUnmount(() => {
           </li>
         </ul>
 
-        <!-- Slider automatique visible sur mobile uniquement -->
         <div
           class="relative mx-auto mt-10 [@media(max-height:568px)]:mt-2 h-72 min-h-0 [@media(max-height:568px)]:max-h-[30dvh] [@media(max-height:568px)]:min-h-[100px] w-full overflow-hidden rounded-xl sm:hidden"
           @mouseenter="stopMobilePhotoAutoplay"
@@ -264,13 +257,11 @@ onBeforeUnmount(() => {
         </RouterLink>
       </div>
 
-      <!-- SLIDE 3 : design sport -->
       <div
         v-else
         key="sport"
         class="mx-auto flex w-full max-w-6xl min-h-0 flex-col gap-10 [@media(min-height:569px)_and_(max-height:690px)]:gap-3 [@media(max-height:568px)]:gap-4 lg:grid lg:grid-cols-2 lg:items-center"
       >
-        <!-- Colonne gauche : texte -->
         <div>
           <p
             class="mb-4 text-sm font-bold uppercase tracking-widest text-accent-500 [@media(max-height:885px)]:hidden"
@@ -299,7 +290,6 @@ onBeforeUnmount(() => {
           </div>
         </div>
 
-        <!-- Colonne droite : grille d'images -->
         <div
           class="grid shrink min-h-0 grid-cols-2 grid-rows-2 gap-3 h-[250px] [@media(min-height:691px)_and_(max-height:900px)]:max-h-[35vh] [@media(min-height:569px)_and_(max-height:690px)]:max-h-[30vh] [@media(max-height:568px)]:max-h-[25vh] md:h-[360px] lg:h-[420px]"
         >

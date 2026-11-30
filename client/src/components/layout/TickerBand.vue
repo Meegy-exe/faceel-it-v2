@@ -68,7 +68,6 @@ function stopDrag() {
   isDragging.value = false
 }
 
-// sortie de piste : stoppe le drag et relance la rotation auto
 function handleSliderMouseLeave() {
   stopDrag()
   resumeCarousel()
@@ -126,7 +125,6 @@ onBeforeUnmount(pauseCarousel)
   <div
     class="absolute top-16 left-0 z-30 w-full bg-gray-50 border-b border-gray-200 h-16 lg:h-20 lg:top-20"
   >
-    <!-- centre bandeau -->
     <div
       class="flex flex-col items-center justify-center w-full h-full max-w-[1920px] mx-auto px-4 bg-gray-50 text-center"
     >
@@ -145,7 +143,6 @@ onBeforeUnmount(pauseCarousel)
         @touchmove="onDrag"
         @scroll="onSliderScroll"
       >
-        <!-- liens events linkedin externes -->
         <a
           v-for="event in EVENTS"
           :key="event.title"

@@ -15,7 +15,6 @@ const infoReveal = useScrollReveal(infoEl)
     <h2
       class="shrink-0 mb-8 [@media(max-height:568px)]:mb-4 text-center font-display text-display text-balance text-white [@media(min-height:569px)_and_(max-height:690px)]:text-4xl [@media(max-height:568px)]:text-3xl lg:mb-12"
     >
-      <!-- seo local -->
       Où nous trouver à Wasquehal, au coeur de la Métropole lilloise
     </h2>
 
@@ -56,7 +55,6 @@ const infoReveal = useScrollReveal(infoEl)
             </radialGradient>
           </defs>
 
-          <!-- Halo circulaire de fond -->
           <circle cx="432" cy="433" r="406" fill="url(#mapHalo)" />
           <circle
             cx="432"
@@ -221,7 +219,6 @@ const infoReveal = useScrollReveal(infoEl)
           </div>
         </div>
 
-        <!-- Pastille statut -->
         <div class="flex items-center gap-3 pt-4 lg:pt-8">
           <span class="relative flex size-3">
             <span

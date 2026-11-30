@@ -18,7 +18,6 @@ import { useSeo } from '@/composables/useSeo'
  * BU, pas un contenu final à publier tel quel.
  */
 useSeo({
-  // seo local
   title: 'Data & IA - ESN à Wasquehal, dans la métropole lilloise',
   description:
     'La BU Data & IA de Faceel-IT, ESN basée à Wasquehal, déploie vos projets Data et ' +
@@ -27,33 +26,27 @@ useSeo({
 
 const router = useRouter()
 
-// anim hero
 const heroEl = useTemplateRef<HTMLElement>('heroEl')
 const heroReveal = useScrollReveal(heroEl)
 const isHeroVisible = computed(() => heroReveal.value !== 'hidden')
 
-// anim expertise
 const expertiseEl = useTemplateRef<HTMLElement>('expertiseEl')
 const expertiseReveal = useScrollReveal(expertiseEl)
 const isExpertiseVisible = computed(() => expertiseReveal.value !== 'hidden')
 
-// anim execution
 const executionEl = useTemplateRef<HTMLElement>('executionEl')
 const executionReveal = useScrollReveal(executionEl)
 const isExecutionVisible = computed(() => executionReveal.value !== 'hidden')
 
 
-// anim temoignage
 const temoignageEl = useTemplateRef<HTMLElement>('temoignageEl')
 const temoignageReveal = useScrollReveal(temoignageEl)
 const isTemoignageVisible = computed(() => temoignageReveal.value !== 'hidden')
 
-// anim parlons ia
 const parlonsIaEl = useTemplateRef<HTMLElement>('parlonsIaEl')
 const parlonsIaReveal = useScrollReveal(parlonsIaEl)
 const isParlonsIaVisible = computed(() => parlonsIaReveal.value !== 'hidden')
 
-// anim jobs
 const jobsEl = useTemplateRef<HTMLElement>('jobsEl')
 const jobsReveal = useScrollReveal(jobsEl)
 const isJobsVisible = computed(() => jobsReveal.value !== 'hidden')
@@ -192,7 +185,6 @@ const nextIaCard = () => {
 onMounted(startIaCarousel)
 onUnmounted(stopIaCarousel)
 
-// liste offres data
 const allJobs = [
   {
     id: 201,
@@ -236,10 +228,8 @@ const allJobs = [
   },
 ]
 
-// ne garde que les offres de la bu data
 const dataJobs = computed(() => allJobs.filter((job) => job.buTag === 'Data'))
 
-// modale offre : apercu rapide au clic sur la carte
 type Job = (typeof allJobs)[number]
 const selectedJob = ref<Job | null>(null)
 const isModalOpen = ref(false)
@@ -253,12 +243,10 @@ function closeModal() {
   isModalOpen.value = false
 }
 
-// redirige vers la fiche complete de l'offre
 function goToJob(id: number) {
   router.push({ name: 'offre-detail', params: { id } })
 }
 
-// clic "voir l'offre complete" : navigue puis ferme la modale
 function goToSelectedJobDetail() {
   if (!selectedJob.value) return
   goToJob(selectedJob.value.id)
@@ -278,7 +266,6 @@ function goToSelectedJobDetail() {
       data-theme="dark"
       class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden flex flex-col gap-8 bg-gradient-to-b from-[#000066] from-60% to-[#00001a] px-4 pt-24 pb-12 text-center sm:px-6 lg:px-8 xl:px-12"
     >
-      <!-- halo central derriere les cartes -->
       <div
         aria-hidden="true"
         class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[80%] w-[90%] max-w-4xl -translate-x-1/2 -translate-y-1/2 rounded-[4rem] bg-primary-500/30 blur-[80px]"
@@ -422,7 +409,6 @@ function goToSelectedJobDetail() {
       data-theme="light"
       class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center px-4 pt-24 pb-12 sm:px-6 lg:px-8 xl:px-12"
     >
-      <!-- en tete, fondu vers le haut -->
       <div
         class="mx-auto flex max-w-3xl flex-col items-center text-center"
         :class="
@@ -446,7 +432,6 @@ function goToSelectedJobDetail() {
       <div
         class="expertise-grid mx-auto mt-16 grid w-full max-w-[1400px] grid-cols-1 gap-6 sm:gap-8 md:mt-24 md:grid-cols-3 xl:gap-10"
       >
-        <!-- cascade cartes -->
         <article
           v-for="(offer, index) in EXPERTISE_OFFERS"
           :key="offer.name"
@@ -510,7 +495,6 @@ function goToSelectedJobDetail() {
       data-theme="dark"
       class="relative min-h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-4 py-20 sm:px-6 md:py-32 lg:px-8 xl:px-12"
     >
-      <!-- degrade fond, effet deep ambient -->
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-primary-700/40 to-transparent"
@@ -519,7 +503,6 @@ function goToSelectedJobDetail() {
       <div
         class="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-2 md:items-center md:gap-16 xl:gap-24"
       >
-        <!-- Colonne gauche : image, glisse depuis la gauche -->
         <img
           :src="imgFaceel04"
           alt="Équipe Faceel-IT en intervention chez un client."
@@ -531,7 +514,6 @@ function goToSelectedJobDetail() {
           "
         />
 
-        <!-- Colonne droite : texte -->
         <div>
           <h2
             class="font-display text-2xl font-black text-white sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl"
@@ -543,7 +525,6 @@ function goToSelectedJobDetail() {
           >
             Au-delà du <strong>conseil data</strong>, une force d'exécution.
           </h2>
-          <!-- glisse depuis la droite -->
           <div
             class="mt-3 space-y-3 text-sm leading-relaxed text-white sm:text-base md:mt-4 md:space-y-4 md:text-lg xl:text-xl"
             :class="
@@ -702,14 +683,12 @@ function goToSelectedJobDetail() {
          des thèmes avec la section suivante (Parlons IA, elle aussi
          `data-theme="light"`) signalé tel quel, Parlons IA n'a pas été
          touchée (hors du périmètre demandé). -->
-    <!-- compense hauteur navbar -->
     <section
       id="temoignage"
       ref="temoignageEl"
       data-theme="light"
       class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white grid grid-cols-1 pt-24 lg:grid-cols-2 lg:pt-0"
     >
-      <!-- fix hauteur temoignages -->
       <div class="flex flex-col justify-center px-8 pb-6 lg:px-24 lg:py-12">
         <p
           class="text-sm font-bold uppercase tracking-widest text-accent-500"
@@ -722,7 +701,6 @@ function goToSelectedJobDetail() {
           Surtitre
         </p>
 
-        <!-- glisse depuis la gauche -->
         <div
           class="mt-6 flex flex-col"
           :class="
@@ -816,23 +794,19 @@ function goToSelectedJobDetail() {
          convention du projet. Ça crée par ailleurs une nouvelle rupture
          d'alternance stricte des thèmes avec la section suivante (Offres,
          déjà `dark`) : signalé tel quel, Offres n'a pas été touchée. -->
-    <!-- compense hauteur navbar -->
     <section
       id="parlons-ia"
       ref="parlonsIaEl"
       data-theme="dark"
       class="relative min-h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center pt-24 pb-6 sm:pt-28 sm:pb-20"
     >
-      <!-- halo central derriere la grille de cartes -->
       <div
         aria-hidden="true"
         class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[80%] w-[90%] max-w-4xl -translate-x-1/2 -translate-y-1/2 rounded-[4rem] bg-primary-500/30 blur-[80px]"
       />
 
       <div class="mx-auto w-full max-w-[1400px] px-6">
-        <!-- ajuste hauteur mobile -->
         <div class="mb-4 grid grid-cols-1 gap-3 sm:mb-16 sm:gap-8 md:grid-cols-2">
-          <!-- glisse depuis la gauche -->
           <div
             :class="
               isParlonsIaVisible
@@ -844,7 +818,6 @@ function goToSelectedJobDetail() {
               Vos projets <strong>métier, accélérés</strong> par l'intelligence artificielle.
             </h2>
           </div>
-          <!-- glisse depuis la droite -->
           <div
             class="flex items-center"
             :class="
@@ -853,7 +826,6 @@ function goToSelectedJobDetail() {
                 : 'translate-x-8 opacity-0'
             "
           >
-            <!-- texte raccourci -->
             <p class="text-base leading-relaxed text-white sm:text-lg">
               De l'<strong>automatisation des processus</strong> aux <strong>agents IA sur mesure</strong>,
               l'intelligence artificielle transforme vos processus métier. Explorez ce potentiel avec
@@ -953,15 +925,12 @@ function goToSelectedJobDetail() {
       </div>
     </section>
 
-    <!-- compense hauteur navbar -->
-    <!-- section offres, fond blanc -->
     <section
       id="offres"
       ref="jobsEl"
       data-theme="light"
       class="relative min-h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center px-8 pt-24 pb-6 text-center sm:py-24 md:py-32 lg:px-24"
     >
-      <!-- en tete, fondu vers le haut -->
       <div
         :class="
           isJobsVisible
@@ -983,12 +952,10 @@ function goToSelectedJobDetail() {
         </p>
       </div>
 
-      <!-- defilement horizontal offres -->
       <div
         v-if="dataJobs.length > 0"
         class="mx-auto mt-4 flex w-full max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto pb-4 hide-scrollbar sm:mt-10 lg:grid lg:grid-cols-3 lg:gap-12 lg:overflow-visible lg:pb-0"
       >
-        <!-- cache ombre mobile -->
         <div
           v-for="(job, index) in dataJobs"
           :key="index"
@@ -1002,7 +969,6 @@ function goToSelectedJobDetail() {
           @click="openModal(job)"
         >
           <div>
-            <!-- lien sur titre -->
             <router-link
               :to="{ name: 'offre-detail', params: { id: job.id } }"
               class="block text-2xl font-bold text-[#000066] transition-colors hover:text-accent-500 md:text-3xl"
@@ -1013,7 +979,6 @@ function goToSelectedJobDetail() {
             <p class="mt-2 text-sm text-gray-700">{{ job.contract }} - {{ job.location }}</p>
           </div>
 
-          <!-- resume court -->
           <p class="my-4 line-clamp-2 text-sm leading-relaxed text-gray-600 md:my-6">
             {{ job.shortDescription }}
           </p>
@@ -1029,7 +994,6 @@ function goToSelectedJobDetail() {
             </span>
           </div>
 
-          <!-- masque fleche mobile -->
           <button
             type="button"
             aria-label="Voir la fiche complete de l'offre"
@@ -1049,7 +1013,6 @@ function goToSelectedJobDetail() {
           </button>
         </div>
       </div>
-      <!-- fallback zero offre -->
       <p v-else class="mt-4 text-center text-primary-900/80 sm:mt-10">
         Aucune offre spécifique pour le moment. N'hésitez pas à nous envoyer une candidature
         spontanée !
@@ -1070,7 +1033,6 @@ function goToSelectedJobDetail() {
     <TheFooter full-page-scroll />
   </div>
 
-  <!-- modale offre, apercu rapide -->
   <Teleport to="body">
     <div
       v-if="isModalOpen && selectedJob"

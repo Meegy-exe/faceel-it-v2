@@ -32,7 +32,6 @@ const quickActions = [
   <div>
     <h1 class="font-display text-2xl font-bold text-white">Dashboard</h1>
 
-    <!-- Vue d'ensemble -->
     <section class="mt-8">
       <h2 class="text-sm font-semibold uppercase tracking-widest text-white/60">Vue d'ensemble</h2>
 
@@ -91,7 +90,6 @@ const quickActions = [
       </div>
     </section>
 
-    <!-- Zone réservée Super-Admin -->
     <section v-if="auth.isSuperAdmin" class="mt-10">
       <h2 class="text-sm font-semibold uppercase tracking-widest text-white/60">Super-Admin</h2>
       <div class="mt-4 flex gap-4">
@@ -112,7 +110,6 @@ const quickActions = [
       </div>
     </section>
 
-    <!-- Actions rapides -->
     <section class="mt-10">
       <h2 class="text-sm font-semibold uppercase tracking-widest text-white/60">Actions rapides</h2>
 

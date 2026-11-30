@@ -44,7 +44,6 @@ function handleSubmit() {
       data-theme="dark"
       class="h-dvh shrink-0 w-full snap-start snap-always flex flex-col lg:flex-row bg-[#000066]"
     >
-      <!-- Colonne gauche - branding -->
       <div class="relative hidden lg:flex lg:w-1/2 items-center justify-center overflow-hidden">
         <img
           :src="photoAfterwork"
@@ -55,7 +54,6 @@ function handleSubmit() {
         <div class="absolute inset-0 bg-[#000066]/85" />
 
         <div class="relative z-10 flex flex-col items-center gap-10 px-12">
-          <!-- Carte glassmorphism -->
           <div
             class="w-full max-w-lg rounded-2xl border border-white/20 bg-white/10 p-10 backdrop-blur-md"
           >
@@ -75,7 +73,6 @@ function handleSubmit() {
             </div>
           </div>
 
-          <!-- Pastille statut -->
           <div class="flex items-center gap-2">
             <span class="relative flex size-2.5">
               <span
@@ -88,7 +85,6 @@ function handleSubmit() {
         </div>
       </div>
 
-      <!-- Colonne droite - formulaire -->
       <div
         class="flex w-full flex-col items-center justify-center px-6 py-16 lg:w-1/2 lg:px-16 pt-24 lg:pt-16"
       >
@@ -209,7 +205,6 @@ function handleSubmit() {
       <TheFooter />
     </section>
   </div>
-  <!-- /conteneur snap -->
 </template>
 
 <style scoped>

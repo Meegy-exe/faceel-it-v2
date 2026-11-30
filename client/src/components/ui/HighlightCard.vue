@@ -25,12 +25,10 @@ interface Props extends Navigable {
   /**
    * Ombre renforcée en permanence (`shadow-lift`, déjà le jeton utilisé au
    * survol des cartes interactives) plutôt que la `shadow-soft` par défaut
-   * pour une carte mise en avant hors interaction. Introduit en V0.1.17 pour
-   * la carte active de `CoverCarousel` ; depuis V0.1.18 (« naked slider »,
-   * cf. ADR 22), cette section utilise `CarouselSlideContent` (aucun encart,
-   * donc aucune ombre)  `elevated` n'a plus de consommateur en production,
-   * conservé pour un futur usage de `HighlightCard` hors carrousel (même
-   * principe que le créneau `icon`, cf. ADR 15).
+   * pour une carte mise en avant hors interaction. Sans consommateur en
+   * production (`CoverCarousel` utilise `CarouselSlideContent`, cf. ADR 22),
+   * conservé pour un futur usage hors carrousel (comme le créneau `icon`,
+   * cf. ADR 15).
    */
   elevated?: boolean
   /**
@@ -128,7 +126,7 @@ const tone = computed(() => TONES[props.tone])
 /**
  * Marges et typographie de titre par gabarit (`CardSize`, cf. `types.ts`).
  * `md` reprend l'habillage d'origine (grille, plusieurs cartes visibles) ;
- * `lg` (V0.1.15, `CardCarousel`) agrandit les deux pour une carte seule qui
+ * `lg` (`CardCarousel`) agrandit les deux pour une carte seule qui
  * occupe toute l'attention `text-display` est le palier immédiatement
  * au-dessus de `text-title` dans l'échelle fluide de `main.css`, déjà
  * utilisé pour les titres de section (`<h2>`) : la carte devient le second

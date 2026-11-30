@@ -49,15 +49,13 @@ const props = withDefaults(
     /**
      * Largeur du front de vague, en NOMBRE DE CASES  donc solidaire de
      * `cellSize` : resserrer la maille sans augmenter cette valeur d'autant
-     * rétrécirait le front à l'écran dans la même proportion. Les deux ont été
-     * ajustés ensemble (46/6 → 18/14).
+     * rétrécirait le front à l'écran dans la même proportion.
      */
     waveWidth?: number
     /**
      * Amplitude de l'ondulation du front, en nombre de cases : de combien la
      * crête avance ou recule selon l'endroit où on la regarde le long de son
-     * axe. À 0, le front redevient la droite parfaite de l'itération
-     * précédente.
+     * axe. À 0, le front est une droite parfaite.
      */
     waveAmplitude?: number
     /** Fréquence SPATIALE de l'ondulation, en radians par case de `j`

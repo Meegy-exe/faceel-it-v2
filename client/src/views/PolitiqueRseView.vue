@@ -15,11 +15,6 @@ useSeo({
 const waveCanvas = ref<HTMLCanvasElement | null>(null)
 useWaveCanvas(waveCanvas)
 
-/* -------------------------------------------------------------------------- */
-/* Politique RSE - récupéré depuis l'ancienne section de HomeView.vue        */
-/* (retirée depuis, cf. historique git) : contenu repris tel quel.           */
-/* -------------------------------------------------------------------------- */
-
 interface RseCard {
   title: string
   description: string
@@ -63,7 +58,6 @@ function activeRse(index: number): RseCard {
   <div
     class="h-screen w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory scroll-smooth bg-primary-950"
   >
-    <!-- Section 1 : Hero -->
     <section
       data-theme="dark"
       class="relative min-h-screen w-full snap-start snap-always flex flex-col items-start justify-center overflow-hidden px-4 py-20 text-left"
@@ -93,7 +87,6 @@ function activeRse(index: number): RseCard {
       </div>
     </section>
 
-    <!-- Section 2 : Les engagements -->
     <section
       data-theme="light"
       class="relative min-h-screen w-full snap-start snap-always flex items-center justify-center bg-white px-4 py-20"
@@ -121,7 +114,6 @@ function activeRse(index: number): RseCard {
       </div>
     </section>
 
-    <!-- Section 3 : Footer -->
     <section data-theme="dark" class="w-full snap-start snap-always">
       <TheFooter />
     </section>

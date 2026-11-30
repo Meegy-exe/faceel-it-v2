@@ -8,17 +8,14 @@ watch(
   () => props.isOpen,
   (open) => {
     if (open) {
-      // bloque scroll
       document.body.classList.add('overflow-hidden')
     } else {
-      // libere scroll
       document.body.classList.remove('overflow-hidden')
     }
   },
 )
 
 onUnmounted(() => {
-  // libere scroll
   document.body.classList.remove('overflow-hidden')
 })
 </script>
@@ -45,7 +42,6 @@ onUnmounted(() => {
           appear
         >
           <div class="flex w-full max-w-2xl max-h-[90vh] flex-col rounded-2xl bg-white shadow-2xl">
-            <!-- Corps scrollable -->
             <div class="flex-1 overflow-y-auto px-6 pt-8 pb-4">
               <div class="mb-6 flex items-start justify-between gap-4">
                 <h2 class="font-display text-2xl font-extrabold text-primary-900">
@@ -75,7 +71,6 @@ onUnmounted(() => {
               </p>
 
               <div class="space-y-4">
-                <!-- Catégorie 1 : Strictement nécessaires -->
                 <div class="rounded-xl border border-gray-100 bg-gray-50 p-5">
                   <div class="flex items-start justify-between gap-4">
                     <div class="flex-1">
@@ -96,7 +91,6 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <!-- Bouton fixe en bas -->
             <div
               class="shrink-0 rounded-b-2xl border-t border-gray-100 bg-gray-50 px-6 py-5"
             >

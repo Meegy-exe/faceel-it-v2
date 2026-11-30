@@ -25,10 +25,8 @@ const recruitReveal = useScrollReveal(recruitEl)
 const partnersEl = useTemplateRef<HTMLElement>('partnersEl')
 const partnersReveal = useScrollReveal(partnersEl)
 
-// cascade sur les 3 cartes partenariats
 const CARD_DELAYS = ['delay-0', 'delay-150', 'delay-300']
 
-// fleches carrousel partenaires
 const partnersCarouselEl = useTemplateRef<HTMLElement>('partnersCarouselEl')
 
 function scrollPartnersPrev() {
@@ -49,10 +47,6 @@ function scrollPartnersNext() {
   <div
     class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory scroll-smooth bg-primary-950"
   >
-    <!-- ==================================================================
-         1. HERO 50/50, texte à gauche / photo cyclistes à droite.
-         ================================================================== -->
-    <!-- fix responsive sport -->
     <section
       data-theme="dark"
       class="w-full shrink-0 snap-start snap-always h-dvh overflow-hidden flex flex-col lg:grid lg:grid-cols-2 bg-primary-950"
@@ -62,7 +56,6 @@ function scrollPartnersNext() {
         class="flex flex-col justify-center px-6 pt-24 lg:px-16 lg:pt-0 xl:px-24 h-[50vh] lg:h-full transition-all duration-700 ease-out motion-reduce:transition-none"
         :class="scrollRevealClass(heroReveal)"
       >
-        <!-- fix contraste ariane -->
         <p class="text-white/80 mb-3 font-medium sm:mb-6">
           Accueil / <span class="text-accent-500">Sport &amp; sponsoring</span>
         </p>
@@ -88,10 +81,6 @@ function scrollPartnersNext() {
       </div>
     </section>
 
-    <!-- ==================================================================
-         2. LA VIE D'ÉQUIPE fond bleu foncé, texte + grille d'images.
-         ================================================================== -->
-    <!-- fix responsive sport -->
     <section
       data-theme="light"
       class="w-full shrink-0 snap-start snap-always h-dvh overflow-hidden flex items-center bg-white text-primary-950 px-6 pt-24 lg:px-12 lg:pt-0"
@@ -115,9 +104,7 @@ function scrollPartnersNext() {
             bureau pour que les équipes se connaissent vraiment. Deux séances hebdomadaires sont
             aussi ouvertes à distance, pour ne pas exclure celles et ceux en mission ailleurs.
           </p>
-          <!-- force badges en ligne -->
           <div class="w-full flex flex-wrap items-center gap-2">
-            <!-- w-fit badges -->
             <span
               v-for="badge in [
                 'Afterwork mensuel',
@@ -133,7 +120,6 @@ function scrollPartnersNext() {
           </div>
         </div>
 
-        <!-- bride image mobile -->
         <div
           class="grid grid-cols-2 grid-rows-2 gap-4 h-[200px] lg:h-[500px] transition-all duration-700 ease-out motion-reduce:transition-none"
           :class="scrollRevealClass(teamReveal, 'right')"
@@ -169,10 +155,6 @@ function scrollPartnersNext() {
       </div>
     </section>
 
-    <!-- ==================================================================
-         3. SPORT & RECRUTEMENT fond bleu foncé, texte + image.
-         ================================================================== -->
-    <!-- fix responsive sport -->
     <section
       data-theme="dark"
       class="w-full shrink-0 snap-start snap-always h-dvh overflow-hidden flex items-center bg-primary-950 text-white px-6 pt-24 lg:px-12 lg:pt-0"
@@ -201,7 +183,6 @@ function scrollPartnersNext() {
           </RouterLink>
         </div>
 
-        <!-- bride image mobile -->
         <div
           class="h-[200px] lg:h-[500px] overflow-hidden rounded-2xl transition-all duration-700 ease-out motion-reduce:transition-none"
           :class="scrollRevealClass(recruitReveal, 'right')"
@@ -217,10 +198,6 @@ function scrollPartnersNext() {
       </div>
     </section>
 
-    <!-- ==================================================================
-         4. NOS PARTENARIATS fond beige clair, 3 cartes.
-         ================================================================== -->
-    <!-- fix responsive sport -->
     <section
       data-theme="light"
       class="w-full shrink-0 snap-start snap-always min-h-dvh flex flex-col justify-center bg-gray-50 text-primary-950 px-6 pt-24 pb-12 lg:px-12 lg:pt-12"
@@ -243,12 +220,10 @@ function scrollPartnersNext() {
         </p>
       </div>
 
-      <!-- carrousel partenariats -->
       <div
         ref="partnersCarouselEl"
         class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 shadow-none hide-scrollbar md:grid md:grid-cols-3 md:gap-0 md:overflow-hidden md:pb-0 md:rounded-2xl md:border md:border-gray-200 md:shadow-xl"
       >
-        <!-- supprime ombre carree -->
         <article
           class="w-[85vw] shrink-0 snap-center rounded-2xl border border-gray-200 bg-white p-6 transition-all duration-700 ease-out motion-reduce:transition-none md:w-auto md:rounded-none md:border-0 md:border-r md:p-8"
           :class="[scrollRevealClass(partnersReveal), CARD_DELAYS[0]]"
@@ -290,7 +265,6 @@ function scrollPartnersNext() {
         </article>
       </div>
 
-      <!-- fleches carrousel partenaires -->
       <div class="mt-6 flex justify-center gap-4 md:hidden">
         <button
           type="button"

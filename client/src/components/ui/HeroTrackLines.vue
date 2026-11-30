@@ -52,10 +52,10 @@ function render(elapsedSec: number) {
   // 1. MASQUE D'OPACITÉ (Protection du texte à gauche)
   // Dégradé linéaire horizontal : invisible à gauche, éclatant à droite
   const gradient = ctx.createLinearGradient(0, 0, width, 0)
-  gradient.addColorStop(0, `rgba(${ACCENT_RGB}, 0)`) // 0% : Totalement transparent
+  gradient.addColorStop(0, `rgba(${ACCENT_RGB}, 0)`)
   gradient.addColorStop(0.35, `rgba(${ACCENT_RGB}, 0)`) // 35% : Protège le texte "Faceelitez votre passion"
-  gradient.addColorStop(0.65, `rgba(${ACCENT_RGB}, 0.8)`) // 65% : Point de focus et torsion
-  gradient.addColorStop(1, `rgba(${ACCENT_RGB}, 0.2)`) // 100% : Fin de l'écran, fondu doux
+  gradient.addColorStop(0.65, `rgba(${ACCENT_RGB}, 0.8)`)
+  gradient.addColorStop(1, `rgba(${ACCENT_RGB}, 0.2)`)
 
   ctx.strokeStyle = gradient
   ctx.lineWidth = 1.2
@@ -69,7 +69,6 @@ function render(elapsedSec: number) {
   for (let i = 0; i < props.lineCount; i++) {
     ctx.beginPath()
 
-    // Index normalisé de -1 à 1 pour écarter les lignes de part et d'autre du centre
     const normI = (i / (props.lineCount - 1)) * 2 - 1
 
     // Le déphasage (phaseShift) est le secret du "pli" 3D.

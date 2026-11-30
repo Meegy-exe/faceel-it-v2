@@ -25,8 +25,6 @@ export interface KeywordEntry {
 // {{name}} est interpolé par le composant appelant depuis l'état collecté.
 
 export const chatFlow: Record<string, ChatStep> = {
-  // ─── ENTRÉE ────────────────────────────────────────────────────────────────
-
   start: {
     messages: [
       "Salut 👋 Moi c'est Faceelbot. Avant de vous raconter ma vie : on vous appelle comment ?",
@@ -49,11 +47,8 @@ export const chatFlow: Record<string, ChatStep> = {
     ],
   },
 
-  // ─── CLIENT ────────────────────────────────────────────────────────────────
-
   client: {
     messages: ['Ok, on parle boulot. Ça se joue sur quel terrain ?'],
-    // lien page client
     action: { label: "L'approche client Faceel-IT", url: '/client-chez-faceel-it' },
     options: [
       { label: 'Développement & cloud', next: 'client_dev' },
@@ -68,7 +63,6 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       "Web, mobile, applis métier, infra, run : on prend le sujet au cadrage et on reste après la mise en prod. Le genre d'équipe qui ne disparaît pas au moment du premier bug.",
     ],
-    // lien vers bu digital
     action: { label: 'Voir notre expertise Digital', url: '/nos-bus/digital' },
     options: [{ label: '↩ On change de sujet', next: 'welcome' }],
   },
@@ -77,7 +71,6 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       "On répare la plomberie avant de vendre du modèle : collecte, qualité, modélisation, restitution. Ensuite seulement, on s'amuse.",
     ],
-    // lien vers bu data ia
     action: { label: 'Voir notre expertise Data & IA', url: '/nos-bus/data-ia' },
     options: [{ label: '↩ On change de sujet', next: 'welcome' }],
   },
@@ -86,16 +79,12 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       "Cadrage, design produit, UX, conception et delivery : on construit le produit avec vous, pas pour vous.",
     ],
-    // lien vers bu product
     action: { label: 'Voir notre expertise Product', url: '/nos-bus/product' },
     options: [{ label: '↩ On change de sujet', next: 'welcome' }],
   },
 
-  // ─── CANDIDAT ──────────────────────────────────────────────────────────────
-
   candidat: {
     messages: ['Bonne pioche : on recrute. Vous voulez savoir quoi en premier ?'],
-    // lien page consultant
     action: { label: 'Être consultant chez nous', url: '/consultant-chez-faceel-it' },
     options: [
       { label: 'Les postes ouverts', next: 'candidat_postes' },
@@ -108,7 +97,6 @@ export const chatFlow: Record<string, ChatStep> = {
   },
 
   candidat_postes: {
-    // reponse offres generique
     messages: [
       "Nos besoins évoluent régulièrement ! Le mieux est de consulter nos opportunités du moment. Et si rien ne colle parfaitement, n'hésitez pas à nous écrire : il nous arrive parfois de créer le poste autour de la bonne personne.",
     ],
@@ -120,7 +108,6 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       "Une à deux semaines, une seule personne en face de vous : appel RH, passage à l'agence, et souvent une partie de padel. Votre score, on s'en fiche. Votre façon de jouer avec les autres, beaucoup moins.",
     ],
-    // supprime btn process
     options: [{ label: '↩ On change de sujet', next: 'welcome' }],
   },
 
@@ -128,12 +115,10 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       'Un rendez-vous sportif par mois, un séminaire par an, des clubs partenaires, et des sessions techniques entre collègues. Oui, il y a aussi des afterworks.',
     ],
-    // lien sponso
     action: { label: 'Sport & sponsoring', url: '/sport-sponsoring' },
     options: [{ label: '↩ On change de sujet', next: 'welcome' }],
   },
 
-  // ─── MARQUE EMPLOYEUR ──────────────────────────────────────────────────────
   // Deux piliers de la promesse RH : l'embauche se fait sur le profil (pas sur
   // une mission à pourvoir), et l'intercontrat est traité comme du temps de
   // CDI normal, pas comme une zone grise.
@@ -174,8 +159,6 @@ export const chatFlow: Record<string, ChatStep> = {
     ],
   },
 
-  // ─── IA ────────────────────────────────────────────────────────────────────
-
   ia: {
     messages: ["Mon sujet préféré, forcément. Qu'est-ce qu'on vérifie ?"],
     options: [
@@ -191,7 +174,6 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       "Assistants branchés sur vos référentiels, automatisation des tâches pénibles, prévision, détection d'anomalies. Testés sur vos données, pas sur un benchmark qui brille.",
     ],
-    // options menu ia
     options: [
       { label: 'Combien de temps ?', next: 'ia_temps' },
       { label: "Et si l'IA ne sert à rien chez moi ?", next: 'ia_doute' },
@@ -204,7 +186,6 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       "La démo, quelques semaines. La version à laquelle vos équipes font confiance, c'est une autre histoire : sources maîtrisées, droits respectés, réponses évaluées en continu.",
     ],
-    // options menu ia
     options: [
       { label: "Quels cas d'usage ?", next: 'ia_cas' },
       { label: "Et si l'IA ne sert à rien chez moi ?", next: 'ia_doute' },
@@ -217,7 +198,6 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       "On vous le dira franchement. Souvent, une donnée propre et un bon produit suffisent - et ça coûte moins cher qu'un modèle.",
     ],
-    // options menu ia
     options: [
       { label: "Quels cas d'usage ?", next: 'ia_cas' },
       { label: 'Combien de temps ?', next: 'ia_temps' },
@@ -225,8 +205,6 @@ export const chatFlow: Record<string, ChatStep> = {
       { label: '↩ On change de sujet', next: 'welcome' },
     ],
   },
-
-  // ─── CURIEUX ───────────────────────────────────────────────────────────────
 
   curieux: {
     messages: ['Les curieux, on les aime bien ici. On commence par quoi ?'],
@@ -242,7 +220,6 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       "ESN indépendante née en 2021 à Wasquehal : une soixantaine de personnes, quatre expertises, zéro fonds d'investissement dans le capital. On avance à notre rythme.",
     ],
-    // lien histoire
     action: { label: 'Notre histoire', url: '/qui-sommes-nous/notre-histoire' },
     options: [
       { label: 'Ce que vous écrivez', next: 'curieux_blog' },
@@ -266,7 +243,6 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       "Parce qu'un terrain montre en dix minutes ce qu'un entretien met six mois à révéler. Et parce que c'est plus sympa qu'un test technique.",
     ],
-    // btn padel
     action: { label: 'Sport & sponsoring', url: '/sport-sponsoring' },
     options: [
       { label: 'Vous êtes qui, au fond ?', next: 'curieux_qui' },
@@ -275,7 +251,6 @@ export const chatFlow: Record<string, ChatStep> = {
     ],
   },
 
-  // ─── TUNNEL COLLECTE ───────────────────────────────────────────────────────
   // Quatre entrées distinctes → le sujet est inféré par l'app depuis la clé
   // d'entrée. Le contexte mémorisé au fil du tunnel : Nom (`start`), Email
   // (`collect_email_*`), Téléphone (`collect_phone`), Projet
@@ -285,7 +260,6 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       'Très bien ! Le plus simple est de nous décrire votre besoin via notre formulaire.',
     ],
-    // lien formulaire b2b
     action: { label: 'Contact entreprise', url: '/contact-entreprise' },
     options: [{ label: '↩ On change de sujet', next: 'welcome' }],
   },
@@ -294,7 +268,6 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       "Excellent choix ! Le plus simple est de passer par notre formulaire de candidature spontanée. On a hâte d'en savoir plus sur vous.",
     ],
-    // cta candidature
     action: { label: 'Candidature spontanée', url: '/candidature-spontanee' },
     options: [{ label: '↩ On change de sujet', next: 'welcome' }],
   },
@@ -312,9 +285,7 @@ export const chatFlow: Record<string, ChatStep> = {
     messages: [
       "Bonne initiative. Le plus simple est de nous en dire quelques mots via notre formulaire de contact. Nos experts Data & IA reviendront très vite vers vous.",
     ],
-    // lien contact entreprise
     action: { label: 'Contact entreprise', url: '/contact-entreprise' },
-    // options menu ia
     options: [
       { label: "Quels cas d'usage ?", next: 'ia_cas' },
       { label: 'Combien de temps ?', next: 'ia_temps' },

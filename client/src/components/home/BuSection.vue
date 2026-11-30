@@ -58,8 +58,8 @@ const MEMBERS: Record<BuSlug, [Member, Member]> = {
       role: 'Directrice BU Digital',
       photo: imgStephanie,
       quote: [
-        '« Je ne cherche pas seulement un business',
-        'mais avant tout à créer une relation durable. »',
+        '« Écouter, comprendre, répondre juste... et recommencer !',
+        "C'est comme ça qu'une belle relation client se construit. »",
       ],
     },
     {
@@ -79,13 +79,13 @@ const MEMBERS: Record<BuSlug, [Member, Member]> = {
       role: 'Directrice BU Product',
       quote: [
         '« Etre à l’écoute est pour moi le plus important',
-        'pour répondre au mieux au besoin de nos client. »',
+        'pour répondre au mieux au besoin de nos clients. »',
       ],
     },
     {
       id: 'pr2',
       name: 'Victoire Machowiak',
-      role: 'Responsable RH',
+      role: 'Responsable RH BU Product',
       quote: ['« Je cherche avant tout des qualités humaines', 'avant des qualités techniques. »'],
     },
   ],
@@ -120,7 +120,6 @@ function nextMobileCard() {
   mobileCardIndex.value = (mobileCardIndex.value + 1) % ALL_PROFILES.length
 }
 
-// clic manuel sur la fleche mobile : avance + relance le minuteur
 function handleNextMobileCardClick() {
   nextMobileCard()
   resetTimer()
@@ -230,7 +229,6 @@ onBeforeUnmount(stopAutoSlide)
     <div
       class="relative flex w-full flex-1 items-stretch max-[984px]:justify-center min-[985px]:justify-between gap-4 min-[985px]:gap-8 px-4 md:px-24 2xl:px-28 max-[459px]:hidden"
     >
-      <!-- Combattant gauche -->
       <div
         class="flex w-auto shrink-0 flex-col items-center justify-center min-[630px]:max-[984px]:-translate-x-16"
       >
@@ -269,7 +267,7 @@ onBeforeUnmount(stopAutoSlide)
                 v-if="leftMember.photo"
                 :src="leftMember.photo"
                 :alt="leftMember.name"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover object-top"
               />
               <!-- decoratif : masque aux lecteurs d'ecran, ignore le test de contraste -->
               <span
@@ -357,7 +355,7 @@ onBeforeUnmount(stopAutoSlide)
                 v-if="rightMember.photo"
                 :src="rightMember.photo"
                 :alt="rightMember.name"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover object-top"
               />
               <!-- decoratif : masque aux lecteurs d'ecran, ignore le test de contraste -->
               <span
@@ -417,7 +415,7 @@ onBeforeUnmount(stopAutoSlide)
                 v-if="currentMobileProfile.photo"
                 :src="currentMobileProfile.photo"
                 :alt="currentMobileProfile.name"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover object-top"
               />
               <!-- decoratif : masque aux lecteurs d'ecran, ignore le test de contraste -->
               <span

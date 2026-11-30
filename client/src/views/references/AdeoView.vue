@@ -141,11 +141,9 @@ function nextTech2() {
       data-theme="light"
       class="relative min-h-screen w-full snap-start flex items-center bg-[#059dab]"
     >
-      <!-- bandeau uniquement home : retire ici, reserve a HomeView.vue -->
       <div
         class="relative z-10 w-full max-w-[1700px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-12 px-4 sm:px-6 lg:px-24 xl:px-32"
       >
-        <!-- Colonne gauche : textes -->
         <div
           ref="heroTextEl"
           class="flex flex-col items-start text-left lg:col-span-7"
@@ -161,7 +159,6 @@ function nextTech2() {
           </p>
         </div>
 
-        <!-- Colonne droite : logo en cercle -->
         <div
           ref="heroLogoEl"
           class="w-72 h-72 lg:w-[400px] lg:h-[400px] bg-white rounded-full flex items-center justify-center ml-auto mr-0 justify-self-end shadow-xl lg:col-span-5"
@@ -172,8 +169,6 @@ function nextTech2() {
       </div>
     </section>
 
-    <!-- Section 2 : Mieux gérer la donnée -->
-    <!-- scinde section 2 -->
     <section
       data-theme="light"
       class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-white py-12 pt-24 lg:py-24 lg:pt-24"
@@ -181,7 +176,6 @@ function nextTech2() {
       <div
         class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 max-w-[1700px] mx-auto px-6 lg:px-24 xl:px-32 items-center"
       >
-        <!-- Colonne gauche : textes -->
         <div
           ref="dataTextEl"
           class="justify-self-start lg:-translate-x-12"
@@ -205,7 +199,6 @@ function nextTech2() {
 
         <!-- composition de photos masquee sur mobile, repasse dans la section suivante -->
         <div ref="dataImagesEl" class="hidden lg:block relative w-full h-[500px] lg:h-[600px]">
-          <!-- Fond décoratif -->
           <div
             aria-hidden="true"
             class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2/3 h-3/4 bg-[#059dab] rounded-2xl z-0"
@@ -283,8 +276,6 @@ function nextTech2() {
       </div>
     </section>
 
-    <!-- Section 3 : Accélérer l'accès à la donnée -->
-    <!-- scinde section 3 -->
     <section
       data-theme="light"
       class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-[#059dab] py-12 pt-24 lg:py-24 lg:pt-24"
@@ -292,7 +283,6 @@ function nextTech2() {
       <div
         class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 max-w-[1700px] mx-auto px-6 lg:px-24 xl:px-32 items-center"
       >
-        <!-- Colonne gauche : image avec cadre décalé -->
         <div
           ref="accessImageEl"
           class="relative w-full max-w-lg lg:ml-0 lg:mr-auto justify-self-start"
@@ -302,7 +292,6 @@ function nextTech2() {
             aria-hidden="true"
             class="absolute -bottom-8 -left-8 w-full h-full bg-white rounded-2xl z-0"
           />
-          <!-- fix image top -->
           <img
             src="/images/partners/adeo/tt.png"
             alt="Équipe au travail"
@@ -310,7 +299,6 @@ function nextTech2() {
           />
         </div>
 
-        <!-- Colonne droite : textes -->
         <div
           ref="accessTextEl"
           class="mx-auto justify-self-center"
@@ -369,8 +357,6 @@ function nextTech2() {
       </div>
     </section>
 
-    <!-- Section 4 : Des résultats concrets -->
-    <!-- scinde section 4 -->
     <section
       data-theme="light"
       class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-white py-12 pt-24 lg:py-24 lg:pt-24"
@@ -378,7 +364,6 @@ function nextTech2() {
       <div
         class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 max-w-[1700px] mx-auto px-6 lg:px-24 xl:px-32 items-center"
       >
-        <!-- Colonne gauche : textes -->
         <div ref="resultsTextEl" :class="scrollRevealClass(resultsTextReveal)">
           <h2 class="text-[#059dab] text-4xl lg:text-5xl font-bold mb-8">Des résultats concrets</h2>
           <p class="text-lg text-gray-800 mb-6">
@@ -463,13 +448,11 @@ function nextTech2() {
       </div>
     </section>
 
-    <!-- Section Technos 1 : Backend & BDD -->
     <section
       data-theme="light"
       class="w-full min-h-screen flex flex-col justify-center snap-start snap-always bg-[#faf9f6] py-24"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <!-- En-tête de section -->
         <div
           ref="techs1HeaderEl"
           class="flex flex-col items-center mb-16 lg:mb-24"
@@ -478,11 +461,9 @@ function nextTech2() {
           <h2 class="font-display text-4xl lg:text-5xl font-medium text-[#0b0c10] mb-4 text-center">
             Les technos que nous avons utilisées
           </h2>
-          <!-- Ligne verte de soulignement du titre -->
           <div class="w-48 h-1 bg-green-500"></div>
         </div>
 
-        <!-- carrousel techno adeo -->
         <div class="md:hidden flex flex-col items-center">
           <Transition mode="out-in" name="fade">
             <div
@@ -502,7 +483,6 @@ function nextTech2() {
             </div>
           </Transition>
 
-          <!-- fleches navigation techno -->
           <div class="mt-8 flex items-center gap-6">
             <button
               type="button"
@@ -539,12 +519,10 @@ function nextTech2() {
           </div>
         </div>
 
-        <!-- Grille des technologies : statique a partir de md -->
         <div
           ref="techs1GridEl"
           class="hidden md:grid grid-cols-1 md:grid-cols-3 gap-12 max-w-[1400px] mx-auto px-6"
         >
-          <!-- Item 1 : NestJS -->
           <div
             class="flex flex-col items-center text-center"
             :class="scrollRevealClass(techs1GridReveal, 'up', { delayClass: 'delay-100' })"
@@ -562,7 +540,6 @@ function nextTech2() {
             </p>
           </div>
 
-          <!-- Item 2 : PostgreSQL -->
           <div
             class="flex flex-col items-center text-center"
             :class="scrollRevealClass(techs1GridReveal, 'up', { delayClass: 'delay-200' })"
@@ -580,7 +557,6 @@ function nextTech2() {
             </p>
           </div>
 
-          <!-- Item 3 : Prisma -->
           <div
             class="flex flex-col items-center text-center"
             :class="scrollRevealClass(techs1GridReveal, 'up', { delayClass: 'delay-300' })"
@@ -601,13 +577,11 @@ function nextTech2() {
       </div>
     </section>
 
-    <!-- Section Technos 2 : Frontend & Cloud -->
     <section
       data-theme="light"
       class="w-full min-h-screen flex flex-col justify-center snap-start snap-always bg-[#faf9f6] py-24"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <!-- En-tête de section -->
         <div
           ref="techs2HeaderEl"
           class="flex flex-col items-center mb-16 lg:mb-24"
@@ -616,11 +590,9 @@ function nextTech2() {
           <h2 class="font-display text-4xl lg:text-5xl font-medium text-[#0b0c10] mb-4 text-center">
             Les technos que nous avons utilisées
           </h2>
-          <!-- Ligne verte de soulignement du titre -->
           <div class="w-48 h-1 bg-green-500"></div>
         </div>
 
-        <!-- carrousel techno adeo -->
         <div class="md:hidden flex flex-col items-center">
           <Transition mode="out-in" name="fade">
             <div
@@ -640,7 +612,6 @@ function nextTech2() {
             </div>
           </Transition>
 
-          <!-- fleches navigation techno -->
           <div class="mt-8 flex items-center gap-6">
             <button
               type="button"
@@ -677,12 +648,10 @@ function nextTech2() {
           </div>
         </div>
 
-        <!-- Grille des technologies : statique a partir de md -->
         <div
           ref="techs2GridEl"
           class="hidden md:grid grid-cols-1 md:grid-cols-3 gap-12 max-w-[1400px] mx-auto px-6"
         >
-          <!-- Item 4 : Vue.JS -->
           <div
             class="flex flex-col items-center text-center"
             :class="scrollRevealClass(techs2GridReveal, 'up', { delayClass: 'delay-100' })"
@@ -700,7 +669,6 @@ function nextTech2() {
             </p>
           </div>
 
-          <!-- Item 5 : Vuetify -->
           <div
             class="flex flex-col items-center text-center"
             :class="scrollRevealClass(techs2GridReveal, 'up', { delayClass: 'delay-200' })"
@@ -718,7 +686,6 @@ function nextTech2() {
             </p>
           </div>
 
-          <!-- Item 6 : Google Cloud Platform -->
           <div
             class="flex flex-col items-center text-center"
             :class="scrollRevealClass(techs2GridReveal, 'up', { delayClass: 'delay-300' })"

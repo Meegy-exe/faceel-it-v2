@@ -24,9 +24,6 @@ const events: TechEvent[] = []
   <div
     class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory scroll-smooth bg-primary-950"
   >
-    <!-- ==================================================================
-         1. HERO
-         ================================================================== -->
     <section
       data-theme="dark"
       class="w-full shrink-0 snap-start snap-always h-dvh flex flex-col justify-center bg-primary-950 px-6 lg:px-16 xl:px-24"
@@ -44,9 +41,6 @@ const events: TechEvent[] = []
       </p>
     </section>
 
-    <!-- ==================================================================
-         2. LISTE DES ÉVÉNEMENTS
-         ================================================================== -->
     <section
       data-theme="light"
       class="w-full shrink-0 snap-start snap-always min-h-dvh flex flex-col justify-center bg-white text-primary-950 px-6 lg:px-16 xl:px-24 py-24"
@@ -72,9 +66,6 @@ const events: TechEvent[] = []
       </p>
     </section>
 
-    <!-- ==================================================================
-         3. FOOTER
-         ================================================================== -->
     <section data-theme="dark" class="w-full shrink-0 snap-start snap-always">
       <TheFooter />
     </section>

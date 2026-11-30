@@ -2,7 +2,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/faceelit
     username: faceelit
-    password: faceelit
+    password: ${DB_PASSWORD:faceelit}
 
   jpa:
     properties:

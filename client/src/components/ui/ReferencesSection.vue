@@ -235,7 +235,6 @@ onBeforeUnmount(() => {
   <div
     class="flex h-full w-full flex-col justify-center py-8 [@media(max-height:650px)]:justify-between [@media(max-height:650px)]:pt-20 [@media(max-height:650px)]:pb-8 md:py-12"
   >
-    <!-- BLOC 1 : Marquee ligne 1 → gauche -->
     <div
       ref="track1"
       class="marquee-track touch-pan-y"
@@ -265,7 +264,6 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <!-- BLOC 2 : Texte central -->
     <div class="my-32 text-center md:my-40">
       <!-- fix contraste texte : bleu marine de la charte, plus solide que blue-500 -->
       <p class="text-lg md:text-xl lg:text-2xl font-bold uppercase tracking-wider text-primary-900">
@@ -288,7 +286,6 @@ onBeforeUnmount(() => {
       </h2>
     </div>
 
-    <!-- BLOC 3 : Marquee ligne 2 → droite -->
     <div
       ref="track2"
       class="marquee-track touch-pan-y"

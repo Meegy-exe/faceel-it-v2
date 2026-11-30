@@ -9,12 +9,10 @@ useSeo({
 </script>
 
 <template>
-  <!-- fond bleu charte -->
   <section
     data-theme="dark"
     class="flex min-h-[70vh] w-full flex-col items-center justify-center bg-[#000066] px-4 text-center"
   >
-    <!-- vert faceel -->
     <h1 class="text-8xl md:text-9xl font-extrabold text-accent-500 mb-4 drop-shadow-lg tracking-tight">
       404
     </h1>

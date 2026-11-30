@@ -6,7 +6,7 @@
  * depuis l'OpenAPI (openapi-typescript) plutôt que maintenu à la main.
  */
 
-/* ---------------------------------------------------------------- Communs */
+/* Communs */
 
 export interface PageMeta {
   number: number
@@ -54,7 +54,7 @@ export interface Seo {
   ogImageUrl: string | null
 }
 
-/* ------------------------------------------------------ Offres d'emploi */
+/* Offres d'emploi */
 
 export type ContractType = 'CDI' | 'CDD' | 'FREELANCE' | 'INTERNSHIP' | 'APPRENTICESHIP'
 export type WorkMode = 'ONSITE' | 'HYBRID' | 'REMOTE'
@@ -133,7 +133,7 @@ export interface JobOfferDetail extends Omit<JobOfferSummary, 'location'> {
   seo: Seo
 }
 
-/* ---------------------------------------------------------- Le Collectif */
+/* Le Collectif */
 
 export type Team = 'LEADERSHIP' | 'ENGINEERING' | 'TALENT' | 'SALES' | 'OPERATIONS'
 export type LanguageLevel = 'NATIVE' | 'FLUENT' | 'PROFESSIONAL' | 'NOTIONS'

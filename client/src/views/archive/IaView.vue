@@ -54,10 +54,6 @@ const ctaReveal = useScrollReveal(ctaEl)
 
 const CONTACT_HREF = 'mailto:contact@faceel-it.com'
 
-/* -------------------------------------------------------------------------- */
-/* Offres  deux cartes                                                       */
-/* -------------------------------------------------------------------------- */
-
 interface Offer {
   title: string
   description: string
@@ -96,10 +92,6 @@ const OFFERS: Offer[] = [
   },
 ]
 
-/* -------------------------------------------------------------------------- */
-/* Atouts  3 cartes + tech stack                                             */
-/* -------------------------------------------------------------------------- */
-
 interface StrengthCard {
   badge: string
   title: string
@@ -132,10 +124,6 @@ const STRENGTHS: StrengthCard[] = [
 
 /** Cf. commentaire d'en-tête « LOGOS TECHNO EN TEXTE ». */
 const TECH_STACK = ['LangGraph', 'LangChain', 'FastAPI', 'OpenAI', 'TensorFlow']
-
-/* -------------------------------------------------------------------------- */
-/* Méthode  timeline 4 étapes                                                */
-/* -------------------------------------------------------------------------- */
 
 interface MethodStep {
   title: string
@@ -172,10 +160,6 @@ const METHOD_STEPS: MethodStep[] = [
       'gouvernance robuste de vos agents IA.',
   },
 ]
-
-/* -------------------------------------------------------------------------- */
-/* RAG vs MCP  onglets                                                       */
-/* -------------------------------------------------------------------------- */
 
 type TechTab = 'rag' | 'mcp'
 
@@ -218,9 +202,6 @@ const TABS: Record<TechTab, { label: string; title: string; description: string 
        dans le dépôt (routes.ts / App.vue), ce conteneur local est donc le
        seul mécanisme réel de snap sur cette page. -->
   <div class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory">
-    <!-- ==================================================================
-       1. HERO  sombre.
-       ================================================================== -->
     <section
       id="hero"
       data-theme="dark"
@@ -253,9 +234,6 @@ const TABS: Record<TechTab, { label: string; title: string; description: string 
       </div>
     </section>
 
-    <!-- ==================================================================
-       2. OFFRES  clair, deux cartes.
-       ================================================================== -->
     <section
       id="offres"
       data-theme="light"
@@ -302,9 +280,6 @@ const TABS: Record<TechTab, { label: string; title: string; description: string 
       </div>
     </section>
 
-    <!-- ==================================================================
-       3. ATOUTS & TECH STACK  sombre.
-       ================================================================== -->
     <section
       id="atouts"
       data-theme="dark"
@@ -345,9 +320,6 @@ const TABS: Record<TechTab, { label: string; title: string; description: string 
       </div>
     </section>
 
-    <!-- ==================================================================
-       4. MÉTHODOLOGIE  clair, titre + timeline verticale.
-       ================================================================== -->
     <section
       id="methode"
       data-theme="light"
@@ -405,9 +377,6 @@ const TABS: Record<TechTab, { label: string; title: string; description: string 
       </div>
     </section>
 
-    <!-- ==================================================================
-       5. PRÉSENTATION TECHNIQUE  sombre, onglets RAG / MCP.
-       ================================================================== -->
     <section
       id="rag-mcp"
       data-theme="dark"
@@ -478,9 +447,6 @@ const TABS: Record<TechTab, { label: string; title: string; description: string 
       </div>
     </section>
 
-    <!-- ==================================================================
-       6. CALL TO ACTION  clair, encart doux.
-       ================================================================== -->
     <section
       id="cta"
       data-theme="light"
@@ -502,11 +468,9 @@ const TABS: Record<TechTab, { label: string; title: string; description: string 
       </div>
     </section>
 
-    <!-- ==================================================================
-       7. FOOTER repris dans le flux snap local (cf. HomeView.vue) ;
+    <!-- 7. FOOTER repris dans le flux snap local (cf. HomeView.vue) ;
        App.vue masque son footer global pour cette route pour éviter le
-       doublon.
-       ================================================================== -->
+       doublon. -->
     <section
       data-theme="dark"
       class="h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-end bg-[#000066]"
@@ -514,5 +478,4 @@ const TABS: Record<TechTab, { label: string; title: string; description: string 
       <TheFooter />
     </section>
   </div>
-  <!-- /conteneur snap -->
 </template>

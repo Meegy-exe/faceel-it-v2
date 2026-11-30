@@ -16,17 +16,12 @@ const profileStore = useProfileStore()
 
 useSeo({
   title: 'Accueil',
-  // maj seo local
   fullTitle: 'Faceel-IT - ESN à Wasquehal (métropole lilloise) : Data, IA et Transformation digitale',
   description:
     'ESN à Wasquehal, au coeur de la métropole lilloise, Faceel-IT accompagne les entreprises ' +
     'des Hauts-de-France : Data, Intelligence Artificielle, développement web et applications ' +
     'métier, Cloud et Cybersécurité.',
 })
-
-/* -------------------------------------------------------------------------- */
-/* Animations d'apparition au défilement                                      */
-/* -------------------------------------------------------------------------- */
 
 const chiffresEl = useTemplateRef<HTMLElement>('chiffresEl')
 const chiffresReveal = useScrollReveal(chiffresEl)
@@ -40,10 +35,6 @@ const chiffresReveal = useScrollReveal(chiffresEl)
 const textRevealState = ref<'idle' | 'hidden' | 'visible'>('idle')
 const valeursEl = useTemplateRef<HTMLElement>('valeursEl')
 const valeursReveal = useScrollReveal(valeursEl)
-
-/* -------------------------------------------------------------------------- */
-/* Chiffres clés                                                              */
-/* -------------------------------------------------------------------------- */
 
 interface KeyStat {
   value: string
@@ -115,10 +106,6 @@ onBeforeUnmount(() => {
   if (countUpRaf !== undefined) cancelAnimationFrame(countUpRaf)
 })
 
-/* -------------------------------------------------------------------------- */
-/* Valeur ajoutée                                                             */
-/* -------------------------------------------------------------------------- */
-
 interface ValueCard {
   title: string
   /** Segments joints par un `<br>` dans le template (cf. `#slide` plus bas)
@@ -162,10 +149,6 @@ function activeValue(index: number): ValueCard {
 /** Diapositive active du carrousel "Nos valeurs" pilote la pulsation du
  *  halo lumineux (cf. template, `Transition name="halo-pulse"`). */
 const valeursActiveSlide = ref(0)
-
-/* -------------------------------------------------------------------------- */
-/* Hero effet machine à écrire                                              */
-/* -------------------------------------------------------------------------- */
 
 /** Reprend tel quel le texte réel de l'ancien effet machine à écrire pour la
  *  1ère phrase aucun texte n'est inventé ici, cf. CLAUDE.md « Intégrité du
@@ -329,10 +312,6 @@ onBeforeUnmount(() => {
   heroReduceMotionQuery?.removeEventListener('change', handleHeroReduceMotionChange)
 })
 
-/* -------------------------------------------------------------------------- */
-/* Hero vague canvas autonome                                               */
-/* -------------------------------------------------------------------------- */
-
 // SSR-safe : sessionStorage n'existe pas côté serveur
 const isFirstVisit = import.meta.env.SSR ? false : !sessionStorage.getItem('splashPlayed')
 const showSplash = ref(isFirstVisit)
@@ -459,11 +438,6 @@ onBeforeUnmount(() => {
         :class="isFirstVisit ? 'animate-hero-text-delayed' : 'animate-hero-text'"
       >
         <div>
-          <!--        <p-->
-          <!--          class="animate-fade-up motion-reduce:animate-none text-eyebrow uppercase text-accent-500 drop-shadow-md"-->
-          <!--        >-->
-          <!--          ESN · Data × IA × Transformation digitale-->
-          <!--        </p>-->
 
           <div
             class="mt-6 min-h-[140px] md:min-h-[180px] lg:min-h-[220px] flex items-center max-sm:w-[320px] max-sm:overflow-hidden"
@@ -498,7 +472,6 @@ onBeforeUnmount(() => {
 
     <BuSection />
 
-    <!-- aere titre mobile -->
     <section
       id="valeurs"
       data-theme="dark"
@@ -581,7 +554,6 @@ onBeforeUnmount(() => {
       data-theme="dark"
       class="relative h-dvh shrink-0 w-full snap-start snap-always overflow-hidden flex flex-col justify-start md:justify-center bg-[#000066] px-4 pt-20 [@media(max-height:568px)]:pt-16 pb-12 sm:px-6 sm:pt-16 sm:pb-16 lg:px-8 xl:px-12"
     >
-      <!-- Halo lumineux central décoratif. -->
       <div
         aria-hidden="true"
         class="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-4xl aspect-square bg-blue-600/30 rounded-full blur-[120px] z-0"
@@ -637,13 +609,11 @@ onBeforeUnmount(() => {
       </div>
     </section>
 
-    <!-- event accueil : composant partage avec CandidateView.vue -->
     <EventsSection v-if="profileStore.profile !== 'entreprise'" />
 
     <LocationMapSection />
     <TheFooter full-page-scroll />
   </div>
-  <!-- /conteneur snap -->
 </template>
 
 <style scoped>

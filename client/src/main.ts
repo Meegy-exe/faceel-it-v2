@@ -19,7 +19,7 @@ async function bootstrap() {
 
   // `createApp()` (fabriqué par `ViteSSG` dans `app.ts`) monte lui-même
   // l'application dans le navigateur une fois prête - aucun `app.mount()`
-  // à rappeler ici, à la différence de l'ancien bootstrap manuel.
+  // à rappeler ici.
   await createApp()
 }
 

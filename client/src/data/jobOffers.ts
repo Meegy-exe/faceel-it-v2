@@ -1,5 +1,5 @@
 /* Source unique des offres de /consulter-nos-offres, de la fiche détail et du
- * formulaire de candidature (avant : trois copies divergentes dans les vues).
+ * formulaire de candidature.
  * Les pages BU (DataIaView, ProductView, DigitalView) ont encore leurs propres
  * listes : hors périmètre, à rattacher ici après le travail responsive.
  * TODO : à remplacer par un appel API une fois le back disponible. */

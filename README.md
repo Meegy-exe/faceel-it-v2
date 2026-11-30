@@ -103,10 +103,9 @@ Côté backend (`server/`) : `mvn test` (Docker requis pour Testcontainers) et
   à chaque push sur la branche `deploy/staging`.
 - **Test local de l'image** : `docker compose --profile full up --build` (site sur
   http://localhost:8081).
-- **GitHub Pages** : la V1 est prévue pour y être publiée, mais **aucune configuration
-  Pages n'existe encore dans le dépôt** (pas de workflow dédié, pas de `base` Vite).
-  TODO : ajouter un workflow de déploiement Pages et, si le site est servi sous un
-  sous-chemin, régler `base` dans `client/vite.config.ts`.
+- **Déploiement VPS** : le site est servi à la racine (`/`) par le conteneur Nginx
+  de l'image ci-dessus. `SITE_URL` / `VITE_SITE_URL` (`https://faceel-it.fr`) pilotent
+  les balises canoniques et le `sitemap.xml`.
 
 ## Conventions
 

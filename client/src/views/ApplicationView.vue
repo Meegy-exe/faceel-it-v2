@@ -34,6 +34,10 @@ const email = ref('')
 const linkedinUrl = ref('')
 const motivation = ref('')
 const moreInfo = ref('')
+/* V1 mailto: un lien mailto ne peut pas joindre un fichier. Upload masque
+ * (markup, refs et handlers conservés) et CV joint à la main par le candidat.
+ * TODO : passer à true au branchement du back-end (upload réel). */
+const isCvUploadEnabled = false
 const cvFile = ref<File | null>(null)
 const cvDragOver = ref(false)
 const certifiesCdi = ref(false)
@@ -76,7 +80,7 @@ const isFormValid = computed(() => {
   if (!EMAIL_PATTERN.test(email.value.trim())) return false
   if (!motivation.value.trim()) return false
   if (!moreInfo.value.trim()) return false
-  if (!cvFile.value) return false
+  if (isCvUploadEnabled && !cvFile.value) return false
   if (!certifiesCdi.value) return false
   if (!privacyAccepted.value) return false
   if (requiredCity.value && !certifiesLocation.value) return false
@@ -355,7 +359,7 @@ function handleSubmit() {
               />
             </div>
 
-            <div>
+            <div v-if="isCvUploadEnabled">
               <p class="mb-1.5 text-sm font-medium text-primary-900">
                 CV <span class="text-red-500">*</span>
               </p>
@@ -460,6 +464,14 @@ function handleSubmit() {
                 </span>
               </label>
             </div>
+
+            <p
+              v-if="!isCvUploadEnabled"
+              class="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-primary-900"
+            >
+              Au clic, votre messagerie s'ouvrira avec un mail pré-rempli. Pensez à joindre votre
+              CV en PDF directement dans cet email avant de l'envoyer.
+            </p>
 
             <button
               type="submit"

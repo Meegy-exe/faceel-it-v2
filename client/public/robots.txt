@@ -17,4 +17,4 @@ Disallow: /api/
 # publiées par l'API. Tant que ce chantier n'est pas fait, cette URL renvoie
 # 404 - un comportement que les crawlers gèrent sans casser la lecture du
 # reste de ce fichier, mais qu'il ne faut pas laisser en l'état indéfiniment.
-Sitemap: https://www.faceel-it.com/sitemap.xml
+Sitemap: https://faceel-it.fr/sitemap.xml

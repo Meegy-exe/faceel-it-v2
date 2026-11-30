@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { sendApplicationEmail } from '@/services/emailService'
 import { useSeo } from '@/composables/useSeo'
 import { OFFERS } from '@/data/jobOffers'
 import TheFooter from '@/components/layout/TheFooter.vue'
@@ -40,6 +41,8 @@ const certifiesLocation = ref(false)
 const privacyAccepted = ref(false)
 const isPrivacyModalOpen = ref(false)
 const submitted = ref(false)
+const sending = ref(false)
+const sendError = ref('')
 
 function openPrivacyModal() {
   isPrivacyModalOpen.value = true
@@ -81,11 +84,28 @@ const isFormValid = computed(() => {
   return true
 })
 
-function handleSubmit() {
-  if (!isFormValid.value) return
-
-  /* TODO : connecter à l'API de candidature */
-  submitted.value = true
+async function handleSubmit() {
+  if (!isFormValid.value || sending.value) return
+  sending.value = true
+  sendError.value = ''
+  try {
+    await sendApplicationEmail({
+      firstName: firstName.value,
+      lastName: lastName.value,
+      email: email.value,
+      linkedinUrl: linkedinUrl.value,
+      motivation: motivation.value,
+      moreInfo: moreInfo.value,
+      position: offer.value ? offer.value.title : 'Candidature spontanée',
+      applicationType: isSpontaneous.value ? 'spontanee' : 'offre',
+      cvFileName: cvFile.value?.name ?? '',
+    })
+    submitted.value = true
+  } catch (e) {
+    sendError.value = e instanceof Error ? e.message : "L'envoi a échoué."
+  } finally {
+    sending.value = false
+  }
 }
 </script>
 
@@ -469,12 +489,16 @@ function handleSubmit() {
             </div>
 
             <!-- Submit -->
+            <p v-if="sendError" role="alert" class="mb-3 text-sm font-medium text-red-700">
+              {{ sendError }}
+            </p>
             <button
               type="submit"
-              :disabled="!isFormValid"
+              :aria-busy="sending"
+              :disabled="!isFormValid || sending"
               class="w-full rounded-xl bg-[#12D80A] px-6 py-4 text-base font-semibold text-gray-900 transition-colors hover:bg-[#0fc009] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12D80A] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#12D80A]"
             >
-              Envoyer ma candidature
+              {{ sending ? 'Envoi en cours...' : 'Envoyer ma candidature' }}
             </button>
           </form>
         </template>

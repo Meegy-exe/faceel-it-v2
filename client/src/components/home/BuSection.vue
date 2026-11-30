@@ -58,8 +58,8 @@ const MEMBERS: Record<BuSlug, [Member, Member]> = {
       role: 'Directrice BU Digital',
       photo: imgStephanie,
       quote: [
-        '« Je ne cherche pas seulement un business',
-        'mais avant tout à créer une relation durable. »',
+        '« Écouter, comprendre, répondre juste... et recommencer !',
+        "C'est comme ça qu'une belle relation client se construit. »",
       ],
     },
     {
@@ -79,13 +79,13 @@ const MEMBERS: Record<BuSlug, [Member, Member]> = {
       role: 'Directrice BU Product',
       quote: [
         '« Etre à l’écoute est pour moi le plus important',
-        'pour répondre au mieux au besoin de nos client. »',
+        'pour répondre au mieux au besoin de nos clients. »',
       ],
     },
     {
       id: 'pr2',
       name: 'Victoire Machowiak',
-      role: 'Responsable RH',
+      role: 'Responsable RH BU Product',
       quote: ['« Je cherche avant tout des qualités humaines', 'avant des qualités techniques. »'],
     },
   ],
@@ -269,7 +269,7 @@ onBeforeUnmount(stopAutoSlide)
                 v-if="leftMember.photo"
                 :src="leftMember.photo"
                 :alt="leftMember.name"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover object-top"
               />
               <!-- decoratif : masque aux lecteurs d'ecran, ignore le test de contraste -->
               <span
@@ -357,7 +357,7 @@ onBeforeUnmount(stopAutoSlide)
                 v-if="rightMember.photo"
                 :src="rightMember.photo"
                 :alt="rightMember.name"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover object-top"
               />
               <!-- decoratif : masque aux lecteurs d'ecran, ignore le test de contraste -->
               <span
@@ -417,7 +417,7 @@ onBeforeUnmount(stopAutoSlide)
                 v-if="currentMobileProfile.photo"
                 :src="currentMobileProfile.photo"
                 :alt="currentMobileProfile.name"
-                class="h-full w-full object-cover"
+                class="h-full w-full object-cover object-top"
               />
               <!-- decoratif : masque aux lecteurs d'ecran, ignore le test de contraste -->
               <span

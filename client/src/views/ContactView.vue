@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { sendContactEmail } from '@/services/emailService'
 import TheFooter from '@/components/layout/TheFooter.vue'
 import { useSeo } from '@/composables/useSeo'
 import contactHeroImg from '@/assets/images/photos/lille.jpg'
@@ -23,9 +24,36 @@ const form = ref({
   rgpd: false,
 })
 const submitted = ref(false)
+const sending = ref(false)
+const sendError = ref('')
 
-function handleSubmit() {
-  submitted.value = true
+const SUBJECT_LABELS: Record<string, string> = {
+  projet: "J'ai un projet à vous proposer",
+  expertise: "J'ai un besoin d'expertise Tech & Data",
+  partenariat: 'Je souhaite discuter d\'un partenariat',
+  autre: 'Autre demande professionnelle',
+}
+
+async function handleSubmit() {
+  if (sending.value) return
+  sending.value = true
+  sendError.value = ''
+  try {
+    await sendContactEmail({
+      firstName: form.value.prenom,
+      lastName: form.value.nom,
+      email: form.value.email,
+      phone: form.value.telephone,
+      company: form.value.societe,
+      subject: SUBJECT_LABELS[form.value.sujet] ?? form.value.sujet,
+      message: form.value.message,
+    })
+    submitted.value = true
+  } catch (e) {
+    sendError.value = e instanceof Error ? e.message : "L'envoi a échoué."
+  } finally {
+    sending.value = false
+  }
 }
 </script>
 
@@ -253,11 +281,16 @@ function handleSubmit() {
                   >.
                 </label>
               </div>
+              <p v-if="sendError" role="alert" class="text-sm font-medium text-red-700">
+                {{ sendError }}
+              </p>
               <button
                 type="submit"
-                class="rounded-lg bg-[#000066] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#000088]"
+                :disabled="sending"
+                :aria-busy="sending"
+                class="rounded-lg bg-[#000066] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#000088] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Envoyer le message
+                {{ sending ? 'Envoi en cours...' : 'Envoyer le message' }}
               </button>
             </div>
           </div>

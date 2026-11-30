@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
-import { sendApplicationEmail } from '@/services/emailService'
+import { buildApplicationMailto } from '@/services/emailService'
 import { useSeo } from '@/composables/useSeo'
 import { OFFERS } from '@/data/jobOffers'
 import TheFooter from '@/components/layout/TheFooter.vue'
@@ -34,6 +34,10 @@ const email = ref('')
 const linkedinUrl = ref('')
 const motivation = ref('')
 const moreInfo = ref('')
+/* V1 mailto: un lien mailto ne peut pas joindre un fichier. Upload masque
+ * (markup, refs et handlers conservés) et CV joint à la main par le candidat.
+ * TODO : passer à true au branchement du back-end (upload réel). */
+const isCvUploadEnabled = false
 const cvFile = ref<File | null>(null)
 const cvDragOver = ref(false)
 const certifiesCdi = ref(false)
@@ -41,8 +45,7 @@ const certifiesLocation = ref(false)
 const privacyAccepted = ref(false)
 const isPrivacyModalOpen = ref(false)
 const submitted = ref(false)
-const sending = ref(false)
-const sendError = ref('')
+const mailtoHref = ref('')
 
 function openPrivacyModal() {
   isPrivacyModalOpen.value = true
@@ -69,43 +72,48 @@ function onCvDrop(e: DragEvent) {
   if (file && file.type === 'application/pdf') cvFile.value = file
 }
 
+/* Le lien LinkedIn finit dans le corps du mail : on n'accepte que https://
+ * (refus de javascript:, data:, http:). Champ facultatif, donc vide = valide. */
+const isLinkedinValid = computed(() => {
+  const value = linkedinUrl.value.trim()
+  if (!value) return true
+  try {
+    return new URL(value).protocol === 'https:'
+  } catch {
+    return false
+  }
+})
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const isFormValid = computed(() => {
   if (!firstName.value.trim()) return false
   if (!lastName.value.trim()) return false
   if (!EMAIL_PATTERN.test(email.value.trim())) return false
+  if (!isLinkedinValid.value) return false
   if (!motivation.value.trim()) return false
   if (!moreInfo.value.trim()) return false
-  if (!cvFile.value) return false
+  if (isCvUploadEnabled && !cvFile.value) return false
   if (!certifiesCdi.value) return false
   if (!privacyAccepted.value) return false
   if (requiredCity.value && !certifiesLocation.value) return false
   return true
 })
 
-async function handleSubmit() {
-  if (!isFormValid.value || sending.value) return
-  sending.value = true
-  sendError.value = ''
-  try {
-    await sendApplicationEmail({
-      firstName: firstName.value,
-      lastName: lastName.value,
-      email: email.value,
-      linkedinUrl: linkedinUrl.value,
-      motivation: motivation.value,
-      moreInfo: moreInfo.value,
-      position: offer.value ? offer.value.title : 'Candidature spontanée',
-      applicationType: isSpontaneous.value ? 'spontanee' : 'offre',
-      cvFileName: cvFile.value?.name ?? '',
-    })
-    submitted.value = true
-  } catch (e) {
-    sendError.value = e instanceof Error ? e.message : "L'envoi a échoué."
-  } finally {
-    sending.value = false
-  }
+function handleSubmit() {
+  if (!isFormValid.value) return
+  mailtoHref.value = buildApplicationMailto({
+    firstName: firstName.value,
+    lastName: lastName.value,
+    email: email.value,
+    linkedinUrl: linkedinUrl.value,
+    motivation: motivation.value,
+    moreInfo: moreInfo.value,
+    offerTitle: isSpontaneous.value ? undefined : offer.value?.title,
+    cvFileName: cvFile.value?.name ?? '',
+  })
+  submitted.value = true
+  window.location.href = mailtoHref.value
 }
 </script>
 
@@ -254,9 +262,14 @@ async function handleSubmit() {
               d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
             />
           </svg>
-          <h2 class="text-xl font-bold text-green-800">Candidature envoyée !</h2>
+          <h2 class="text-xl font-bold text-green-800">Votre messagerie va s'ouvrir</h2>
           <p class="mt-2 text-sm text-green-700">
-            Notre équipe RH vous contactera dans les meilleurs délais.
+            Le mail de candidature est pré-rempli. Pensez à joindre votre CV (PDF) en pièce
+            jointe avant de l'envoyer depuis votre messagerie.
+          </p>
+          <p class="mt-2 text-sm text-green-700">
+            Rien ne s'ouvre ?
+            <a :href="mailtoHref" class="font-semibold underline">Cliquez ici pour ouvrir le mail</a>.
           </p>
           <RouterLink
             :to="
@@ -284,6 +297,7 @@ async function handleSubmit() {
                 <input
                   id="firstName"
                   v-model="firstName"
+                  maxlength="80"
                   type="text"
                   autocomplete="given-name"
                   required
@@ -297,6 +311,7 @@ async function handleSubmit() {
                 <input
                   id="lastName"
                   v-model="lastName"
+                  maxlength="80"
                   type="text"
                   autocomplete="family-name"
                   required
@@ -312,6 +327,7 @@ async function handleSubmit() {
               <input
                 id="email"
                 v-model="email"
+                maxlength="254"
                 type="email"
                 autocomplete="email"
                 required
@@ -326,11 +342,16 @@ async function handleSubmit() {
               <input
                 id="linkedinUrl"
                 v-model="linkedinUrl"
+                maxlength="200"
+                pattern="https://.*"
                 type="url"
                 autocomplete="url"
                 placeholder="https://www.linkedin.com/in/votre-profil"
                 class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
               />
+              <p v-if="!isLinkedinValid" role="alert" class="mt-1 text-xs text-red-700">
+                Le lien doit commencer par https://
+              </p>
             </div>
 
             <div>
@@ -340,6 +361,7 @@ async function handleSubmit() {
               <textarea
                 id="motivation"
                 v-model="motivation"
+                maxlength="1500"
                 rows="2"
                 required
                 class="w-full resize-none rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
@@ -353,13 +375,14 @@ async function handleSubmit() {
               <textarea
                 id="moreInfo"
                 v-model="moreInfo"
+                maxlength="1000"
                 rows="2"
                 required
                 class="w-full resize-none rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
               />
             </div>
 
-            <div>
+            <div v-if="isCvUploadEnabled">
               <p class="mb-1.5 text-sm font-medium text-primary-900">
                 CV <span class="text-red-500">*</span>
               </p>
@@ -465,16 +488,20 @@ async function handleSubmit() {
               </label>
             </div>
 
-            <p v-if="sendError" role="alert" class="mb-3 text-sm font-medium text-red-700">
-              {{ sendError }}
+            <p
+              v-if="!isCvUploadEnabled"
+              class="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-primary-900"
+            >
+              Au clic, votre messagerie s'ouvrira avec un mail pré-rempli. Pensez à joindre votre
+              CV en PDF directement dans cet email avant de l'envoyer.
             </p>
+
             <button
               type="submit"
-              :aria-busy="sending"
-              :disabled="!isFormValid || sending"
+              :disabled="!isFormValid"
               class="w-full rounded-xl bg-[#12D80A] px-6 py-4 text-base font-semibold text-gray-900 transition-colors hover:bg-[#0fc009] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12D80A] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#12D80A]"
             >
-              {{ sending ? 'Envoi en cours...' : 'Envoyer ma candidature' }}
+              Envoyer ma candidature
             </button>
           </form>
         </template>

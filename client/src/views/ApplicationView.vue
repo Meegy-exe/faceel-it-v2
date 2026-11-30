@@ -72,12 +72,25 @@ function onCvDrop(e: DragEvent) {
   if (file && file.type === 'application/pdf') cvFile.value = file
 }
 
+/* Le lien LinkedIn finit dans le corps du mail : on n'accepte que https://
+ * (refus de javascript:, data:, http:). Champ facultatif, donc vide = valide. */
+const isLinkedinValid = computed(() => {
+  const value = linkedinUrl.value.trim()
+  if (!value) return true
+  try {
+    return new URL(value).protocol === 'https:'
+  } catch {
+    return false
+  }
+})
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const isFormValid = computed(() => {
   if (!firstName.value.trim()) return false
   if (!lastName.value.trim()) return false
   if (!EMAIL_PATTERN.test(email.value.trim())) return false
+  if (!isLinkedinValid.value) return false
   if (!motivation.value.trim()) return false
   if (!moreInfo.value.trim()) return false
   if (isCvUploadEnabled && !cvFile.value) return false
@@ -284,6 +297,7 @@ function handleSubmit() {
                 <input
                   id="firstName"
                   v-model="firstName"
+                  maxlength="80"
                   type="text"
                   autocomplete="given-name"
                   required
@@ -297,6 +311,7 @@ function handleSubmit() {
                 <input
                   id="lastName"
                   v-model="lastName"
+                  maxlength="80"
                   type="text"
                   autocomplete="family-name"
                   required
@@ -312,6 +327,7 @@ function handleSubmit() {
               <input
                 id="email"
                 v-model="email"
+                maxlength="254"
                 type="email"
                 autocomplete="email"
                 required
@@ -326,11 +342,16 @@ function handleSubmit() {
               <input
                 id="linkedinUrl"
                 v-model="linkedinUrl"
+                maxlength="200"
+                pattern="https://.*"
                 type="url"
                 autocomplete="url"
                 placeholder="https://www.linkedin.com/in/votre-profil"
                 class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
               />
+              <p v-if="!isLinkedinValid" role="alert" class="mt-1 text-xs text-red-700">
+                Le lien doit commencer par https://
+              </p>
             </div>
 
             <div>
@@ -340,6 +361,7 @@ function handleSubmit() {
               <textarea
                 id="motivation"
                 v-model="motivation"
+                maxlength="1500"
                 rows="2"
                 required
                 class="w-full resize-none rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
@@ -353,6 +375,7 @@ function handleSubmit() {
               <textarea
                 id="moreInfo"
                 v-model="moreInfo"
+                maxlength="1000"
                 rows="2"
                 required
                 class="w-full resize-none rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"

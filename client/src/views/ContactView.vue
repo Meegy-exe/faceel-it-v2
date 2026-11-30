@@ -149,6 +149,7 @@ function handleSubmit() {
                   <input
                     id="prenom"
                     v-model="form.prenom"
+                    maxlength="80"
                     type="text"
                     required
                     autocomplete="given-name"
@@ -162,6 +163,7 @@ function handleSubmit() {
                   <input
                     id="nom"
                     v-model="form.nom"
+                    maxlength="80"
                     type="text"
                     required
                     autocomplete="family-name"
@@ -177,6 +179,7 @@ function handleSubmit() {
                   <input
                     id="societe"
                     v-model="form.societe"
+                    maxlength="120"
                     type="text"
                     required
                     autocomplete="organization"
@@ -190,6 +193,9 @@ function handleSubmit() {
                   <input
                     id="telephone"
                     v-model="form.telephone"
+                    maxlength="30"
+                    pattern="[0-9+().\s\-]{6,30}"
+                    title="Numéro de téléphone (chiffres, espaces, +, tirets)"
                     type="tel"
                     autocomplete="tel"
                     class="mt-1.5 w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-primary-900 outline-none transition-colors focus:border-[#000066] focus:ring-1 focus:ring-[#000066]"
@@ -211,6 +217,7 @@ function handleSubmit() {
                 <input
                   id="email"
                   v-model="form.email"
+                  maxlength="254"
                   type="email"
                   required
                   autocomplete="email"
@@ -240,6 +247,7 @@ function handleSubmit() {
                 <textarea
                   id="message"
                   v-model="form.message"
+                  maxlength="1500"
                   required
                   rows="5"
                   class="mt-1.5 w-full resize-none rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-primary-900 outline-none transition-colors focus:border-[#000066] focus:ring-1 focus:ring-[#000066]"

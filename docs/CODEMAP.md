@@ -6,7 +6,6 @@
  ├─→ `./App.vue`
  ├─→ `./router/routes`
  ├─→ `./stores/useAuthStore`
- ├─→ `./router`
 
 ### `src/main.ts`
  ├─→ `./app`
@@ -69,6 +68,7 @@
 
 ### `src/views/OffersView.vue`
  ├─→ `@/components/layout/TheFooter.vue`
+ ├─→ `@/data/jobOffers`
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
 
@@ -119,7 +119,10 @@
  ├─→ `@/assets/images/padel-equipe.jpg`
 
 ### `src/views/ProductView.vue`
+ ├─→ `@/assets/images/photos/f-it-02.jpg`
+ ├─→ `@/assets/images/photos/faceel_04.jpeg`
  ├─→ `@/components/layout/TheFooter.vue`
+ ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
 
 ### `src/views/HistoireView.vue`
@@ -131,6 +134,7 @@
  ├─→ `@/assets/images/photos/lille.jpg`
 
 ### `src/views/ContactView.vue`
+ ├─→ `@/services/emailService`
  ├─→ `@/components/layout/TheFooter.vue`
  ├─→ `@/composables/useSeo`
  ├─→ `@/assets/images/photos/lille.jpg`
@@ -151,6 +155,7 @@
 
 ### `src/views/OfferDetailView.vue`
  ├─→ `@/composables/useSeo`
+ ├─→ `@/data/jobOffers`
  ├─→ `@/assets/images/photos/f-it-01.jpg`
  ├─→ `@/assets/images/photos/f-it-02.jpg`
  ├─→ `@/assets/images/photos/f-it-03.jpg`
@@ -170,7 +175,9 @@
  ├─→ `@/composables/useSeo`
 
 ### `src/views/ApplicationView.vue`
+ ├─→ `@/services/emailService`
  ├─→ `@/composables/useSeo`
+ ├─→ `@/data/jobOffers`
  ├─→ `@/components/layout/TheFooter.vue`
  ├─→ `@/components/ui/PrivacyNoticeModal.vue`
 

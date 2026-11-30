@@ -11,10 +11,6 @@ export { staticPrerenderRoutes }
  * `staticPrerenderRoutes` (`./staticPrerenderRoutes.ts`) pour savoir quelles
  * URLs générer en statique - `/admin` en est volontairement absent (contenu
  * authentifié, jamais pré-rendu ni indexé).
- *
- * Scroll : App.vue est désormais un layout fluide sans logique conditionnelle.
- * Le scroll-snap de l'accueil est autoporté par HomeView.vue. Les autres vues
- * défilent naturellement via le navigateur.
  */
 export const routes: RouteRecordRaw[] = [
   {
@@ -40,19 +36,11 @@ export const routes: RouteRecordRaw[] = [
     name: 'histoire',
     component: () => import('@/views/HistoireView.vue'),
   },
-  // desactive pour la v1
-  // {
-  //   path: '/qui-sommes-nous/notre-organisation',
-  //   name: 'notre-organisation',
-  //   component: () => import('@/views/NotreOrganisationView.vue'),
-  // },
-  // maj route entreprise
   {
     path: '/client-chez-faceel-it',
     name: 'entreprise',
     component: () => import('@/views/EnterpriseView.vue'),
   },
-  // maj route consultant
   {
     path: '/consultant-chez-faceel-it',
     name: 'candidat',
@@ -75,12 +63,6 @@ export const routes: RouteRecordRaw[] = [
     name: 'partenaires',
     component: () => import('@/views/PartenairesView.vue'),
   },
-  // desactive pour la v1
-  // {
-  //   path: '/politique-rse',
-  //   name: 'politique-rse',
-  //   component: () => import('@/views/PolitiqueRseView.vue'),
-  // },
   {
     path: '/references/boulanger',
     name: 'reference-boulanger',
@@ -116,7 +98,6 @@ export const routes: RouteRecordRaw[] = [
     path: '/offres/:id',
     name: 'offre-detail',
     component: () => import('@/views/OfferDetailView.vue'),
-    // sans anim footer
     meta: { staticFooter: true },
   },
   {

@@ -1,8 +1,6 @@
 import type { RouteLocationRaw } from 'vue-router'
 
-/* -------------------------------------------------------------------------- */
 /* Types - chaque entrée porte ses infos de panneau gauche ET ses sous-liens. */
-/* -------------------------------------------------------------------------- */
 
 export interface NavSubItem {
   label: string
@@ -50,13 +48,6 @@ export const NAV_DEFAULT: NavItem = {
  * une donnée de page. Le jour où l'en-tête sera hissé dans un layout partagé
  * (dès qu'une deuxième page publique existera), seul l'import bougera.
  *
- * INTITULÉS COURTS (V0.1.12, ticket #14) - PARTIELLEMENT REVENU EN V1.0 :
- * cette entrée imposait initialement un libellé aligné sur l'identifiant de
- * section plutôt qu'une formule de phrase (« Expertises » pour « Je suis une
- * entreprise »), demande client explicite pour une navigation plus
- * scannable. Le client est revenu sur ce point précis en V1.0 : l'entrée
- * `entreprise` porte de nouveau sa formule longue d'origine.
- *
  * CIBLES PROVISOIRES - l'arborescence publique se limite pour l'instant à `/`.
  * Toutes les entrées pointent donc vers des ancres réelles de l'accueil : rien
  * ici ne mène à un 404. À l'ouverture des pages dédiées, remplacer les
@@ -76,7 +67,6 @@ export const mainNavEntries: NavItem[] = [
     ctaLabel: 'Découvrir nos expertises',
     ctaTo: { name: 'entreprise' },
     to: { name: 'entreprise' },
-    // retire ref clients : lien mort, pointait vers la meme page
     subItems: [
       {
         label: 'Nos expertises',
@@ -94,7 +84,6 @@ export const mainNavEntries: NavItem[] = [
     ctaLabel: 'Voir nos offres',
     ctaTo: { name: 'offres' },
     to: { name: 'candidat' },
-    // maj menu consultant v1
     subItems: [
       {
         label: "La vie d'un consultant",
@@ -133,7 +122,6 @@ export const mainNavEntries: NavItem[] = [
       "Une ESN à taille humaine fondée sur l'expertise, la proximité et l'engagement. Découvrez notre histoire et notre collectif.",
     ctaLabel: 'Notre histoire',
     ctaTo: { name: 'histoire' },
-    // retire items menu : vision, valeurs, organisation, rse (v1)
     subItems: [
       {
         label: 'Notre histoire',
@@ -166,7 +154,6 @@ export const mainNavEntries: NavItem[] = [
     ctaTo: { name: 'sport' },
     to: { name: 'sport' },
   },
-  // nettoie menu : faux onglet evenements retire, liens linkedin sur le ticker
   {
     id: 'partenaires',
     label: 'Partenaires',

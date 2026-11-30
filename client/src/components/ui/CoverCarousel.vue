@@ -67,7 +67,6 @@ function getSlideStyle(index: number, activeIndex: number) {
   if (diff === props.count - 1) diff = -1
   if (diff === -(props.count - 1)) diff = 1
 
-  // ACTIVE (Centrée parfaitement)
   if (diff === 0) {
     return 'z-30 left-1/2 -translate-x-1/2 scale-125 opacity-100 origin-center'
   }
@@ -86,11 +85,9 @@ function getSlideStyle(index: number, activeIndex: number) {
   if (diff === 1) {
     return 'z-10 left-full -translate-x-full scale-90 opacity-40 origin-right pointer-events-none max-[1840px]:opacity-0 max-[1840px]:invisible'
   }
-  // CARTES LOINTAINES GAUCHE
   if (diff < -1) {
     return 'z-0 left-0 -translate-x-full scale-50 opacity-0 pointer-events-none'
   }
-  // CARTES LOINTAINES DROITE
   return 'z-0 left-full translate-x-0 scale-50 opacity-0 pointer-events-none'
 }
 
@@ -189,7 +186,6 @@ onBeforeUnmount(() => {
     @focusin="paused = true"
     @focusout="handleFocusOut"
   >
-    <!-- Conteneur principal -->
     <div
       class="relative my-auto flex w-full items-center overflow-hidden"
       :class="
@@ -245,7 +241,6 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <!-- Pagination en bas -->
     <p
       aria-hidden="true"
       class="text-center text-sm font-semibold"

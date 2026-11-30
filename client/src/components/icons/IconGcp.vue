@@ -6,7 +6,7 @@
  * `#777777` dans le fichier source) passe en `fill="currentColor"` pour
  * suivre `text-white` sur le composant - sans ce changement ciblé, le reste
  * de l'icône perdrait le contraste entre ses formes et deviendrait
- * indéchiffrable (cf. tour précédent).
+ * indéchiffrable.
  *
  * Tracés copiés tels quels depuis `public/images/pa/google_cloud_platform.svg`
  * (lu en texte).

@@ -38,7 +38,13 @@ jobs:
         run: npm run build
         env:
           VITE_USE_MOCKS: "true"
-          VITE_BASE_PATH: /faceel-it-v2/
+          VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/' }}
+          SITE_URL: https://faceel-it.fr
+          VITE_SITE_URL: https://faceel-it.fr
+          VITE_EMAILJS_SERVICE_ID: ${{ secrets.VITE_EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_CONTACT_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_CONTACT_TEMPLATE_ID }}
+          VITE_EMAILJS_APPLICATION_TEMPLATE_ID: ${{ secrets.VITE_EMAILJS_APPLICATION_TEMPLATE_ID }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

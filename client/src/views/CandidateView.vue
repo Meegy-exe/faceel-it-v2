@@ -79,10 +79,6 @@ function scrollNext() {
   carouselEl.value?.scrollBy({ left: 372, behavior: 'smooth' })
 }
 
-/* -------------------------------------------------------------------------- */
-/* Le Collectif  3 avantages                                                 */
-/* -------------------------------------------------------------------------- */
-
 interface Advantage {
   number: string
   title: string
@@ -108,10 +104,6 @@ const ADVANTAGES: Advantage[] = [
   },
 ]
 
-/* -------------------------------------------------------------------------- */
-/* Processus de recrutement  timeline                                       */
-/* -------------------------------------------------------------------------- */
-
 interface ProcessStep {
   number: string
   title: string
@@ -126,10 +118,6 @@ const PROCESS_STEPS: ProcessStep[] = [
   { number: '03', title: 'Proposition d’embauche' },
   { number: '04', title: 'Intégration' },
 ]
-
-/* -------------------------------------------------------------------------- */
-/* Paroles de collaborateurs  témoignages                                   */
-/* -------------------------------------------------------------------------- */
 
 interface Testimonial {
   quote: string
@@ -176,21 +164,19 @@ const TESTIMONIALS: Testimonial[] = [
        dans le dépôt (routes.ts / App.vue), ce conteneur local est donc le
        seul mécanisme réel de snap sur cette page. -->
   <div class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory">
-    <!-- ==================================================================
-       1. SAVOIR-ÊTRE  sombre, image « mask » à gauche / texte à droite.
+    <!-- 1. SAVOIR-ÊTRE  sombre, image « mask » à gauche / texte à droite.
 
-       « Mask » plutôt que « parallax » (le brief laisse le choix) : un
-       parallaxe lié au scroll exige un écouteur JS mesuré en continu, plus
-       coûteux et plus risqué à valider sans navigateur réel sous la main
-       (Playwright est interdit sur ce projet, cf. CLAUDE.md) qu'un simple
-       dévoilement en `clip-path`, rejoué une seule fois via le même
-       `useScrollReveal` que tout le reste de la page. -->
+         « Mask » plutôt que « parallax » (le brief laisse le choix) : un
+         parallaxe lié au scroll exige un écouteur JS mesuré en continu, plus
+         coûteux et plus risqué à valider sans navigateur réel sous la main
+         (Playwright est interdit sur ce projet, cf. CLAUDE.md) qu'un simple
+         dévoilement en `clip-path`, rejoué une seule fois via le même
+         `useScrollReveal` que tout le reste de la page. -->
     <section
       id="savoir-etre"
       data-theme="dark"
       class="relative min-h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center overflow-hidden px-4 py-10 text-white sm:px-6 sm:py-16 lg:px-8 xl:px-12 bg-[#000066]"
     >
-      <!-- effet core glow -->
       <div
         class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(30,60,180,0.35)_0%,_transparent_70%)] pointer-events-none"
         aria-hidden="true"
@@ -228,8 +214,8 @@ const TESTIMONIALS: Testimonial[] = [
           <h1 class="font-display text-display text-balance">
             D’abord un
             <!-- Effet outline demandé par le brief : bordure blanche, repli
-               (`supports-[...]`)  sans support, le mot reste en plein blanc,
-               jamais invisible. -->
+         (`supports-[...]`)  sans support, le mot reste en plein blanc,
+         jamais invisible. -->
             <span
               class="text-white supports-[-webkit-text-stroke:1px]:text-transparent supports-[-webkit-text-stroke:1px]:[-webkit-text-stroke:2px_white]"
             >
@@ -253,9 +239,7 @@ const TESTIMONIALS: Testimonial[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
-       2. SAVOIR-FAIRE  clair, texte à gauche / image à droite (hover scale).
-       ================================================================== -->
+    <!-- 2. SAVOIR-FAIRE  clair, texte à gauche / image à droite (hover scale). -->
     <section
       id="savoir-faire"
       data-theme="light"
@@ -303,15 +287,12 @@ const TESTIMONIALS: Testimonial[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
-       3. LE COLLECTIF  sombre, texte décoratif géant + 3 avantages.
-       ================================================================== -->
+    <!-- 3. LE COLLECTIF  sombre, texte décoratif géant + 3 avantages. -->
     <section
       id="collectif"
       data-theme="dark"
       class="relative h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center overflow-hidden px-4 py-16 text-white sm:px-6 lg:px-8 xl:px-12 bg-[#000066]"
     >
-      <!-- effet core glow -->
       <div
         class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(30,60,180,0.35)_0%,_transparent_70%)] pointer-events-none"
         aria-hidden="true"
@@ -360,9 +341,7 @@ const TESTIMONIALS: Testimonial[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
-       4. PROCESSUS DE RECRUTEMENT  clair, timeline verticale.
-       ================================================================== -->
+    <!-- 4. PROCESSUS DE RECRUTEMENT  clair, timeline verticale. -->
     <section
       id="process"
       data-theme="light"
@@ -410,16 +389,13 @@ const TESTIMONIALS: Testimonial[] = [
     <!-- event accueil : composant partage avec HomeView.vue -->
     <EventsSection />
 
-    <!-- ==================================================================
-       5. PAROLES DE COLLABORATEURS  clair, carrousel de témoignages.
-       ================================================================== -->
+    <!-- 5. PAROLES DE COLLABORATEURS  clair, carrousel de témoignages. -->
     <!-- carrousel temoignages : defilement natif plutot qu'une grille figee -->
     <section
       id="temoignages"
       data-theme="dark"
       class="relative min-h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center overflow-hidden px-4 py-10 sm:px-6 sm:py-16 lg:px-8 xl:px-12 bg-primary-950"
     >
-      <!-- effet core glow -->
       <div
         class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(30,60,180,0.35)_0%,_transparent_70%)] pointer-events-none"
         aria-hidden="true"
@@ -498,9 +474,7 @@ const TESTIMONIALS: Testimonial[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
-       6. CALL TO ACTION  clair, encart final impactant.
-       ================================================================== -->
+    <!-- 6. CALL TO ACTION  clair, encart final impactant. -->
     <section
       id="cta"
       data-theme="light"

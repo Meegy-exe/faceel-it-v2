@@ -15,7 +15,6 @@ import { useSeo } from '@/composables/useSeo'
  * sur desktop. Textes et chiffres : placeholders à valider par les RH.
  */
 useSeo({
-  // seo local
   title: 'BU Product - ESN à Wasquehal, dans la métropole lilloise',
   description:
     "Découvrez l'expertise Product de Faceel-IT, ESN basée à Wasquehal, " +
@@ -24,13 +23,11 @@ useSeo({
 
 const router = useRouter()
 
-// animations d'entree au scroll, section hero
 const heroTextEl = useTemplateRef<HTMLElement>('heroTextEl')
 const heroTextReveal = useScrollReveal(heroTextEl)
 const heroImageEl = useTemplateRef<HTMLElement>('heroImageEl')
 const heroImageReveal = useScrollReveal(heroImageEl)
 
-// animation d'entree au scroll, en-tete de la section 2
 const introHeaderEl = useTemplateRef<HTMLElement>('introHeaderEl')
 const introHeaderReveal = useScrollReveal(introHeaderEl)
 // un seul observateur sur la grille : les deux citations partagent l'etat, le stagger est porte par le delai
@@ -38,7 +35,6 @@ const quotesGridEl = useTemplateRef<HTMLElement>('quotesGridEl')
 const quotesReveal = useScrollReveal(quotesGridEl)
 
 // TODO: remplacer les placeholders par les vrais temoignages et postes
-// animation d'entree au scroll, section Expertise
 const expertiseEl = useTemplateRef<HTMLElement>('expertiseEl')
 const expertiseReveal = useScrollReveal(expertiseEl)
 const isExpertiseVisible = computed(() => expertiseReveal.value !== 'hidden')
@@ -60,7 +56,6 @@ const EXPERTISE_OFFERS: ExpertiseOffer[] = [
     headline: 'Cadrage & conception UX/UI',
     description:
       "De l'idée au prototype : ateliers de cadrage, recherche utilisateur et conception UI/UX pour poser les fondations solides de votre produit digital.",
-    // ampoule
     iconPath:
       'M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18',
   },
@@ -69,7 +64,6 @@ const EXPERTISE_OFFERS: ExpertiseOffer[] = [
     headline: 'Pilotage & Intervention',
     description:
       'Gestion de projet digital de A à Z : pilotage de la roadmap produit, coordination des équipes et intervention au plus près des besoins.',
-    // roues crantees
     iconPath:
       'M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
     featured: true,
@@ -79,13 +73,11 @@ const EXPERTISE_OFFERS: ExpertiseOffer[] = [
     headline: 'Maintien en condition & Évolutions',
     description:
       'Suivi des performances, corrections et évolutions produit continues pour garder votre produit fiable et en phase avec ses utilisateurs.',
-    // bouclier
     iconPath:
       'M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z',
   },
 ]
 
-// section 4, accordeon : un seul metier ouvert a la fois, le premier par defaut
 // TODO: remplacer les 10 metiers factices par les vrais intitules et descriptions
 const activeExpert = ref(1)
 const experts = [
@@ -151,12 +143,10 @@ const experts = [
   },
 ]
 
-// animation d'entree au scroll, section "force d'execution"
 const executionEl = useTemplateRef<HTMLElement>('executionEl')
 const executionReveal = useScrollReveal(executionEl)
 const isExecutionVisible = computed(() => executionReveal.value !== 'hidden')
 
-// section 6, rotation auto entre 3 temoignages clients et 3 temoignages consultants
 // TODO: remplacer les faux textes par de vrais temoignages, noms et postes
 const clientTestimonials = [
   {
@@ -219,7 +209,6 @@ const TESTIMONIAL_DELAYS = ['delay-0', 'delay-[300ms]']
 
 function swapTestimonials() {
   testimonialPair = (testimonialPair + 1) % clientTestimonials.length
-  // carte par carte, a 0 / 1 s
   visibleTestimonials.value[0] = clientTestimonials[testimonialPair]!
   testimonialTimeouts = [
     setTimeout(() => {
@@ -237,7 +226,6 @@ onUnmounted(() => {
   testimonialTimeouts.forEach(clearTimeout)
 })
 
-// section 7, mot qui tourne en boucle (effet machine a sous) toutes les 2,5 s
 const ROTATING_WORDS = ['quand ?', 'pourquoi ?', 'pour ?']
 const wordIndex = ref(0)
 let wordInterval: ReturnType<typeof setInterval> | undefined
@@ -252,7 +240,6 @@ onUnmounted(() => {
   clearInterval(wordInterval)
 })
 
-// section 8, "Nos references" : copie brute de UseCasesSection.vue (Data & IA)
 const realisationsEl = useTemplateRef<HTMLElement>('realisationsEl')
 const realisationsReveal = useScrollReveal(realisationsEl)
 const isRealisationsVisible = computed(() => realisationsReveal.value !== 'hidden')
@@ -302,10 +289,8 @@ const CASE_STUDIES: CaseStudy[] = [
     to: { name: 'reference-adeo' },
     bgColor: 'bg-[#059dab]',
   },
-  // retire cartes vides
 ]
 
-// section "offres" : bloc copie de DataIaView.vue, seuls les textes et les donnees changent
 const jobsEl = useTemplateRef<HTMLElement>('jobsEl')
 const jobsReveal = useScrollReveal(jobsEl)
 const isJobsVisible = computed(() => jobsReveal.value !== 'hidden')
@@ -344,10 +329,8 @@ const allJobs = [
   },
 ]
 
-// ne garde que les offres de la bu product
 const productJobs = computed(() => allJobs.filter((job) => job.buTag === 'Product'))
 
-// modale offre : apercu rapide au clic sur la carte
 type Job = (typeof allJobs)[number]
 const selectedJob = ref<Job | null>(null)
 const isModalOpen = ref(false)
@@ -361,12 +344,10 @@ function closeModal() {
   isModalOpen.value = false
 }
 
-// redirige vers la fiche complete de l'offre
 function goToJob(id: number) {
   router.push({ name: 'offre-detail', params: { id } })
 }
 
-// clic "voir l'offre complete" : navigue puis ferme la modale
 function goToSelectedJobDetail() {
   if (!selectedJob.value) return
   goToJob(selectedJob.value.id)
@@ -395,7 +376,6 @@ const KPIS = [
   { label: 'Taux de satisfaction', value: 'XX%' },
 ]
 
-// cycle stats, affiches par deux sur mobile (grille complete des 4 sur desktop)
 const kpiIndex = ref(0)
 let kpiInterval: ReturnType<typeof setInterval> | undefined
 
@@ -417,24 +397,19 @@ onUnmounted(() => {
 
 <template>
   <div class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory">
-    <!-- hero section, fond bleu -->
     <section
       id="hero"
       data-theme="dark"
       class="relative min-h-dvh w-full shrink-0 snap-start snap-always bg-[#000066] flex flex-col"
     >
-      <!-- degrade deep ambient en fond -->
       <div
         class="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-primary-700/40 to-transparent"
         aria-hidden="true"
       />
 
-      <!-- conteneur aligne sur la nav -->
-      <!-- tasser hero mobile -->
       <div
         class="grid w-full grid-cols-1 items-stretch gap-4 px-4 pt-32 pb-4 sm:px-6 lg:gap-12 lg:px-8 lg:pb-8 lg:grid-cols-2 xl:px-12"
       >
-        <!-- colonne texte, prend toute la hauteur, fondu au scroll -->
         <div
           ref="heroTextEl"
           class="flex h-full max-w-2xl flex-col lg:max-w-none"
@@ -456,7 +431,6 @@ onUnmounted(() => {
             utilisateurs.
           </p>
 
-          <!-- liste d'arguments -->
           <ul class="mt-6 flex flex-col gap-3 text-lg md:mt-8 md:text-xl lg:gap-4">
             <li class="flex items-center gap-3 text-white">
               <span class="text-accent-500" aria-hidden="true">&bull;</span>
@@ -473,9 +447,6 @@ onUnmounted(() => {
           </ul>
         </div>
 
-        <!-- image de droite, aeree par rapport au texte, glissement au scroll -->
-        <!-- bride image hero -->
-        <!-- remonte image -->
         <!-- wrapper = 1 colonne de la grille ; l'espacement est en padding (pas en margin)
              pour que l'img remplisse son wrapper sans deborder sur le texte -->
         <div class="min-w-0 lg:order-first lg:pl-6 lg:pr-10 xl:pl-10">
@@ -494,10 +465,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <!-- conteneur externe, juste le padding de la nav -->
       <div class="px-4 sm:px-6 lg:px-8 xl:px-12">
-        <!-- metriques bu product, cycle stats sur mobile -->
-        <!-- anim propre out-in -->
         <Transition
           mode="out-in"
           enter-active-class="transition-all duration-300 ease-out"
@@ -518,8 +486,6 @@ onUnmounted(() => {
           </div>
         </Transition>
 
-        <!-- grille complete, statique a partir de md -->
-        <!-- force premier plan -->
         <div
           class="relative z-20 mt-16 hidden w-full grid-cols-3 gap-4 px-4 pb-8 text-center sm:gap-6 md:grid md:px-16 lg:gap-8 lg:px-32"
         >
@@ -533,7 +499,6 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- section 2, fond clair : presentation et citations -->
     <section
       id="presentation"
       data-theme="light"
@@ -598,7 +563,6 @@ onUnmounted(() => {
       data-theme="dark"
       class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-4 pt-24 pb-12 sm:px-6 lg:px-8 xl:px-12"
     >
-      <!-- en tete, fondu vers le haut -->
       <div
         class="mx-auto flex max-w-3xl flex-col items-center text-center"
         :class="
@@ -625,7 +589,6 @@ onUnmounted(() => {
       <div
         class="expertise-grid mx-auto mt-16 flex w-full max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto pb-2 hide-scrollbar md:mt-24 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:pb-0 xl:gap-10"
       >
-        <!-- cascade cartes -->
         <article
           v-for="(offer, index) in EXPERTISE_OFFERS"
           :key="offer.name"
@@ -679,14 +642,12 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- section 4, fond clair : accordeon des metiers de l'equipe -->
     <section
       id="experts"
       data-theme="light"
       class="relative min-h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center bg-white px-4 pt-32 pb-16 sm:px-6 lg:px-8 xl:px-12"
     >
       <div class="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-2">
-        <!-- colonne gauche, figee pendant le scroll de l'accordeon -->
         <div class="lg:sticky lg:top-32">
           <h2
             class="font-display text-4xl font-black text-primary-900 underline decoration-accent-500 decoration-[6px] underline-offset-8 lg:text-5xl"
@@ -780,14 +741,12 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- section 6, copie de la section "force d'execution" de Data & IA, sans la banniere de chiffres -->
     <section
       id="execution"
       ref="executionEl"
       data-theme="dark"
       class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-4 py-20 sm:px-6 md:py-32 lg:px-8 xl:px-12"
     >
-      <!-- degrade fond, effet deep ambient -->
       <div
         aria-hidden="true"
         class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-primary-700/40 to-transparent"
@@ -796,7 +755,6 @@ onUnmounted(() => {
       <div
         class="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-2 md:items-center md:gap-16 xl:gap-24"
       >
-        <!-- Colonne gauche : image, glisse depuis la gauche -->
         <img
           :src="imgFaceel04"
           alt="Équipe Faceel-IT en intervention chez un client."
@@ -808,7 +766,6 @@ onUnmounted(() => {
           "
         />
 
-        <!-- Colonne droite : texte -->
         <div>
           <h2
             class="font-display text-4xl font-black text-white md:text-5xl xl:text-6xl"
@@ -820,7 +777,6 @@ onUnmounted(() => {
           >
             De la cohésion à l'exécution.
           </h2>
-          <!-- glisse depuis la droite -->
           <div
             class="mt-4 space-y-4 text-lg leading-relaxed text-white md:text-xl"
             :class="
@@ -852,7 +808,6 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- section 7, fond clair : grille de 3 temoignages -->
     <section
       id="temoignages"
       data-theme="light"
@@ -913,7 +868,6 @@ onUnmounted(() => {
       </ul>
     </section>
 
-    <!-- section 8, fond bleu : "Parlons IA" avec mot dynamique -->
     <section
       id="parlons-ia"
       data-theme="dark"
@@ -922,7 +876,6 @@ onUnmounted(() => {
       <div
         class="mx-auto grid min-h-[400px] w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2"
       >
-        <!-- gauche : phrase fixe + mot qui glisse verticalement (le nouveau remplace l'ancien) -->
         <h2 class="font-display text-4xl font-black text-white lg:text-6xl">
           Tu en as besoin
           <!-- accent-500 : le vert vif a un bon contraste sur fond bleu marine -->
@@ -939,7 +892,6 @@ onUnmounted(() => {
           </span>
         </h2>
 
-        <!-- droite : message cle et explication -->
         <div>
           <p
             class="mb-4 text-xl font-bold uppercase tracking-widest text-white underline decoration-accent-500 decoration-[4px] underline-offset-[6px]"
@@ -965,15 +917,12 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- SECTION 4 (Cas d'usage) galerie (portfolio immersif, image + overlay). -->
-    <!-- fix hauteur mobile -->
     <section
       id="realisations"
       ref="realisationsEl"
       data-theme="light"
       class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center py-10 sm:py-20"
     >
-      <!-- en tete, fondu vers le haut -->
       <div
         class="mx-auto max-w-3xl px-4 text-center"
         :class="
@@ -996,7 +945,6 @@ onUnmounted(() => {
         <!-- `study.to` : cas client réel documenté par sa propre page (ex.
                Boulanger) la carte entière devient un lien ; absent pour les
                autres (mockups), qui restent de simples `<div>`. -->
-        <!-- cascade cartes -->
         <component
           :is="study.to ? 'RouterLink' : 'div'"
           v-for="(study, index) in CASE_STUDIES"
@@ -1060,15 +1008,12 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- compense hauteur navbar -->
-    <!-- section offres, fond bleu -->
     <section
       id="offres"
       ref="jobsEl"
       data-theme="dark"
       class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-8 pt-24 pb-6 text-center sm:py-24 md:py-32 lg:px-24"
     >
-      <!-- en tete, fondu vers le haut -->
       <div
         :class="
           isJobsVisible
@@ -1086,12 +1031,10 @@ onUnmounted(() => {
         </p>
       </div>
 
-      <!-- defilement horizontal offres -->
       <div
         v-if="productJobs.length > 0"
         class="mx-auto mt-4 flex w-full max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto pb-4 hide-scrollbar sm:mt-10 md:grid md:grid-cols-3 md:gap-12 md:overflow-visible md:pb-0"
       >
-        <!-- cache ombre mobile -->
         <div
           v-for="(job, index) in productJobs"
           :key="index"
@@ -1105,7 +1048,6 @@ onUnmounted(() => {
           @click="openModal(job)"
         >
           <div>
-            <!-- lien sur titre -->
             <router-link
               :to="{ name: 'offre-detail', params: { id: job.id } }"
               class="block text-2xl font-bold text-[#000066] transition-colors hover:text-accent-500 md:text-3xl"
@@ -1116,12 +1058,10 @@ onUnmounted(() => {
             <p class="mt-2 text-sm text-gray-700">{{ job.contract }} - {{ job.location }}</p>
           </div>
 
-          <!-- resume court -->
           <p class="my-4 line-clamp-2 text-sm leading-relaxed text-gray-600 md:my-6">
             {{ job.shortDescription }}
           </p>
 
-          <!-- badges stack tech, limite a 3 stacks -->
           <div class="mt-8 flex flex-wrap gap-3">
             <span
               v-for="(stack, stackIndex) in job.stacks.slice(0, 3)"
@@ -1132,7 +1072,6 @@ onUnmounted(() => {
             </span>
           </div>
 
-          <!-- masque fleche mobile -->
           <button
             type="button"
             aria-label="Voir la fiche complete de l'offre"
@@ -1152,7 +1091,6 @@ onUnmounted(() => {
           </button>
         </div>
       </div>
-      <!-- fallback zero offre -->
       <p v-else class="mt-4 text-center text-primary-900/80 sm:mt-10">
         Aucune offre spécifique pour le moment. N'hésitez pas à nous envoyer une candidature
         spontanée !
@@ -1173,7 +1111,6 @@ onUnmounted(() => {
     <TheFooter full-page-scroll />
   </div>
 
-  <!-- modale offre, apercu rapide -->
   <Teleport to="body">
     <div
       v-if="isModalOpen && selectedJob"

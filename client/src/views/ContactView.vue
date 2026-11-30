@@ -5,7 +5,6 @@ import TheFooter from '@/components/layout/TheFooter.vue'
 import { useSeo } from '@/composables/useSeo'
 import contactHeroImg from '@/assets/images/photos/lille.jpg'
 
-// seo local contact
 useSeo({
   title: 'Contact',
   description:
@@ -61,9 +60,6 @@ async function handleSubmit() {
   <div
     class="h-screen w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory scroll-smooth"
   >
-    <!-- ══════════════════════════════════════════════
-         SECTION 1 : HERO IMMERSIF (image + overlay + grille 2 colonnes)
-         ══════════════════════════════════════════════ -->
     <section
       data-theme="dark"
       class="relative min-h-screen w-full snap-start snap-always flex items-center justify-center bg-cover bg-center"
@@ -77,7 +73,6 @@ async function handleSubmit() {
       <div
         class="relative z-10 mx-auto w-full max-w-7xl grid grid-cols-1 items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8"
       >
-        <!-- Colonne gauche : textes -->
         <div>
           <p class="mb-2 font-bold uppercase tracking-wider text-accent-500">Contactez-nous</p>
           <h1 class="mb-6 text-5xl font-extrabold leading-tight text-white lg:text-6xl">
@@ -88,7 +83,6 @@ async function handleSubmit() {
           </p>
         </div>
 
-        <!-- Colonne droite : carte Chatbot -->
         <div
           class="flex flex-col items-center justify-center rounded-2xl border border-white/10 bg-primary-900/60 p-8 text-center shadow-2xl backdrop-blur-md"
         >
@@ -102,7 +96,6 @@ async function handleSubmit() {
         </div>
       </div>
 
-      <!-- Flèche scroll-down -->
       <div class="absolute inset-x-0 bottom-8 flex justify-center motion-reduce:hidden">
         <svg
           class="w-5 h-5 text-white/40 animate-bounce"
@@ -117,11 +110,9 @@ async function handleSubmit() {
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════════
-         SECTION 2 : FORMULAIRE & ENCART LINKEDIN
+    <!-- SECTION 2 : FORMULAIRE & ENCART LINKEDIN
          fusion form desktop : un seul form standard, un seul bloc desktop.
-         mobile scroll imbrique : simule la scission via un conteneur interne.
-         ══════════════════════════════════════════════ -->
+         mobile scroll imbrique : simule la scission via un conteneur interne. -->
     <section
       data-theme="light"
       class="block h-dvh w-full p-0 overflow-hidden bg-white snap-start snap-always md:relative md:min-h-screen md:w-full md:flex md:items-center md:justify-center md:py-20"
@@ -135,14 +126,12 @@ async function handleSubmit() {
           class="contents md:block md:col-span-2"
           @submit.prevent="handleSubmit"
         >
-          <!-- form split 1 -->
           <div
             class="h-dvh w-full shrink-0 snap-start flex flex-col justify-center px-4 pt-24 md:h-auto md:shrink md:snap-none md:p-0 md:block"
           >
             <h2 class="font-display text-3xl font-extrabold tracking-tight text-primary-900">
               Écrivez-nous
             </h2>
-            <!-- fix contrast -->
             <p class="mt-2 text-sm text-primary-900/70">
               Notre équipe étudiera votre demande et reviendra vers vous dans les plus brefs
               délais.
@@ -215,7 +204,6 @@ async function handleSubmit() {
             </div>
           </div>
 
-          <!-- form split 2 -->
           <div
             v-if="!submitted"
             class="h-dvh w-full shrink-0 snap-start flex flex-col justify-center px-4 pt-24 md:h-auto md:shrink md:snap-none md:p-0 md:block md:mt-5"
@@ -296,7 +284,6 @@ async function handleSubmit() {
           </div>
         </form>
 
-        <!-- bloc linkedin -->
         <div
           class="h-dvh w-full shrink-0 snap-start flex flex-col justify-center pt-24 px-4 md:h-auto md:shrink md:snap-none md:pt-0 md:px-0 md:col-span-1"
         >
@@ -333,11 +320,9 @@ async function handleSubmit() {
       </div>
     </section>
 
-    <!-- ══════════════════════════════════════════════
-         SECTION 4 : CONTACT & AVIS CLIENTS (fusionnées)
+    <!-- SECTION 4 : CONTACT & AVIS CLIENTS (fusionnées)
          mobile snap only : une seule section, reset desktop layout
-         restaure la grille d'origine a partir de md.
-         ══════════════════════════════════════════════ -->
+         restaure la grille d'origine a partir de md. -->
     <section
       data-theme="dark"
       class="block h-dvh w-full p-0 overflow-hidden bg-primary-950 snap-start snap-always md:relative md:min-h-screen md:w-full md:flex md:items-center md:justify-center md:px-4 md:py-20"
@@ -351,7 +336,6 @@ async function handleSubmit() {
       <div
         class="h-dvh w-full overflow-y-auto snap-y snap-mandatory divide-y-0 md:h-auto md:overflow-visible md:mx-auto md:w-full md:max-w-7xl md:grid md:grid-cols-2 md:gap-8 md:items-center md:divide-x md:divide-y-0 md:divide-white/10"
       >
-        <!-- infos contact -->
         <div
           class="h-dvh w-full shrink-0 snap-start flex flex-col items-center justify-center text-center px-4 pt-24 md:h-auto md:shrink md:snap-none md:pt-0 md:flex md:flex-col md:items-center"
         >
@@ -359,7 +343,6 @@ async function handleSubmit() {
             Besoin d'un contact&nbsp;?
           </h2>
           <div class="grid grid-cols-1 gap-8 text-center sm:grid-cols-2">
-            <!-- Email -->
             <div class="flex flex-col items-center gap-3">
               <div class="flex size-12 items-center justify-center rounded-full bg-white/10">
                 <svg
@@ -384,7 +367,6 @@ async function handleSubmit() {
                 contact@faceel-it.com
               </a>
             </div>
-            <!-- Adresse -->
             <div class="flex flex-col items-center gap-3">
               <div class="flex size-12 items-center justify-center rounded-full bg-white/10">
                 <svg
@@ -408,7 +390,6 @@ async function handleSubmit() {
           </div>
         </div>
 
-        <!-- section avis -->
         <div
           class="h-dvh w-full shrink-0 snap-start flex flex-col items-center justify-center text-center px-4 pt-24 md:h-auto md:shrink md:snap-none md:pt-0 md:flex md:flex-col md:items-center"
         >
@@ -425,7 +406,6 @@ async function handleSubmit() {
             de mieux nous connaître.
           </p>
 
-          <!-- Note Google stylisée -->
           <div class="mt-10 flex flex-col items-center gap-2">
             <p class="text-lg font-semibold">
               <span class="text-[#4285F4]">G</span><span class="text-[#EA4335]">o</span
@@ -443,7 +423,6 @@ async function handleSubmit() {
             <p class="text-5xl font-extrabold text-white">5 / 5</p>
           </div>
 
-          <!-- lien google avis -->
           <a
             href="https://share.google/hgl6jClIyQcKgjxSD"
             target="_blank"

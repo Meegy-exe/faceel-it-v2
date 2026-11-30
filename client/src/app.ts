@@ -11,14 +11,10 @@ import './assets/styles/main.css'
  * Fabrique l'application ET l'instrumente pour le pré-rendu au build
  * (arbitrage n°5, désormais réglé - cf. `ssgOptions` dans `vite.config.ts`).
  *
- * `ViteSSG` remplace le couple `createApp()` + `createRouter()` manuel que ce
- * fichier exposait avant : il construit lui-même le routeur (Historique Web
- * dans le navigateur, historique mémoire pendant le rendu statique côté
- * Node), installe `@unhead/vue` pour la gestion des balises de tête, ET monte
- * l'application dans le navigateur - `main.ts` n'appelle plus `app.mount()`
- * lui-même. C'est pour cette raison que ce fichier n'a plus besoin
- * d'`import router from './router'` : `src/router/index.ts` est retiré, ses
- * seules pièces utiles (les routes, le `scrollBehavior`) sont reprises ici.
+ * `ViteSSG` construit lui-même le routeur (Historique Web dans le navigateur,
+ * historique mémoire pendant le rendu statique côté Node), installe
+ * `@unhead/vue` pour la gestion des balises de tête, ET monte l'application
+ * dans le navigateur - `main.ts` n'appelle donc pas `app.mount()`.
  *
  * Ne PAS appeler `createHead()` ici : `ViteSSG` installe déjà sa propre
  * instance `@unhead/vue`. En poser une seconde créerait un contexte

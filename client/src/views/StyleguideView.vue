@@ -28,10 +28,6 @@ import { useSeo } from '@/composables/useSeo'
  * c'est justement son objet, et elle ne survivra pas à l'intégration.
  */
 
-/* -------------------------------------------------------------------------- */
-/* Utilitaires de démonstration                                               */
-/* -------------------------------------------------------------------------- */
-
 /**
  * Pictogramme minimal : évite de recopier douze fois le même `<svg>`. La
  * taille n'est pas fixée ici, elle arrive par `class` (fallthrough d'attrs).
@@ -73,10 +69,6 @@ const BACKGROUNDS: { variant: BackgroundVariant; tone: BackgroundTone; surface: 
 
 /** Densités contrastées : borne basse, défaut, plafond (le composant clampe à 60). */
 const DENSITIES = [6, 22, 60]
-
-/* -------------------------------------------------------------------------- */
-/* Jeu de tokens visualisés                                                   */
-/* -------------------------------------------------------------------------- */
 
 /** Classes écrites en entier : Tailwind v4 scanne le texte source. */
 const SWATCHES: { group: string; items: { class: string; label: string }[] }[] = [
@@ -125,9 +117,7 @@ const SWATCHES: { group: string; items: { class: string; label: string }[] }[] =
 
 const SHADOWS = ['shadow-soft', 'shadow-lift', 'shadow-panel', 'shadow-glow']
 
-/* -------------------------------------------------------------------------- */
-/* État local : preuve que l'événement `click` remonte bien                   */
-/* -------------------------------------------------------------------------- */
+// État local : preuve que l'événement `click` remonte bien
 
 const clicks = ref(0)
 
@@ -146,9 +136,6 @@ useSeo({
        d'essai que le jeu factice qu'embarquait cette vue. -->
   <div>
     <div class="w-full px-4 pb-32 sm:px-6 lg:px-8 xl:px-12">
-      <!-- ================================================================
-           En-tête de page
-           ================================================================ -->
       <header
         class="relative isolate overflow-hidden rounded-panel bg-primary-900 px-6 py-16 text-white sm:px-12"
       >
@@ -186,9 +173,6 @@ useSeo({
         </p>
       </header>
 
-      <!-- ================================================================
-           1. Tokens
-           ================================================================ -->
       <section id="tokens" class="scroll-mt-24 pt-20">
         <p class="text-eyebrow uppercase text-accent-700">01</p>
         <h2 class="mt-2 font-display text-title text-primary-900">Tokens</h2>
@@ -239,9 +223,6 @@ useSeo({
         </div>
       </section>
 
-      <!-- ================================================================
-           2. BaseButton
-           ================================================================ -->
       <section id="boutons" class="scroll-mt-24 pt-20">
         <p class="text-eyebrow uppercase text-accent-700">02</p>
         <h2 class="mt-2 font-display text-title text-primary-900">BaseButton</h2>
@@ -304,7 +285,6 @@ useSeo({
           </div>
         </div>
 
-        <!-- Icônes -->
         <h3 class="mt-10 font-display text-lg font-bold text-primary-900">Icônes</h3>
         <div
           class="mt-4 flex flex-wrap items-center gap-4 rounded-card bg-white p-6 ring-1 ring-primary-900/8 sm:p-8"
@@ -329,7 +309,6 @@ useSeo({
           </BaseButton>
         </div>
 
-        <!-- États -->
         <h3 class="mt-10 font-display text-lg font-bold text-primary-900">États</h3>
         <div class="mt-4 space-y-6 rounded-card bg-white p-6 ring-1 ring-primary-900/8 sm:p-8">
           <div>
@@ -396,9 +375,6 @@ useSeo({
         </div>
       </section>
 
-      <!-- ================================================================
-           3. HighlightCard
-           ================================================================ -->
       <section id="cartes" class="scroll-mt-24 pt-20">
         <p class="text-eyebrow uppercase text-accent-700">03</p>
         <h2 class="mt-2 font-display text-title text-primary-900">HighlightCard</h2>
@@ -540,9 +516,6 @@ useSeo({
         </div>
       </section>
 
-      <!-- ================================================================
-           4. AnimatedBackground
-           ================================================================ -->
       <section id="fonds" class="scroll-mt-24 pt-20">
         <p class="text-eyebrow uppercase text-accent-700">04</p>
         <h2 class="mt-2 font-display text-title text-primary-900">AnimatedBackground</h2>
@@ -623,9 +596,7 @@ useSeo({
         </div>
       </section>
 
-      <!-- ================================================================
-           5. MegaMenu - rappel du protocole de test (tiroir latéral, V0.1.24)
-           ================================================================ -->
+      <!-- 5. MegaMenu - rappel du protocole de test (tiroir latéral, V0.1.24) -->
       <section id="composants" class="scroll-mt-24 pt-20">
         <p class="text-eyebrow uppercase text-accent-700">05</p>
         <h2 class="mt-2 font-display text-title text-primary-900">MegaMenu (menu latéral)</h2>

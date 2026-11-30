@@ -30,9 +30,6 @@ useSeo({
     'Les femmes et les hommes de Faceel-IT, ESN à Wasquehal, dans la métropole lilloise : Staff, BU Digital, Data & IA, Cyber. Des rôles, des missions, un collectif au service des entreprises des Hauts-de-France.',
 })
 
-/* -------------------------------------------------------------------------- */
-/* Nos valeurs                                                                */
-/* -------------------------------------------------------------------------- */
 
 /**
  * Les trois valeurs (contenu de l'ancien site, repris tel que transmis), en
@@ -55,9 +52,6 @@ const VALUES = [
   },
 ]
 
-/* -------------------------------------------------------------------------- */
-/* Annuaire  catégories et membres                                           */
-/* -------------------------------------------------------------------------- */
 
 type CategoryId = 'staff' | 'digital' | 'data-ia' | 'cyber'
 
@@ -172,10 +166,6 @@ function toggleProfile(id: string) {
   <!-- CONTENEUR SNAP OPT-IN : isole le scroll magnétique de cette vue sans
        dépendre de la hauteur flexée de <main> (cf. HomeView.vue). -->
   <div class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory">
-    <!-- ================================================================== -->
-    <!-- 1. HERO  titre et description, cartes de rôles retirées (rendu    -->
-    <!-- minimaliste).                                                      -->
-    <!-- ================================================================== -->
     <section
       data-theme="dark"
       class="relative isolate overflow-hidden bg-primary-900 h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center px-6 py-16"
@@ -195,9 +185,6 @@ function toggleProfile(id: string) {
       </div>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 2. PRINCIPES « trois principes qui tiennent le collectif ».      -->
-    <!-- ================================================================== -->
     <section
       data-theme="light"
       class="bg-white h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center px-6 py-16"
@@ -227,10 +214,6 @@ function toggleProfile(id: string) {
       </div>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 3. ÉQUIPES  « le collectif par équipe ». `min-h-dvh` : tabs +      -->
-    <!-- piste de cartes peuvent déborder sur mobile.                       -->
-    <!-- ================================================================== -->
     <section
       data-theme="light"
       class="bg-light min-h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center px-6 py-16"
@@ -306,11 +289,6 @@ function toggleProfile(id: string) {
       </div>
     </section>
 
-    <!-- ================================================================== -->
-    <!-- 4. FOOTER  repris dans le flux snap local (cf. HomeView.vue) ;     -->
-    <!-- App.vue masque son footer global pour cette route pour éviter le   -->
-    <!-- doublon.                                                           -->
-    <!-- ================================================================== -->
     <section
       data-theme="dark"
       class="h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-end bg-[#000066]"
@@ -318,5 +296,4 @@ function toggleProfile(id: string) {
       <TheFooter />
     </section>
   </div>
-  <!-- /conteneur snap -->
 </template>

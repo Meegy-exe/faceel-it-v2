@@ -21,7 +21,6 @@ function handleSubmit() {
     data-theme="dark"
     class="h-full w-full snap-start snap-always flex flex-col lg:flex-row bg-[#000066]"
   >
-    <!-- Colonne gauche - réassurance -->
     <div class="relative hidden lg:flex lg:w-1/2 items-center justify-center overflow-hidden">
       <img
         :src="photoLille"
@@ -32,9 +31,7 @@ function handleSubmit() {
       <div class="absolute inset-0 bg-[#000066]/85" />
 
       <div class="relative z-10 flex flex-col items-center gap-6 px-12 w-full max-w-lg">
-        <!-- Carte glassmorphism -->
         <div class="w-full rounded-2xl border border-white/20 bg-white/10 p-8 backdrop-blur-md">
-          <!-- Social proof -->
           <div class="flex items-center gap-3 mb-6">
             <div class="flex -space-x-2" aria-hidden="true">
               <div class="size-8 rounded-full border-2 border-white/20 bg-[#000066]" />
@@ -44,7 +41,6 @@ function handleSubmit() {
             <p class="text-sm text-white/80">Rejoignez les talents tech de la région lilloise.</p>
           </div>
 
-          <!-- Avantages -->
           <ul class="flex flex-col gap-3">
             <li class="flex items-center gap-3">
               <span class="text-lg" aria-hidden="true">💖</span>
@@ -61,7 +57,6 @@ function handleSubmit() {
           </ul>
         </div>
 
-        <!-- Mini-carte café -->
         <div
           class="w-full rounded-xl border border-[#12D80A]/30 bg-white/5 p-5 backdrop-blur-md transition-all duration-300 hover:border-[#12D80A] hover:bg-white/10"
         >
@@ -76,7 +71,6 @@ function handleSubmit() {
       </div>
     </div>
 
-    <!-- Colonne droite - formulaire -->
     <div
       class="flex w-full flex-col items-center justify-center px-6 py-16 lg:w-1/2 lg:px-16 pt-24 lg:pt-16 overflow-y-auto"
     >
@@ -90,7 +84,6 @@ function handleSubmit() {
         </div>
 
         <form class="flex flex-col gap-4" @submit.prevent="handleSubmit">
-          <!-- Prénom + Nom sur la même ligne -->
           <div class="flex gap-3">
             <div class="flex flex-1 flex-col gap-1.5">
               <label for="register-firstname" class="text-xs font-medium text-white/80"

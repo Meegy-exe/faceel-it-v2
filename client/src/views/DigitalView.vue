@@ -26,7 +26,6 @@ import { useSeo } from '@/composables/useSeo'
  * BU, pas un contenu final à publier tel quel.
  */
 useSeo({
-  // seo local
   title: 'Développement web et mobile - ESN à Wasquehal, dans la métropole lilloise',
   description:
     'La BU Digital de Faceel-IT, ESN basée à Wasquehal, conçoit vos applications web et ' +
@@ -35,7 +34,6 @@ useSeo({
 
 const router = useRouter()
 
-// animations d'entree au scroll, section hero
 const heroTextEl = useTemplateRef<HTMLElement>('heroTextEl')
 const heroTextReveal = useScrollReveal(heroTextEl)
 const heroImageEl = useTemplateRef<HTMLElement>('heroImageEl')
@@ -114,16 +112,13 @@ onUnmounted(() => {
   clearInterval(introInterval)
 })
 
-// animations d'entree au scroll, en-tete section equipe
 const teamHeaderEl = useTemplateRef<HTMLElement>('teamHeaderEl')
 const teamHeaderReveal = useScrollReveal(teamHeaderEl)
 
-// animation d'entree au scroll, section "notre approche"
 const approcheEl = useTemplateRef<HTMLElement>('approcheEl')
 const approcheReveal = useScrollReveal(approcheEl)
 const isApprocheVisible = computed(() => approcheReveal.value !== 'hidden')
 
-// citations qui tournent dans la section temoignage
 const testimonials = [
   "Témoignage générique illustrant l'expérience d'un collaborateur ou d'un client de cette Business Unit.",
   'Deuxieme témoignage générique mettant en avant un autre aspect de la Business Unit Digital.',
@@ -142,7 +137,6 @@ onUnmounted(() => {
   clearInterval(testimonialInterval)
 })
 
-// liste des technos
 interface Stack {
   name: string
   icon: string
@@ -181,14 +175,12 @@ function swapRandomStack() {
   if (next) displayedStacks.value[index] = next
 }
 
-// change la stack au clic sur sa carte
 function changeSpecificStack(index: number) {
   const used = displayedStacks.value.map((s) => s.name)
   const options = allStacks.filter((s) => !used.includes(s.name))
   const next = options[Math.floor(Math.random() * options.length)]
   if (next) displayedStacks.value[index] = next
 
-  // reset du timer au clic
   clearInterval(stackInterval)
   stackInterval = setInterval(swapRandomStack, 2500)
 }
@@ -196,7 +188,6 @@ function changeSpecificStack(index: number) {
 onMounted(() => {
   // tirage au sort initial, cote client seulement
   displayedStacks.value = [...allStacks].sort(() => Math.random() - 0.5).slice(0, 6)
-  // timer qui change un logo au hasard
   stackInterval = setInterval(swapRandomStack, 2500)
 })
 
@@ -218,7 +209,6 @@ function swapRandomMobileStack() {
 
 onMounted(() => {
   mobileStacks.value = [...allStacks].sort(() => Math.random() - 0.5).slice(0, 4)
-  // rotation tech rapide
   mobileStackInterval = setInterval(swapRandomMobileStack, 2500)
 })
 
@@ -303,10 +293,8 @@ const allJobs = [
   },
 ]
 
-// ne garde que les offres de la bu digital
 const digitalJobs = computed(() => allJobs.filter((job) => job.buTag === 'Digital'))
 
-// modale offre : apercu rapide au clic sur la carte
 type Job = (typeof allJobs)[number]
 const selectedJob = ref<Job | null>(null)
 const isModalOpen = ref(false)
@@ -320,12 +308,10 @@ function closeModal() {
   isModalOpen.value = false
 }
 
-// redirige vers la fiche complete de l'offre
 function goToJob(id: number) {
   router.push({ name: 'offre-detail', params: { id } })
 }
 
-// clic "voir l'offre complete" : navigue puis ferme la modale
 function goToSelectedJobDetail() {
   if (!selectedJob.value) return
   goToJob(selectedJob.value.id)
@@ -335,24 +321,19 @@ function goToSelectedJobDetail() {
 
 <template>
   <div class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory">
-    <!-- hero section, fond bleu -->
     <section
       id="hero"
       data-theme="dark"
       class="relative min-h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col"
     >
-      <!-- degrade deep ambient en fond -->
       <div
         class="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-primary-700/40 to-transparent"
         aria-hidden="true"
       />
 
-      <!-- conteneur aligne sur la nav -->
-      <!-- tasser hero mobile -->
       <div
         class="grid w-full grid-cols-1 items-stretch gap-4 px-4 pt-24 pb-2 sm:gap-6 sm:px-6 sm:pt-28 md:gap-8 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:pt-32 lg:pb-8 xl:px-12"
       >
-        <!-- colonne texte, prend toute la hauteur, fondu au scroll -->
         <div
           ref="heroTextEl"
           class="flex h-full max-w-2xl flex-col lg:max-w-none"
@@ -392,7 +373,6 @@ function goToSelectedJobDetail() {
             >
           </p>
 
-          <!-- liste d'arguments -->
           <ul class="mt-2 flex flex-col gap-3 text-sm sm:text-base md:mt-4 lg:gap-4 lg:text-lg">
             <li class="flex items-start gap-2.5 text-white">
               <span class="shrink-0 text-accent-500" aria-hidden="true">&bull;</span>
@@ -408,7 +388,6 @@ function goToSelectedJobDetail() {
             </li>
           </ul>
 
-          <!-- masque btn mobile -->
           <!-- fix wcag button : primary-950 restait a 4.29, noir pur passe 6.8:1 -->
           <button
             type="button"
@@ -419,9 +398,6 @@ function goToSelectedJobDetail() {
           </button>
         </div>
 
-        <!-- image de droite, aeree par rapport au texte, glissement au scroll -->
-        <!-- bride image hero -->
-        <!-- remonte image -->
         <img
           ref="heroImageEl"
           :src="imgHero"
@@ -436,7 +412,6 @@ function goToSelectedJobDetail() {
         />
       </div>
 
-      <!-- conteneur externe, juste le padding de la nav -->
       <div class="px-4 sm:px-6 lg:px-8 xl:px-12">
         <!-- sous sm : 2 chiffres a la fois en fondu, hauteur reservee (pas de saut) -->
         <Transition
@@ -457,7 +432,6 @@ function goToSelectedJobDetail() {
           </div>
         </Transition>
 
-        <!-- force premier plan -->
         <div
           class="relative z-20 mt-10 hidden w-full grid-cols-4 gap-6 px-2 pb-8 text-center sm:grid md:px-8 lg:mt-16 lg:px-16 xl:px-32"
         >
@@ -519,7 +493,6 @@ function goToSelectedJobDetail() {
       <div
         class="relative flex w-full flex-1 items-stretch max-[984px]:justify-center min-[985px]:justify-between gap-4 min-[985px]:gap-8 px-4 md:px-24 2xl:px-28 max-[459px]:hidden"
       >
-        <!-- Combattant gauche : Noémie Vannoye -->
         <div
           class="flex w-auto shrink-0 flex-col items-center justify-center min-[630px]:max-[984px]:-translate-x-16"
         >
@@ -579,7 +552,6 @@ function goToSelectedJobDetail() {
           </div>
         </div>
 
-        <!-- Combattant droit : Stéphanie Demarez -->
         <div
           class="flex w-auto shrink-0 flex-col items-center justify-center min-[630px]:max-[984px]:translate-x-16"
         >
@@ -644,14 +616,11 @@ function goToSelectedJobDetail() {
     </section>
 
     <!-- SECTION 3 (Wireframe 7) - photo empilée à gauche, témoignage à droite. -->
-    <!-- compense hauteur navbar -->
     <section
       id="temoignage"
       data-theme="dark"
       class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] grid grid-cols-1 pt-24 lg:grid-cols-2 lg:pt-0"
     >
-      <!-- Colonne gauche : photo (effet d'empilement) -->
-      <!-- fix hauteur temoignages -->
       <div class="flex items-center justify-center px-8 pb-6 lg:px-24 lg:py-12">
         <div class="relative aspect-square max-h-[150px] w-full max-w-md lg:max-h-none">
           <div
@@ -666,11 +635,9 @@ function goToSelectedJobDetail() {
         </div>
       </div>
 
-      <!-- Colonne droite : témoignage -->
       <div
         class="relative z-10 flex flex-col justify-center overflow-hidden px-8 pb-6 lg:px-24 lg:py-12"
       >
-        <!-- halo core glow derriere la citation, contenu et discret -->
         <div
           class="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[80%] w-[90%] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-[4rem] bg-primary-500/30 blur-[80px]"
           aria-hidden="true"
@@ -727,15 +694,12 @@ function goToSelectedJobDetail() {
       </div>
     </section>
 
-    <!-- section approche, design typographique -->
     <section
       id="expertises"
       ref="approcheEl"
       data-theme="light"
       class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center pt-24 pb-10 sm:py-24 md:py-32"
     >
-      <!-- en tete, fondu vers le haut -->
-      <!-- compense hauteur navbar -->
       <p
         class="mb-4 text-center text-sm font-bold uppercase tracking-widest text-accent-500 sm:mb-6 sm:text-base"
         :class="
@@ -824,13 +788,11 @@ function goToSelectedJobDetail() {
       data-theme="dark"
       class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-8 pt-24 pb-6 text-center lg:px-24"
     >
-      <!-- halo core glow derriere la grille de logos -->
       <div
         class="pointer-events-none absolute top-1/2 left-1/2 h-[80%] w-[80%] max-w-4xl -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-primary-600/20 blur-[120px]"
         aria-hidden="true"
       />
 
-      <!-- en tete massif, remonte en haut sur mobile -->
       <div class="text-center">
         <p class="mb-3 text-center text-base font-bold uppercase tracking-widest text-accent-500 sm:mb-4 sm:text-lg">
           Un écosystème technologique au service de vos ambitions digitales
@@ -842,7 +804,6 @@ function goToSelectedJobDetail() {
         </h2>
       </div>
 
-      <!-- grille 2x2 tech mobile -->
       <div class="mx-auto grid w-full max-w-sm grid-cols-2 gap-4 sm:max-w-md sm:gap-6 md:hidden">
         <div
           v-for="(stack, index) in mobileStacks"
@@ -887,7 +848,6 @@ function goToSelectedJobDetail() {
     <UseCasesSection />
 
     <!-- section offres d'emploi, structure identique a data ia -->
-    <!-- compense hauteur navbar -->
     <section
       id="offres"
       data-theme="light"
@@ -916,7 +876,6 @@ function goToSelectedJobDetail() {
       <!-- sous md : cartes superposees dans la meme cellule (la plus haute fixe la hauteur), fondu ;
            des md : grille de 3 -->
       <div class="grid md:grid-cols-3 md:gap-12">
-        <!-- cache ombre mobile -->
         <div
           v-for="(job, index) in digitalJobs"
           :key="index"
@@ -925,7 +884,6 @@ function goToSelectedJobDetail() {
           @click="openModal(job)"
         >
           <div>
-            <!-- lien sur titre -->
             <router-link
               :to="{ name: 'offre-detail', params: { id: job.id } }"
               class="block text-2xl font-bold text-[#000066] transition-colors hover:text-accent-500 md:text-3xl"
@@ -936,7 +894,6 @@ function goToSelectedJobDetail() {
             <p class="mt-2 text-sm text-gray-700">{{ job.contract }} - {{ job.location }}</p>
           </div>
 
-          <!-- resume court -->
           <p class="my-4 line-clamp-2 text-sm leading-relaxed text-gray-600 md:my-6">
             {{ job.shortDescription }}
           </p>
@@ -994,7 +951,6 @@ function goToSelectedJobDetail() {
         </button>
       </div>
       </div>
-      <!-- fallback zero offre -->
       <p v-else class="mt-4 text-center text-primary-900/80 sm:mt-10">
         Aucune offre spécifique pour le moment. N'hésitez pas à nous envoyer une candidature
         spontanée !
@@ -1015,7 +971,6 @@ function goToSelectedJobDetail() {
     <TheFooter full-page-scroll />
   </div>
 
-  <!-- modale offre, apercu rapide -->
   <Teleport to="body">
     <div
       v-if="isModalOpen && selectedJob"
@@ -1103,7 +1058,6 @@ function goToSelectedJobDetail() {
 </template>
 
 <style scoped>
-/* transition douce entre les logos stack */
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.3s ease;
@@ -1114,7 +1068,6 @@ function goToSelectedJobDetail() {
   opacity: 0;
 }
 
-/* glissement rapide entre les citations du temoignage */
 .slide-fade-enter-active,
 .slide-fade-leave-active {
   transition: all 0.3s ease;

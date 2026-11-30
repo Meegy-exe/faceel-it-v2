@@ -25,7 +25,6 @@ function handleSubmit() {
     <h1 class="font-display text-2xl font-bold text-white">Blog</h1>
 
     <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-3">
-      <!-- Formulaire d'ajout -->
       <form
         class="flex flex-col gap-4 rounded-2xl border border-white/10 bg-primary-950 p-6 lg:col-span-1"
         @submit.prevent="handleSubmit"
@@ -75,7 +74,6 @@ function handleSubmit() {
         </button>
       </form>
 
-      <!-- Liste des articles -->
       <div class="overflow-hidden rounded-2xl border border-white/10 lg:col-span-2">
         <table class="w-full text-left text-sm">
           <thead class="bg-primary-950 text-white/60">

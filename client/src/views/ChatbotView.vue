@@ -144,9 +144,7 @@ function resetConversation() {
 </script>
 
 <template>
-  <!-- snap retabli : footer rejoue son effet d'apparition au scroll -->
   <div class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory">
-    <!-- espace navbar -->
     <section
       class="relative flex h-dvh w-full shrink-0 snap-start snap-always flex-col overflow-hidden pt-[var(--navbar-height)] lg:flex-row"
     >
@@ -174,9 +172,7 @@ function resetConversation() {
         </div>
       </section>
 
-      <!-- Chat, occupe tout l'espace restant -->
       <section class="relative flex min-h-0 w-full flex-1 flex-col overflow-hidden bg-blue-950 lg:w-1/2">
-        <!-- halo lumineux -->
         <div
           class="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
           aria-hidden="true"
@@ -201,7 +197,6 @@ function resetConversation() {
         </div>
 
         <div class="relative z-10 mt-6 flex flex-1 flex-col overflow-hidden">
-          <!-- Historique seule zone scrollable -->
           <div
             ref="chatContainer"
             class="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 md:p-8"
@@ -230,7 +225,6 @@ function resetConversation() {
               </span>
             </div>
 
-            <!-- Bulle typing indicator -->
             <div v-if="isTyping" class="flex items-end gap-2">
               <span
                 class="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-accent-500 text-xs font-bold text-black"
@@ -257,7 +251,6 @@ function resetConversation() {
           <!-- Interactions : saisie, action et options peuvent coexister selon l'étape -->
           <div v-if="!isTyping" class="px-4 pb-4 md:px-8 md:pb-8">
             <div class="flex flex-col gap-2">
-              <!-- Saisie libre (text / email / tel) -->
               <form
                 v-if="currentStep?.inputType"
                 class="flex items-center gap-2"
@@ -328,7 +321,6 @@ function resetConversation() {
             </button>
           </div>
 
-          <!-- Footer du bot -->
           <div class="flex items-center justify-center border-t border-white/10 px-4 py-4 md:px-8">
             <button
               type="button"
@@ -346,5 +338,4 @@ function resetConversation() {
        global pour cette route pour eviter le doublon) -->
     <TheFooter full-page-scroll />
   </div>
-  <!-- /conteneur snap -->
 </template>

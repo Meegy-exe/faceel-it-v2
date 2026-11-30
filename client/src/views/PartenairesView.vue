@@ -13,7 +13,6 @@ useSeo({
 const waveCanvas = ref<HTMLCanvasElement | null>(null)
 useWaveCanvas(waveCanvas)
 
-// slider partenaires
 interface Partner {
   name: string
   logo: string
@@ -109,7 +108,6 @@ onUnmounted(stopTimer)
   <div
     class="h-screen w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory scroll-smooth bg-primary-950"
   >
-    <!-- Section Hero -->
     <section
       data-theme="dark"
       class="relative min-h-screen w-full snap-start snap-always flex flex-col items-start justify-center overflow-hidden px-4 py-20 text-left"
@@ -139,7 +137,6 @@ onUnmounted(stopTimer)
       </div>
     </section>
 
-    <!-- Section Partenaires : carrousel -->
     <section
       data-theme="light"
       class="relative min-h-screen w-full snap-start snap-always flex items-center justify-center px-4 py-20 bg-white"
@@ -156,12 +153,10 @@ onUnmounted(stopTimer)
           leave-to-class="opacity-0 -translate-y-4"
           mode="out-in"
         >
-          <!-- fix hauteur slide -->
           <div
             :key="activePartner.name"
             class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[480px] lg:min-h-[360px]"
           >
-            <!-- debride taille logo -->
             <div
               class="flex items-center justify-start py-4 lg:justify-center lg:p-12 aspect-video lg:aspect-square"
             >
@@ -171,7 +166,6 @@ onUnmounted(stopTimer)
                 class="w-auto max-w-[240px] h-24 lg:max-w-[300px] object-contain object-left lg:object-center"
               />
             </div>
-            <!-- fix hauteur stricte -->
             <div class="flex h-[320px] lg:h-auto flex-col justify-center">
               <h3 class="text-4xl font-bold text-primary-950 mb-6">{{ activePartner.name }}</h3>
               <p class="text-lg text-primary-900/80 leading-relaxed mb-8">
@@ -202,7 +196,6 @@ onUnmounted(stopTimer)
           </div>
         </Transition>
 
-        <!-- Fleches + puces de navigation, synchronisees sur activeIndex -->
         <div class="mt-12 flex items-center justify-center gap-6">
           <button
             type="button"
@@ -253,7 +246,6 @@ onUnmounted(stopTimer)
       </div>
     </section>
 
-    <!-- importe footer home -->
     <TheFooter full-page-scroll />
   </div>
 </template>

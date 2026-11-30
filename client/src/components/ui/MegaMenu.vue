@@ -47,18 +47,10 @@ onClickOutside(headerRef, () => {
   open.value = false
 })
 
-/* -------------------------------------------------------------------------- */
-/* Panneau gauche + zone droite  dynamiques au survol                        */
-/* -------------------------------------------------------------------------- */
-
 /** `null` tant qu'aucun onglet n'a été survolé/cliqué : le panneau de droite
  *  affiche alors une invitation à naviguer plutôt qu'un onglet par défaut
  *  (cf. template, zones 1 et 3). */
 const activeItem = ref<NavItem | null>(null)
-
-/* -------------------------------------------------------------------------- */
-/* Sous-menu (Drill-down mobile)                                              */
-/* -------------------------------------------------------------------------- */
 
 const expandedId = ref<string | null>(null)
 
@@ -66,12 +58,10 @@ function drillDown(id: string) {
   expandedId.value = id
 }
 
-/* -------------------------------------------------------------------------- */
 /* Clignotement des sous-liens (desktop)  un clic sur un onglet sans lien    */
 /* direct ne bascule plus toute l'interface (cf. VUE 2 drill-down, réservée   */
 /* au mobile) : la zone 3 est déjà révélée au survol, le clic ne fait que la  */
 /* mettre brièvement en évidence en vert pour indiquer où regarder.          */
-/* -------------------------------------------------------------------------- */
 
 const flashingTab = ref<string | null>(null)
 let flashTimeout: ReturnType<typeof setTimeout> | undefined
@@ -103,10 +93,6 @@ function closeMenu() {
   open.value = false
   toggleRef.value?.focus()
 }
-
-/* -------------------------------------------------------------------------- */
-/* Détection du thème de la section survolée par la barre                     */
-/* -------------------------------------------------------------------------- */
 
 const HEADER_OFFSET_PX = 80
 
@@ -178,10 +164,6 @@ watch([() => props.scrollRoot, () => route.fullPath], async () => {
   await nextTick()
   setupObserver()
 })
-
-/* -------------------------------------------------------------------------- */
-/* Habillages dynamiques                                                      */
-/* -------------------------------------------------------------------------- */
 
 const isBarDark = computed(() => isDarkTheme.value)
 
@@ -289,7 +271,6 @@ const focusRingClass = computed(() =>
       </div>
     </div>
 
-    <!-- PANNEAU DE MENU -->
     <div
       id="app-nav-panel"
       class="absolute top-full left-0 w-full origin-top border-b border-primary-900/10 bg-white shadow-2xl shadow-black/10 transition-all duration-500 ease-snap motion-reduce:transition-none overflow-hidden"
@@ -383,7 +364,6 @@ const focusRingClass = computed(() =>
                     <span class="flex-1 text-base text-left">{{ entry.label }}</span>
                   </button>
 
-                  <!-- Lien direct -->
                   <RouterLink
                     v-else
                     :to="entry.to"
@@ -437,7 +417,6 @@ const focusRingClass = computed(() =>
                     </svg>
                   </button>
 
-                  <!-- Lien direct -->
                   <RouterLink
                     v-else
                     :to="entry.to"
@@ -449,7 +428,6 @@ const focusRingClass = computed(() =>
                   </RouterLink>
                 </template>
 
-                <!-- centrer btns -->
                 <div
                   class="mt-6 flex flex-wrap justify-center border-t border-primary-900/10 pt-6 min-[500px]:hidden"
                 >
@@ -559,7 +537,6 @@ const focusRingClass = computed(() =>
               </h2>
             </div>
 
-            <!-- style sous-menu -->
             <ul class="w-full max-w-md flex flex-col gap-2">
               <li v-for="sub in expandedEntry.subItems" :key="sub.label">
                 <component

@@ -21,12 +21,10 @@ const offer = computed(
 
 const similarOffers = computed(() => OFFERS.filter((o) => o.id !== offer.value.id).slice(0, 3))
 
-/* -------------------------------------------------------------------------- */
-/* Widget vidéo témoignage  BU correspondant à la catégorie de l'offre.      */
+/* Widget vidéo témoignage  BU correspondant à la catégorie de l'offre. */
 /* Noms/rôles réels repris de `BuSection.vue` (page d'accueil). Aucune URL de */
-/* vidéo ni citation fictive : cf. CLAUDE.md, intégrité du contenu  le       */
+/* vidéo ni citation fictive : cf. CLAUDE.md, intégrité du contenu  le */
 /* tournage de ces témoignages n'a pas encore eu lieu, d'où le `videoUrl` nul.*/
-/* -------------------------------------------------------------------------- */
 
 type BuSlug = 'data-ia' | 'digital' | 'product' | 'cloud-devops'
 
@@ -111,7 +109,6 @@ function scrollToContent() {
   window.scrollTo({ top: y, behavior: 'smooth' })
 }
 
-// title et description pilotes par l'offre affichee, pas figes
 useSeo({
   title: computed(() => `${offer.value.title} - Faceel-IT Wasquehal`),
   description: computed(
@@ -126,20 +123,19 @@ useSeo({
        fullPageScroll → <main> est `contents` : ces sections sont des enfants
        directs du conteneur snap-y d'App.vue, TheFooter compris. -->
 
-  <!-- ==================================================================
+  <!--
        SECTION 1  HERO (bandeau bleu + intro blanche). min-h-[50vh] +
        flex-1 sur CHAQUE section (pas juste un conteneur parent dimensionné) :
        garantit que le blanc ne peut jamais dépasser visuellement le bleu même
        si son contenu est plus court, tout en se répartissant à égalité au-delà
        de ce plancher si le contenu déborde (ex. petit écran).
-       ================================================================== -->
+       -->
   <div class="flex w-full flex-col overflow-x-hidden">
     <section
       id="hero"
       data-theme="dark"
       class="relative flex min-h-[50vh] w-full flex-1 flex-col bg-[#000066] text-white"
     >
-      <!-- Bouton Retour -->
       <div class="absolute top-20 left-4 sm:left-6 lg:left-8 lg:top-24 z-10">
         <RouterLink
           to="/consulter-nos-offres"
@@ -164,7 +160,6 @@ useSeo({
       <div
         class="flex flex-1 flex-col items-center justify-center px-4 pt-28 sm:px-6 lg:px-8 xl:px-12"
       >
-        <!-- aligne a gauche : correspond au reste de la page -->
         <div class="mx-auto flex w-full max-w-4xl flex-col items-start text-left">
           <p class="mb-4 text-sm text-white">
             Équipe RH Faceel-IT · 3 min de lecture
@@ -208,12 +203,10 @@ useSeo({
       </div>
     </section>
 
-    <!-- SECTION 1bis  INTRODUCTION (Thème Clair  titre + paragraphe + flèche) -->
     <section
       data-theme="light"
       class="flex min-h-[50vh] w-full flex-1 flex-col items-start justify-center bg-white px-4 pt-20 sm:px-6 lg:px-8 md:items-center"
     >
-      <!-- centrage desktop -->
       <h2 class="mb-6 text-left font-display text-2xl font-bold text-primary-900 md:text-center lg:text-3xl">
         Description de l'offre
       </h2>
@@ -222,7 +215,6 @@ useSeo({
         {{ offer.description }}
       </p>
 
-      <!-- cache fleche mobile -->
       <button
         type="button"
         aria-label="Voir la description de l'offre"
@@ -243,12 +235,12 @@ useSeo({
     </section>
   </div>
 
-  <!-- ==================================================================
+  <!--
        SECTION 2  DÉTAILS & PARTAGE (Thème Clair  scroll libre)
        Pas de h-full ni overflow-hidden : min-h-screen + h-auto permettent
        au contenu de déborder naturellement dans le scroll global du conteneur
        snap. pt-32 compense le MegaMenu fixe lors de l'accrochage snap.
-       ================================================================== -->
+       -->
   <section
     id="details"
     data-theme="light"
@@ -256,7 +248,6 @@ useSeo({
   >
     <div class="mx-auto max-w-5xl">
       <div class="grid gap-10 lg:grid-cols-[1fr_300px] lg:items-start">
-        <!-- Colonne gauche : contenu + CTA -->
         <article class="space-y-10 min-w-0">
           <section>
             <h2 class="text-xl font-bold text-primary-900 mb-4">Description de l'entreprise</h2>
@@ -330,7 +321,6 @@ useSeo({
             </ul>
           </section>
 
-          <!-- CTA : empile sur mobile, cote a cote des sm -->
           <div class="flex flex-col gap-3 pt-4 border-t border-gray-200 sm:flex-row">
             <RouterLink
               :to="{ name: 'offre-postuler', params: { id: offer.id } }"
@@ -364,7 +354,6 @@ useSeo({
           </div>
         </article>
 
-        <!-- suppression partage v1 -->
         <aside class="lg:sticky lg:top-32 lg:self-start">
 
           <!-- Encart LinkedIn  repris tel quel de ContactView.vue (/contact-entreprise) -->
@@ -400,7 +389,6 @@ useSeo({
             </a>
           </div>
 
-          <!-- Widget témoignage vidéo  BU correspondant à l'offre -->
           <button
             type="button"
             class="group mt-6 block w-full overflow-hidden rounded-2xl bg-primary-950 text-left ring-1 ring-primary-900/10 transition-transform hover:-translate-y-0.5"
@@ -447,9 +435,9 @@ useSeo({
     </div>
   </section>
 
-  <!-- ==================================================================
+  <!--
        SECTION 3  OFFRES SIMILAIRES (flux naturel, fond gris pour séparer)
-       ================================================================== -->
+       -->
   <section
     v-if="similarOffers.length"
     id="similaires"
@@ -512,9 +500,9 @@ useSeo({
     </div>
   </section>
 
-  <!-- ==================================================================
+  <!--
        MODALE VIDÉO TÉMOIGNAGE
-       ================================================================== -->
+       -->
   <Teleport to="body">
     <div
       v-if="isVideoModalOpen"

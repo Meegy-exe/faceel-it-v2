@@ -150,14 +150,13 @@ function initials(name: string): string {
               :class="flippedCards[member.id] ? 'rotate-y-180' : ''"
               @click="!member.pending && toggleFlip(member.id)"
             >
-              <!-- ═══════════════════════════════════════════════════════════
+              <!--
                    FACE AVANT : zone navy + bloc blanc avec hover slide
-                   ══════════════════════════════════════════════════════════ -->
+                   -->
               <article
                 class="group absolute inset-0 flex flex-col overflow-hidden rounded-panel bg-primary-900 shadow-soft ring-1 [backface-visibility:hidden] transition-[box-shadow] duration-300 hover:shadow-lift motion-reduce:transition-none"
                 :class="[member.pending ? 'ring-white/5' : 'ring-white/10 cursor-pointer']"
               >
-                <!-- Zone navy : gradient + initiales / description au survol -->
                 <div class="relative flex-1">
                   <span
                     aria-hidden="true"
@@ -207,11 +206,11 @@ function initials(name: string): string {
                 </div>
               </article>
 
-              <!-- ═══════════════════════════════════════════════════════════
+              <!--
                    FACE ARRIÈRE : identité BU + description + CTA
                    rotate-y-180 la retourne face cachée par défaut ;
                    quand le plateau tourne à 180°, elle revient face visible.
-                   ══════════════════════════════════════════════════════════ -->
+                   -->
               <div
                 class="absolute inset-0 flex flex-col justify-between rounded-panel bg-primary-900 p-6 [backface-visibility:hidden] [transform:rotateY(180deg)] ring-1 ring-white/10 shadow-soft cursor-pointer"
               >

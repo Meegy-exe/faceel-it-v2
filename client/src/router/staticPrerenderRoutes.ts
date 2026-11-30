@@ -21,9 +21,7 @@ export const staticPrerenderRoutes = [
   '/',
   '/qui-sommes-nous/notre-histoire',
   '/qui-sommes-nous/notre-collectif',
-  // maj route entreprise
   '/client-chez-faceel-it',
-  // maj route consultant
   '/consultant-chez-faceel-it',
   '/sport-sponsoring',
   '/partenaires',

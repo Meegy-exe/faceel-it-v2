@@ -54,7 +54,6 @@ const exploreGrowEl = useTemplateRef<HTMLElement>('exploreGrowEl')
 const exploreGrowReveal = useScrollReveal(exploreGrowEl)
 const learnProgressEl = useTemplateRef<HTMLElement>('learnProgressEl')
 const learnProgressReveal = useScrollReveal(learnProgressEl)
-// section rse integree
 const rseEl = useTemplateRef<HTMLElement>('rseEl')
 const rseReveal = useScrollReveal(rseEl)
 const rseCarouselEl = useTemplateRef<HTMLElement>('rseCarouselEl')
@@ -68,7 +67,6 @@ function scrollRseNext() {
   rseCarouselEl.value?.scrollBy({ left: 344, behavior: 'smooth' })
 }
 
-// cartes rse
 interface RseCard {
   title: string
   boldIntro?: string
@@ -109,12 +107,9 @@ const RSE_CARDS: RseCard[] = [
        dans le dépôt (routes.ts / App.vue), ce conteneur local est donc le
        seul mécanisme réel de snap sur cette page. -->
   <div class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory">
-    <!-- ==================================================================
+    <!--
        1. HERO (ORIGINES) sombre, fond uni, texte centré.
-       Ancienne photo (fondateurs) retirée : obsolète, en attente d'un
-       nouvel asset.
-       ================================================================== -->
-    <!-- alternance fond bleu -->
+       -->
     <section
       id="origines"
       data-theme="dark"
@@ -142,10 +137,9 @@ const RSE_CARDS: RseCard[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
+    <!--
        2. INDÉPENDANCE claire, texte centré, police géante.
-       ================================================================== -->
-    <!-- fond clair -->
+       -->
     <section
       id="independance"
       data-theme="light"
@@ -165,10 +159,9 @@ const RSE_CARDS: RseCard[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
+    <!--
        3. CODE AND PLAY  sombre, texte gauche / image droite.
-       ================================================================== -->
-    <!-- alternance fond bleu -->
+       -->
     <section
       id="code-and-play"
       data-theme="dark"
@@ -190,7 +183,6 @@ const RSE_CARDS: RseCard[] = [
           </p>
         </div>
 
-        <!-- fix hauteur mobile -->
         <div
           class="order-1 lg:order-2 transition-all duration-700 ease-out motion-reduce:transition-none"
           :class="scrollRevealClass(codePlayReveal, 'right')"
@@ -206,10 +198,9 @@ const RSE_CARDS: RseCard[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
+    <!--
        4. EXPLORE AND GROW claire, image gauche / texte droite.
-       ================================================================== -->
-    <!-- fond clair -->
+       -->
     <section
       id="explore-and-grow"
       data-theme="light"
@@ -219,7 +210,6 @@ const RSE_CARDS: RseCard[] = [
         ref="exploreGrowEl"
         class="mx-auto grid w-full max-w-6xl items-center gap-6 lg:grid-cols-2 lg:gap-16"
       >
-        <!-- fix hauteur mobile -->
         <div
           class="transition-all duration-700 ease-out motion-reduce:transition-none"
           :class="scrollRevealClass(exploreGrowReveal, 'left')"
@@ -248,10 +238,9 @@ const RSE_CARDS: RseCard[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
+    <!--
        5. LEARN AND PROGRESS sombre, texte gauche / image droite.
-       ================================================================== -->
-    <!-- alternance fond bleu -->
+       -->
     <section
       id="learn-and-progress"
       data-theme="dark"
@@ -274,7 +263,6 @@ const RSE_CARDS: RseCard[] = [
           </p>
         </div>
 
-        <!-- fix hauteur mobile -->
         <div
           class="order-1 lg:order-2 transition-all duration-700 ease-out motion-reduce:transition-none"
           :class="scrollRevealClass(learnProgressReveal, 'right')"
@@ -290,11 +278,10 @@ const RSE_CARDS: RseCard[] = [
       </div>
     </section>
 
-    <!-- ==================================================================
+    <!--
        6. POLITIQUE RSE - section rse integree, fusionnee depuis l'ancienne
        page dediee /politique-rse (retiree du menu et du routeur en v1).
-       ================================================================== -->
-    <!-- fond clair -->
+       -->
     <section
       id="rse"
       data-theme="light"
@@ -306,7 +293,6 @@ const RSE_CARDS: RseCard[] = [
         :class="scrollRevealClass(rseReveal)"
       >
         <p class="text-eyebrow uppercase text-accent-700">Engagement</p>
-        <!-- police titre rse : plus de font-display, poppins global suffit -->
         <h2 class="mt-6 text-display text-balance text-accent-700">Politique RSE</h2>
       </div>
 
@@ -333,7 +319,6 @@ const RSE_CARDS: RseCard[] = [
         </article>
       </div>
 
-      <!-- fleches nav -->
       <div class="mt-6 flex justify-center gap-4">
         <button
           type="button"
@@ -375,5 +360,4 @@ const RSE_CARDS: RseCard[] = [
        global pour cette route pour eviter le doublon) -->
     <TheFooter full-page-scroll />
   </div>
-  <!-- /conteneur snap -->
 </template>

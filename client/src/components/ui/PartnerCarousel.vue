@@ -69,127 +69,29 @@ const FOCUS_RING: Record<BackgroundTone, string> = {
 }
 
 /**
- * Filtre appliqué en plus de `grayscale` au repos.
+ * Filtre appliqué en plus de `grayscale` au repos : `mix-blend-multiply`,
+ * sans aucun `brightness()`.
  *
- * HISTORIQUE V0.1.3  pourquoi `brightness-0` avait été ajouté : le logo
- * Verspieren (`assets/images/partners/verspieren.svg`) était un tracé blanc
- * plein (`fill="#fff"`) sans aucun fond opaque  converti en `grayscale`, il
- * restait blanc, invisible sur le fond clair (`tone="light"`) de la section
- * Confiance. `brightness-0` assombrissait alors TOUS les logos jusqu'au noir
- * plein au repos (Verspieren y compris), avant que `grayscale-0`/
- * `brightness-100` ne restaurent couleur et luminosité au survol/focus.
+ * Pourquoi pas `brightness-0` : il écrase tout pixel opaque au noir, donc
+ * les logos à fond opaque sombre + détail blanc (Kiabi, Mondial Relay)
+ * devenaient un aplat noir. Et `brightness()` rend opaque la zone
+ * transparente d'un SVG chargé en `<img>`, ce qui exclut aussi toute
+ * correction à la source par un trou transparent (vérifié en navigateur).
+ * En `multiply`, un pixel blanc devient optiquement transparent (le fond de
+ * section reste visible) et un pixel sombre reste sombre : `mix-blend-mode`
+ * est une composition, pas un filtre par pixel, donc non concernée par ce bug.
  *
- * BUG DÉCOUVERT EN V0.1.6  pourquoi `brightness-0` est abandonné : deux des
- * huit logos (Kiabi, Mondial Relay) contiennent en réalité une forme de FOND
- * opaque (respectivement `fill="#040037"` et `fill="#96154a"`, occupant une
- * bonne partie du cadre de l'icône) SOUS un détail au tracé blanc plein
- * (`fill="#fff"`, le motif intérieur de l'icône). `brightness-0` assombrit
- * TOUT pixel opaque au noir, qu'il s'agisse du tracé du logo ou d'un fond :
- * le fond déjà sombre ET le détail blanc du dessus devenaient tous deux un
- * noir strictement identique, effaçant le motif intérieur et laissant un
- * simple aplat noir plein cadre  perçu comme un « gros bloc noir », pas
- * comme un logo.
+ * Effet de bord assumé : les logos sans fond opaque ne sont plus forcés au
+ * noir pur, `grayscale` les convertit vers leur propre gris (cf. ADR 10).
  *
- * PISTE ÉCARTÉE (vérifiée puis rejetée)  corriger uniquement les SVG Kiabi/
- * Mondial Relay (découper le détail blanc en trou réellement transparent
- * dans le fond, via `fill-rule="evenodd"` ou un `<mask>`) tout en GARDANT
- * `brightness-0` pour ne rien changer aux 6 autres logos. Cette piste a été
- * testée dans un navigateur réel (Chromium/Playwright) avant d'être écartée :
- * elle fonctionne parfaitement SANS filtre (le trou est bien transparent), et
- * fonctionne aussi avec `grayscale` seul  mais dès qu'un filtre CSS
- * `brightness()` (à n'importe quelle valeur, y compris `brightness-0`) est
- * appliqué à un `<img>` chargeant ce SVG, la zone transparente redevient
- * opaque (reconstat par un cas de test minimal isolé : un simple carré avec
- * un trou rond, sans aucun rapport avec Kiabi, casse de façon identique dès
- * qu'un `brightness()` entre dans la chaîne de filtres). `contrast()` seul a
- * été vérifié inoffensif pour la transparence, mais son point de bascule fixe
- * (128/255) aurait poussé le vert clair de Leroy Merlin (luminance ≈ 62 %,
- * au-dessus du seuil) vers le blanc au lieu du noir  aucune combinaison
- * sans `brightness()` ne permet donc de forcer les 5 logos vers un noir pur
- * uniforme. `brightness()` est donc structurellement incompatible avec toute
- * solution qui dépend d'une zone transparente ou d'un blanc traité comme tel
- * dans un `<img>`  que cette zone vienne d'un vrai trou SVG ou du mécanisme
- * `multiply` ci-dessous. Le abandonner n'est donc pas une préférence, c'est
- * une contrainte technique vérifiée par l'observation.
+ * Verspieren : tracé intégralement blanc, donc invisible en `multiply` sur
+ * fond clair. Le SVG source est corrigé directement (`fill="#000066"`,
+ * `--color-primary-900`), le composant n'étant utilisé que sur fond clair.
  *
- * SOLUTION RETENUE V0.1.6  `grayscale` + `mix-blend-mode: multiply`, sans
- * aucun `brightness()`. En mode `multiply`, un pixel blanc (`multiply(blanc,
- * x) = x`) devient optiquement transparent : il laisse voir le fond de la
- * section (`bg-light`) au travers, exactement l'effet recherché pour un
- * « trou » dans un logo (le motif intérieur de Kiabi/Mondial Relay redevient
- * visible en négatif, sans bloc noir  vérifié par capture d'écran réelle et
- * échantillonnage de pixels, pas seulement par lecture du calcul). Un pixel
- * sombre reste sombre quel que soit le fond (`multiply(sombre, x) ≈ sombre`
- * sur un fond clair), donc les fonds opaques de Kiabi/Mondial Relay restent
- * visibles. `mix-blend-mode` est une opération de composition (comment les
- * pixels déjà rendus de l'`<img>` se mélangent avec ce qu'il y a derrière),
- * pas un filtre par pixel appliqué pendant le rendu du SVG lui-même : elle
- * n'est donc pas concernée par le bug de transparence de `brightness()`
- * ci-dessus, qui lui est spécifique à la chaîne de filtres CSS.
- *
- * EFFET DE BORD ACCEPTÉ, VÉRIFIÉ ET DOCUMENTÉ  les 5 logos qui n'avaient pas
- * ce problème (Auchan, Boulanger, Decathlon, Leroy Merlin, Midas) ne restent
- * PAS pixel-identiques à avant. Vérifié par capture d'écran comparative
- * (avant/après, même viewport, même position de défilement) : `brightness-0`
- * les forçait tous au noir pur (#000, un artifice indépendant de leur teinte
- * réelle) ; sans lui, `grayscale` seul les convertit vers LEUR propre niveau
- * de gris perceptuel  Midas reste identique (son tracé n'a aucun attribut
- * `fill`, donc déjà noir par défaut du SVG, luminance 0, insensible à ce
- * changement), les 4 autres dev-iennent un gris sombre plutôt qu'un noir
- * pur (le plus clair étant Leroy Merlin, vert assez lumineux, luminance
- * perceptuelle ≈ 62 %). C'est un compromis assumé, pas un oubli : la section
- * « PISTE ÉCARTÉE » ci-dessus démontre qu'aucune combinaison de filtres CSS
- * fiable (sans `brightness()`) ne permet de forcer ces 4 logos vers un noir
- * pur tout en préservant la transparence nécessaire à la correction de
- * Kiabi/Mondial Relay  la seule alternative aurait été de recolorer les
- * SVG sources de ces 4 logos eux-mêmes vers un gris/noir figé, hors
- * périmètre de ce correctif (ils ne présentent aucun bug, seul leur *rendu
- * sous filtre* changeait de nuance) et une charge de maintenance à chaque
- * futur ajout de partenaire. Le reste du bandeau (poids du texte, tailles,
- * espacement, comportement au survol/focus) est strictement inchangé ; à
- * l'échelle d'affichage réelle (`h-8`/`sm:h-9`, 32-36px de hauteur), les 4
- * logos concernés restent des silhouettes sombres et parfaitement lisibles,
- * cohérentes avec le reste du bandeau  voir ADR 10 pour l'arbitrage complet
- * et le détail des essais qui ont mené à ce choix.
- *
- * PIÈGE VÉRIFIÉ PAR OBSERVATION  POURQUOI VERSPIEREN EST CORRIGÉ À LA
- * SOURCE : `multiply` seul (sans corriger la source) NE résout PAS
- * Verspieren  son tracé est intégralement blanc, donc intégralement
- * transparent en `multiply`, blanc sur blanc comme avant. Contrairement à
- * Kiabi/Mondial Relay (dont le fond opaque sombre reste visible), Verspieren
- * n'a rien d'opaque à laisser voir : il redevient invisible. Le fichier
- * source `verspieren.svg` est donc corrigé directement en V0.1.6
- * (`fill="#fff"` → `fill="#000066"`, soit exactement `--color-primary-900`
- * du design system) : c'est un logo monochrome blanc conçu à l'origine pour
- * un fond sombre, mais utilisé ici uniquement sur fond clair (`tone="light"`,
- * seul usage réel du composant, vérifié)  le nom, la forme, le contenu du
- * tracé restent strictement identiques, seule la couleur de fill change pour
- * convenir à son contexte d'usage réel (ratio de contraste `#000066` sur
- * `#f4f6ff` ≈ 16,3:1, largement au-dessus du seuil AA non-textuel de 3:1).
- * Voir ADR 10 pour l'arbitrage complet.
- *
- * Sur fond sombre, `multiply` n'a plus de sens : la formule
- * `multiply(source, fond) = source × fond` tend vers 0 (noir) dès que le
- * fond est sombre, quelle que soit la couleur de la source  un logo clair
- * sur fond sombre se fondrait presque entièrement dans ce fond au lieu de
- * s'en détacher. Documenté comme un problème ouvert depuis V0.1.3 (`dark`
- * restait une chaîne vide) : la vraie difficulté n'est pas le blend mode
- * mais Midas, dont le tracé n'a AUCUN attribut `fill` (donc noir plein par
- * défaut du SVG, quel que soit le filtre appliqué)  aucune combinaison de
- * `filter`/`mix-blend-mode` ne peut éclaircir un pixel déjà au noir absolu
- * sans recolorer sa source, exactement le problème déjà rencontré (et
- * résolu à la source, pas par filtre) pour Verspieren ci-dessus.
- *
- * SOLUTION RETENUE  TUILE CLAIRE (V0.6) : plutôt que d'inventer un filtre
- * pour rendre CHAQUE logo lisible directement sur le navy (recolorer les 8
- * SVG à la main, non vérifiable sans les inspecter un par un), chaque logo
- * repose en tonalité sombre sur une petite tuile `bg-white/90 rounded-md`
- * (cf. `CHIP_CLASS` et le template). Le fond IMMÉDIAT du logo redevient
- * clair : la recette `multiply` ci-dessus s'applique donc SANS MODIFICATION
- *  Midas y reste un simple trait noir sur blanc, lisible par construction,
- * comme n'importe quel autre logo du bandeau. `dark` n'est donc plus une
- * chaîne vide mais une COPIE de `light` : le commentaire le précise pour
- * que ce ne soit pas lu comme un oubli de duplication.
+ * Sur fond sombre, `multiply` tendrait vers le noir ; chaque logo repose
+ * donc sur une tuile claire (`CHIP_CLASS`), ce qui permet d'appliquer la
+ * même recette. `dark` est donc volontairement une copie de `light`, pas un
+ * oubli de duplication.
  */
 const MONOCHROME_FILTER: Record<BackgroundTone, string> = {
   light: 'mix-blend-multiply group-hover:mix-blend-normal group-focus-visible:mix-blend-normal',

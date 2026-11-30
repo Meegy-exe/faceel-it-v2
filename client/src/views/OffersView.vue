@@ -9,7 +9,6 @@ import { useSeo } from '@/composables/useSeo'
 useSeo({
   title: 'Consulter nos offres',
   description:
-    // seo local
     "Offres d'emploi IT de Faceel-IT, ESN à Wasquehal : IA Engineer et Data Engineer en CDI " +
     'dans la métropole lilloise. Rejoignez la Business Unit Data & IA.',
 })
@@ -27,10 +26,6 @@ function goToSelectedOfferDetail() {
   router.push({ name: 'offre-detail', params: { id: selectedOffer.value!.id } })
   selectedOffer.value = null
 }
-
-/* -------------------------------------------------------------------------- */
-/* Filtres                                                                     */
-/* -------------------------------------------------------------------------- */
 
 // Catalogue complet, volontairement independant des offres en ligne : un
 // filtre peut afficher "0 offre" (message de reinitialisation plus bas) sans
@@ -68,7 +63,6 @@ const PAGE_SIZE = 10
 
 const selectedLevels = ref<string[]>([])
 const selectedMetiers = ref<string[]>([])
-// recupere le filtre bu de l'url
 const activeBuFilter = typeof route.query.bu === 'string' ? route.query.bu : ''
 const selectedCategories = ref<string[]>(activeBuFilter ? [activeBuFilter] : [])
 /** Filtre par stack technique : multi-sélection, [] = « Toutes les stacks ». */
@@ -230,7 +224,6 @@ watch(
   { deep: true },
 )
 
-// scroll top : remonte en haut a chaque changement de page
 watch(currentPage, () => {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 })
@@ -242,16 +235,12 @@ watch(currentPage, () => {
   <!-- Scroll libre (page dédiée, hors du régime snap-scroll des autres
        vues principales, cf. CLAUDE.md) exception demandée pour cette page. -->
   <div class="flex flex-col min-h-screen w-full overflow-x-hidden">
-    <!-- ==================================================================
-       1. HERO  sombre
-       ================================================================== -->
     <section
       id="hero"
       data-theme="dark"
       class="relative w-full h-auto min-h-[40vh] flex flex-col justify-center overflow-hidden px-4 pt-32 pb-16 sm:px-6 lg:px-8 xl:px-12 bg-[#000066] text-white"
     >
-      <!-- Fond vivant  remplace la vague animée d'origine (hors format pour
-         un Hero réduit h-auto) : lignes filaires ondulantes + halos
+      <!-- Fond vivant (hors format pour un Hero réduit h-auto) : lignes filaires ondulantes + halos
          respirants, statiques sous prefers-reduced-motion. -->
       <div
         aria-hidden="true"
@@ -323,13 +312,9 @@ watch(currentPage, () => {
       </div>
     </section>
 
-    <!-- ==================================================================
-       2. JOB BOARD  clair
-       ================================================================== -->
     <section id="job-board" data-theme="light" class="w-full flex flex-col bg-light">
       <div class="px-4 pt-28 pb-8 sm:px-6 lg:px-8 xl:px-12">
         <div class="mx-auto max-w-6xl">
-          <!-- ① Barre de recherche -->
           <div class="relative w-full mb-8 z-20">
             <span
               class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-gray-400"
@@ -355,7 +340,6 @@ watch(currentPage, () => {
               @keydown.escape="showSuggestions = false"
             />
 
-            <!-- Dropdown suggestions -->
             <ul
               v-if="showSuggestions && suggestions.length"
               role="listbox"
@@ -398,7 +382,6 @@ watch(currentPage, () => {
               <div
                 class="mt-5 grid grid-cols-1 gap-5 border-t border-gray-200 pt-5 sm:grid-cols-2 lg:grid-cols-1"
               >
-                <!-- Métiers -->
                 <div>
                   <button
                     type="button"
@@ -451,7 +434,6 @@ watch(currentPage, () => {
                   </div>
                 </div>
 
-                <!-- BUs -->
                 <div>
                   <button
                     type="button"
@@ -504,7 +486,6 @@ watch(currentPage, () => {
                   </div>
                 </div>
 
-                <!-- Niveau d'expérience -->
                 <div>
                   <button
                     type="button"
@@ -659,7 +640,6 @@ watch(currentPage, () => {
                   class="group rounded-2xl bg-white p-5 ring-1 ring-gray-200 shadow-sm transition-all duration-200 hover:bg-gray-50 hover:ring-gray-300 hover:shadow-md cursor-pointer"
                   @click="router.push({ name: 'offre-detail', params: { id: offer.id } })"
                 >
-                  <!-- Titre + date + aperçu rapide -->
                   <div class="flex items-start justify-between gap-4">
                     <h3 class="font-semibold text-primary-900">{{ offer.title }}</h3>
                     <div class="flex shrink-0 items-center gap-2">
@@ -694,12 +674,10 @@ watch(currentPage, () => {
                     </div>
                   </div>
 
-                  <!-- Description tronquée -->
                   <p class="mt-2 text-sm leading-relaxed text-primary-900/60 line-clamp-2">
                     {{ offer.description }}
                   </p>
 
-                  <!-- Badges -->
                   <div class="mt-3 flex flex-wrap items-center gap-2">
                     <span class="flex items-center gap-1 text-sm text-primary-900/55">
                       <svg
@@ -742,7 +720,6 @@ watch(currentPage, () => {
                 </li>
               </ul>
 
-              <!-- Pagination -->
               <nav
                 v-if="totalPages > 1"
                 aria-label="Pagination des offres"
@@ -779,25 +756,18 @@ watch(currentPage, () => {
               </nav>
             </div>
           </div>
-          <!-- fin grille -->
         </div>
-        <!-- fin max-w-6xl -->
       </div>
     </section>
 
-    <!-- ==================================================================
-       3. FOOTER  App.vue masque son footer global pour cette route pour
-       éviter le doublon ; il est repris ici dans le flux normal de la page.
-       ================================================================== -->
+    <!-- 3. FOOTER  App.vue masque son footer global pour cette route pour
+         éviter le doublon ; il est repris ici dans le flux normal de la page. -->
     <section data-theme="dark" class="w-full bg-[#000066]">
       <TheFooter />
     </section>
   </div>
   <!-- /conteneur en flux normal (pas de snap-scroll, cf. commentaire plus haut) -->
 
-  <!-- ==================================================================
-       MODALE  aperçu rapide d'une offre
-       ================================================================== -->
   <Teleport to="body">
     <div
       v-if="selectedOffer"
@@ -807,7 +777,6 @@ watch(currentPage, () => {
       <div
         class="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-gray-200 shadow-2xl"
       >
-        <!-- Bandeau en-tête bleu -->
         <div
           class="sticky top-0 z-10 flex items-start justify-between gap-4 rounded-t-2xl bg-[#000066] px-6 py-5 md:px-8"
         >
@@ -834,9 +803,7 @@ watch(currentPage, () => {
           </button>
         </div>
 
-        <!-- Corps -->
         <div class="px-6 py-6 md:px-8">
-          <!-- Grille de badges -->
           <div class="flex flex-wrap gap-2">
             <span
               class="inline-flex items-center gap-1.5 rounded-full bg-accent-500/15 px-3 py-1 text-xs font-semibold text-primary-900"
@@ -878,7 +845,6 @@ watch(currentPage, () => {
             </span>
           </div>
 
-          <!-- Contexte -->
           <h3 class="mt-6 mb-2 text-lg font-bold text-[#000066]">Le poste</h3>
           <p class="text-sm leading-relaxed text-primary-900/70">{{ selectedOffer.description }}</p>
 
@@ -906,7 +872,6 @@ watch(currentPage, () => {
           </ul>
         </div>
 
-        <!-- Pied fixe avec actions -->
         <div
           class="sticky bottom-0 flex flex-col-reverse gap-3 rounded-b-2xl border-t border-gray-100 bg-white px-6 py-4 sm:flex-row sm:justify-end md:px-8"
         >

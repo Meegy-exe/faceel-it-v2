@@ -119,17 +119,13 @@ function nextTech2() {
   <div
     class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory scroll-smooth bg-white"
   >
-    <!-- 1. Section Hero -->
     <section
       data-theme="light"
       class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-[#ff6200] overflow-hidden py-12 md:py-24"
     >
-      <!-- Wrapper pleine largeur avec padding gauche minimal (calqué sur l'accueil) -->
       <div
         class="relative z-10 w-full pl-6 md:pl-12 lg:pl-20 pr-4 sm:pr-6 lg:pr-8 flex flex-col lg:flex-row items-center justify-between gap-12"
       >
-        <!-- Colonne gauche : Texte forcé à gauche -->
-        <!-- fix navbar overlap -->
         <div
           ref="heroTextEl"
           class="w-full lg:w-3/5 flex flex-col items-start text-left pt-24 lg:pt-0 shrink-0"
@@ -140,8 +136,6 @@ function nextTech2() {
           >
             Boulanger<span class="sr-only"> - référence client de notre ESN à Wasquehal</span>
           </h1>
-          <!-- Utilisation de whitespace-nowrap sur desktop pour interdire le retour à la ligne automatique -->
-          <!-- typo lancement -->
           <p
             class="text-xl lg:text-[22px] text-white font-light leading-relaxed lg:whitespace-nowrap"
             :class="scrollRevealClass(heroTextReveal, 'up', { delayClass: 'delay-150' })"
@@ -152,7 +146,6 @@ function nextTech2() {
           </p>
         </div>
 
-        <!-- Colonne droite : Logo Officiel -->
         <div class="w-full lg:w-2/5 flex justify-center lg:justify-end mt-12 lg:mt-0">
           <img
             src="/images/partners/boulanger-white.svg"
@@ -163,21 +156,15 @@ function nextTech2() {
       </div>
     </section>
 
-    <!-- 2. Section Contenu : Réussir la refonte -->
-    <!-- scinde section mobile -->
     <section
       data-theme="light"
       class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-white overflow-visible py-12 md:py-24"
     >
-      <!-- Wrapper pleine largeur avec paddings latéraux proportionnels pour repousser au maximum vers les bords -->
       <div
         class="relative z-10 w-full px-6 md:px-16 lg:px-24 xl:px-32 flex flex-col lg:flex-row items-center justify-between gap-12 xl:gap-20"
       >
-        <!-- fix navbar overlap -->
         <div class="w-full lg:w-1/2 flex flex-col items-start text-left pt-24 lg:pt-0 shrink-0">
-          <!-- Conteneur interne pour limiter la largeur du texte SANS rétrécir la colonne Flex -->
           <div ref="s2TextEl" class="max-w-[560px]">
-            <!-- Mini Logo brut -->
             <a
               href="https://www.boulanger.com"
               target="_blank"
@@ -191,7 +178,6 @@ function nextTech2() {
               />
             </a>
 
-            <!-- titre tasse sur mobile -->
             <h2
               class="font-display text-3xl leading-tight md:text-5xl lg:text-[44px] xl:text-[50px] font-medium text-[#d14600] mb-8"
               :class="scrollRevealClass(s2TextReveal)"
@@ -218,7 +204,6 @@ function nextTech2() {
             class="absolute top-1/2 right-0 -translate-y-1/2 w-[320px] h-[260px] sm:w-[400px] sm:h-[300px] lg:w-[480px] lg:h-[380px] xl:w-[550px] xl:h-[440px] bg-[#ff6200] rounded-2xl shadow-lg"
           ></div>
 
-          <!-- Téléphone massif dépassant largement -->
           <img
             src="/images/partners/boulanger/tel.png"
             alt="Application Boulanger"
@@ -249,7 +234,6 @@ function nextTech2() {
           </p>
         </div>
 
-        <!-- texte et image -->
         <div
           class="w-full flex justify-end relative h-[300px]"
           :class="scrollRevealClass(s2bTextReveal, 'up', { delayClass: 'delay-150' })"
@@ -267,13 +251,10 @@ function nextTech2() {
       </div>
     </section>
 
-    <!-- 3. Section Contenu : Valeur ajoutée -->
-    <!-- scinde section orange : padding navbar orange -->
     <section
       data-theme="light"
       class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-[#ff6200] overflow-visible py-12 md:py-24"
     >
-      <!-- Wrapper pleine largeur avec paddings latéraux -->
       <div
         class="relative z-10 w-full px-6 md:px-16 lg:px-24 xl:px-32 flex flex-col-reverse lg:flex-row items-center justify-between gap-12 xl:gap-20"
       >
@@ -281,12 +262,10 @@ function nextTech2() {
         <div
           class="hidden lg:flex w-full lg:w-1/2 justify-center items-center relative h-[450px] sm:h-[550px] lg:h-[650px] mt-16 lg:mt-0 shrink-0"
         >
-          <!-- Fond blanc (Plus large, moins haut pour un effet paysage/carré) -->
           <div
             class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[280px] sm:w-[400px] sm:h-[340px] lg:w-[480px] lg:h-[400px] xl:w-[560px] xl:h-[460px] bg-white rounded-2xl shadow-xl"
           ></div>
 
-          <!-- Téléphone beaucoup plus grand pour un dépassement massif -->
           <img
             src="/images/partners/boulanger/tel-front.png"
             alt="Application Boulanger Assistant IA"
@@ -294,7 +273,6 @@ function nextTech2() {
           />
         </div>
 
-        <!-- Colonne droite : Texte contraint en largeur et sans icône -->
         <div
           ref="s3TextEl"
           class="w-full lg:w-1/2 max-w-[680px] flex flex-col items-start text-left text-white shrink-0 pt-24 lg:pt-0 lg:-translate-x-24"
@@ -382,19 +360,15 @@ function nextTech2() {
       </div>
     </section>
 
-    <!-- 4. Section Contenu : Résultats -->
     <section
       data-theme="light"
       class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-white overflow-visible py-12 md:py-24"
     >
-      <!-- Wrapper panoramique (strictement identique à la Section 2) -->
       <div
         class="relative z-10 w-full px-6 md:px-16 lg:px-24 xl:px-32 flex flex-col lg:flex-row items-center justify-between gap-12 xl:gap-20"
       >
-        <!-- fix navbar overlap -->
         <div class="w-full lg:w-1/2 flex flex-col items-start text-left pt-24 lg:pt-0 shrink-0">
           <div ref="s4TextEl" class="max-w-[560px]">
-            <!-- Icône circulaire (Graphique) -->
             <div
               class="mb-6 flex items-center justify-center w-12 h-12 bg-[#ff6200] rounded-full shadow-md"
             >
@@ -462,14 +436,11 @@ function nextTech2() {
 
         <!-- image equipe masquee sur mobile, repasse dans la section suivante -->
         <div class="hidden lg:flex w-full lg:w-1/2 justify-end mt-16 lg:mt-0">
-          <!-- Conteneur de la composition décalée -->
           <div
             class="relative w-[300px] h-[300px] sm:w-[450px] sm:h-[400px] lg:w-[500px] lg:h-[450px] xl:w-[560px] xl:h-[500px]"
           >
-            <!-- Fond orange (Ancré en haut à droite) -->
             <div class="absolute top-0 right-0 w-[80%] h-[80%] bg-[#ff6200] shadow-lg"></div>
 
-            <!-- Image (Ancrée en bas à gauche, superposée) -->
             <img
               src="/images/partners/boulanger/people-b.jpg"
               alt="Équipe travaillant sur le projet Boulanger"
@@ -529,13 +500,11 @@ function nextTech2() {
       </div>
     </section>
 
-    <!-- 5. Section Contenu : Technologies (Partie 1) -->
     <section
       data-theme="light"
       class="relative min-h-dvh w-full flex flex-col justify-center py-24 lg:py-32 bg-[#faf9f6] snap-start snap-always"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <!-- En-tête de section -->
         <div
           ref="s5HeaderEl"
           class="flex flex-col items-center mb-16 lg:mb-24"
@@ -544,7 +513,6 @@ function nextTech2() {
           <h2 class="font-display text-4xl lg:text-5xl font-medium text-[#0b0c10] mb-4 text-center">
             Les technos que nous avons utilisées
           </h2>
-          <!-- Ligne verte de soulignement du titre -->
           <div class="w-48 h-1 bg-green-500"></div>
         </div>
 
@@ -568,7 +536,6 @@ function nextTech2() {
             </div>
           </Transition>
 
-          <!-- fleches navigation techno -->
           <div class="mt-8 flex items-center gap-6">
             <button
               type="button"
@@ -605,9 +572,7 @@ function nextTech2() {
           </div>
         </div>
 
-        <!-- Grille des technologies (Ligne 1) : statique a partir de md -->
         <div class="hidden md:grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-16">
-          <!-- Item 1 : Kotlin -->
           <div class="flex flex-col items-center text-center">
             <img
               src="/images/partners/boulanger/techs/kotlin.png"
@@ -622,7 +587,6 @@ function nextTech2() {
             </p>
           </div>
 
-          <!-- Item 2 : Swift UI -->
           <div class="flex flex-col items-center text-center">
             <img
               src="/images/partners/boulanger/techs/swift.png"
@@ -637,7 +601,6 @@ function nextTech2() {
             </p>
           </div>
 
-          <!-- Item 3 : Jetpack Compose -->
           <div class="flex flex-col items-center text-center">
             <img
               src="/images/partners/boulanger/techs/jetpack.png"
@@ -655,13 +618,11 @@ function nextTech2() {
       </div>
     </section>
 
-    <!-- 6. Section Contenu : Technologies (Partie 2) -->
     <section
       data-theme="light"
       class="relative min-h-dvh w-full flex flex-col justify-center py-24 lg:py-32 bg-[#faf9f6] snap-start snap-always"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <!-- En-tête de section (répété) -->
         <div
           ref="s6HeaderEl"
           class="flex flex-col items-center mb-16 lg:mb-24"
@@ -693,7 +654,6 @@ function nextTech2() {
             </div>
           </Transition>
 
-          <!-- fleches navigation techno -->
           <div class="mt-8 flex items-center gap-6">
             <button
               type="button"
@@ -730,9 +690,7 @@ function nextTech2() {
           </div>
         </div>
 
-        <!-- Grille des technologies (Ligne 2) : statique a partir de md -->
         <div class="hidden md:grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-16">
-          <!-- Item 4 : SpringBoot -->
           <div class="flex flex-col items-center text-center">
             <img
               src="/images/partners/boulanger/techs/spring.png"
@@ -747,7 +705,6 @@ function nextTech2() {
             </p>
           </div>
 
-          <!-- Item 5 : Jira -->
           <div class="flex flex-col items-center text-center">
             <img
               src="/images/partners/boulanger/techs/jira.png"
@@ -762,7 +719,6 @@ function nextTech2() {
             </p>
           </div>
 
-          <!-- Item 6 : GraphQL -->
           <div class="flex flex-col items-center text-center">
             <img
               src="/images/partners/boulanger/techs/graphql.png"
@@ -780,8 +736,6 @@ function nextTech2() {
       </div>
     </section>
 
-    <!-- 6. Section Témoignage -->
-    <!-- fix navbar overlap -->
     <section
       data-theme="light"
       class="relative min-h-dvh w-full snap-start snap-always flex flex-col items-center justify-center bg-[#ff6200] px-4 sm:px-6 lg:px-8 overflow-hidden py-12 md:py-24"
@@ -793,13 +747,11 @@ function nextTech2() {
         Le retour de l’équipe
       </h2>
 
-      <!-- Carte blanche centrale -->
       <div
         ref="testimonialEl"
         class="relative z-10 w-full max-w-3xl bg-white rounded-3xl p-8 sm:p-12 lg:p-16 shadow-2xl flex flex-col items-start"
         :class="scrollRevealClass(testimonialReveal, 'up', { delayClass: 'delay-150' })"
       >
-        <!-- En-tête de la carte : Avatar + Nom / Rôle -->
         <div class="flex items-center gap-4 mb-8">
           <img
             src="/images/partners/boulanger/quentin.jpeg"
@@ -812,7 +764,6 @@ function nextTech2() {
           </div>
         </div>
 
-        <!-- Citation -->
         <blockquote
           class="text-lg sm:text-xl lg:text-2xl text-primary-950/90 font-normal leading-relaxed text-left"
         >

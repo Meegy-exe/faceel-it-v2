@@ -13,10 +13,6 @@ const props = withDefaults(
   { variant: 'pixels', tone: 'dark', density: 60 },
 )
 
-/* -------------------------------------------------------------------------- */
-/* Habillage par tonalité & Visibilité des calques                            */
-/* -------------------------------------------------------------------------- */
-
 const GRID_LINES: Record<BackgroundTone, string> = {
   dark: '[background-image:linear-gradient(to_right,rgba(255,255,255,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.07)_1px,transparent_1px)]',
   light:
@@ -26,10 +22,6 @@ const GRID_LINES: Record<BackgroundTone, string> = {
 const showGrid = computed(() => props.variant === 'grid' || props.variant === 'pixels')
 const showAurora = computed(() => props.variant === 'aurora' || props.variant === 'pixels')
 const showDataCloud = computed(() => props.variant === 'pixels')
-
-/* -------------------------------------------------------------------------- */
-/* Cyber Flow / Data Trails (Canvas natif)                                    */
-/* -------------------------------------------------------------------------- */
 
 const ACCENT_RGB = '18, 216, 10' // Vert Faceel-IT
 
@@ -123,13 +115,11 @@ function render() {
   const mouseRadius = 120
   const repulsionForce = 15
 
-  // Effet néon renforcé sur fond sombre
   ctx.globalCompositeOperation = props.tone === 'dark' ? 'screen' : 'source-over'
 
   for (const s of streams) {
     s.x += s.speed * timeScale
 
-    // Interaction souris
     if (!isReduced && mouseX > -1) {
       const dx = s.x - mouseX
       const dy = s.y - mouseY
@@ -145,14 +135,12 @@ function render() {
       }
     }
 
-    // Réinitialisation en sortie d'écran
     if (s.x - s.length > width) {
       Object.assign(s, createStream(false))
       s.baseY = Math.random() * height
       s.y = s.baseY
     }
 
-    // Dessin du faisceau avec gradient
     const grad = ctx.createLinearGradient(s.x, s.y, s.x - s.length, s.y)
     grad.addColorStop(0, `rgba(${ACCENT_RGB}, ${s.opacity})`)
     grad.addColorStop(1, `rgba(${ACCENT_RGB}, 0)`)
@@ -163,7 +151,6 @@ function render() {
     ctx.lineWidth = s.thickness
     ctx.strokeStyle = grad
 
-    // Ajout du Glow uniquement si on est sur un fond sombre
     ctx.shadowBlur = props.tone === 'dark' ? s.thickness * 6 : 0
     ctx.shadowColor = `rgba(${ACCENT_RGB}, ${s.opacity})`
 
@@ -212,7 +199,6 @@ onBeforeUnmount(() => {
       :class="GRID_LINES[tone]"
     />
 
-    <!-- 2. Lueurs de fond (Aurora) -->
     <template v-if="showAurora">
       <div
         class="absolute -top-32 -left-24 size-[28rem] animate-float rounded-full bg-primary-500/25 blur-3xl motion-reduce:animate-none"
@@ -225,7 +211,6 @@ onBeforeUnmount(() => {
       />
     </template>
 
-    <!-- 3. Cyber Flow / Data Trails (Canvas) -->
     <canvas
       v-show="showDataCloud"
       ref="canvas"

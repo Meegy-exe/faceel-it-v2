@@ -39,7 +39,7 @@
  * Pour du texte accentué sur fond clair, utiliser `accent-700`.
  */
 @theme {
-  /* --- Marque : Primary #000066 ------------------------------------------ */
+  /* Marque : Primary #000066 */
   --color-primary-50: #eef0ff;
   --color-primary-100: #dde1ff;
   --color-primary-200: #bcc4ff;
@@ -53,7 +53,7 @@
   --color-primary-950: #00003d;
   --color-primary: #000066;
 
-  /* --- Marque : Accent #12D80A ------------------------------------------- */
+  /* Marque : Accent #12D80A */
   --color-accent-50: #edfee9;
   --color-accent-100: #d5fccd;
   --color-accent-200: #aef8a1;
@@ -67,14 +67,14 @@
   --color-accent-950: #013106;
   --color-accent: #12d80a;
 
-  /* --- Marque : Light #F4F6FF -------------------------------------------- */
+  /* Marque : Light #F4F6FF */
   --color-light: #f4f6ff;
   --color-light-100: #fafbff;
   --color-light-200: #f4f6ff;
   --color-light-300: #e8ecff;
   --color-light-400: #d8dfff;
 
-  /* --- Typographie ------------------------------------------------------- */
+  /* Typographie */
   /**
    * Poppins verrouillée en V0.1.10 (cf. ADR 14) : exigence
    * client explicite d'une police unique sur tout le site. `--font-mono`
@@ -107,18 +107,18 @@
   --text-eyebrow--letter-spacing: 0.14em;
   --text-eyebrow--font-weight: 700;
 
-  /* --- Rayons ------------------------------------------------------------ */
+  /* Rayons */
   --radius-card: 1.25rem;
   --radius-panel: 1.75rem;
 
-  /* --- Ombres douces / relief (inspiration Exalt) ------------------------ */
+  /* Ombres douces / relief (inspiration Exalt) */
   --shadow-soft: 0 2px 4px -1px rgb(0 0 102 / 0.06), 0 12px 24px -8px rgb(0 0 102 / 0.14);
   --shadow-lift: 0 8px 12px -4px rgb(0 0 102 / 0.1), 0 28px 52px -12px rgb(0 0 102 / 0.24);
   --shadow-panel: 0 24px 64px -16px rgb(0 0 102 / 0.28);
   --shadow-glow: 0 0 0 1px rgb(18 216 10 / 0.35), 0 10px 36px -10px rgb(18 216 10 / 0.5);
   --shadow-hairline: inset 0 1px 0 0 rgb(255 255 255 / 0.1);
 
-  /* --- Courbes ----------------------------------------------------------- */
+  /* Courbes */
   --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
   --ease-out-back: cubic-bezier(0.34, 1.4, 0.64, 1);
   /**
@@ -146,7 +146,7 @@
    */
   --ease-swipe: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* --- Animations (inspiration Treez) ------------------------------------ */
+  /* Animations (inspiration Treez) */
   --animate-float: float 7s var(--ease-snap) infinite;
   --animate-float-slow: float 13s var(--ease-snap) infinite;
   --animate-pulse-soft: pulse-soft 4s ease-in-out infinite;

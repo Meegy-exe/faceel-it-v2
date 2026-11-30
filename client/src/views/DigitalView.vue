@@ -426,7 +426,7 @@ function goToSelectedJobDetail() {
           ref="heroImageEl"
           :src="imgHero"
           alt="Equipe Faceel-IT"
-          class="mx-auto h-44 w-full max-w-md rounded-2xl object-cover shadow-2xl transition-all duration-500 ease-out hover:scale-[1.02] hover:shadow-2xl sm:h-64 md:h-72 lg:ml-10 lg:mr-16 lg:mt-0 lg:h-full lg:max-h-[80vh] lg:max-w-none xl:mr-24"
+          class="mx-auto h-44 w-full max-w-md rounded-2xl object-cover shadow-2xl transition-all duration-500 ease-out hover:scale-[1.02] hover:shadow-2xl sm:h-64 md:h-72 lg:mt-0 lg:h-full lg:max-h-[80vh] lg:max-w-none"
           :class="
             scrollRevealClass(heroImageReveal, 'right', {
               offsetClass: 'translate-x-16',

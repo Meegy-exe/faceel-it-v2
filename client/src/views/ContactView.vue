@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { sendContactEmail } from '@/services/emailService'
+import { buildContactMailto } from '@/services/emailService'
 import TheFooter from '@/components/layout/TheFooter.vue'
 import { useSeo } from '@/composables/useSeo'
 import contactHeroImg from '@/assets/images/photos/lille.jpg'
@@ -23,8 +23,7 @@ const form = ref({
   rgpd: false,
 })
 const submitted = ref(false)
-const sending = ref(false)
-const sendError = ref('')
+const mailtoHref = ref('')
 
 const SUBJECT_LABELS: Record<string, string> = {
   projet: "J'ai un projet à vous proposer",
@@ -33,26 +32,18 @@ const SUBJECT_LABELS: Record<string, string> = {
   autre: 'Autre demande professionnelle',
 }
 
-async function handleSubmit() {
-  if (sending.value) return
-  sending.value = true
-  sendError.value = ''
-  try {
-    await sendContactEmail({
-      firstName: form.value.prenom,
-      lastName: form.value.nom,
-      email: form.value.email,
-      phone: form.value.telephone,
-      company: form.value.societe,
-      subject: SUBJECT_LABELS[form.value.sujet] ?? form.value.sujet,
-      message: form.value.message,
-    })
-    submitted.value = true
-  } catch (e) {
-    sendError.value = e instanceof Error ? e.message : "L'envoi a échoué."
-  } finally {
-    sending.value = false
-  }
+function handleSubmit() {
+  mailtoHref.value = buildContactMailto({
+    firstName: form.value.prenom,
+    lastName: form.value.nom,
+    phone: form.value.telephone,
+    company: form.value.societe,
+    email: form.value.email,
+    subject: SUBJECT_LABELS[form.value.sujet] ?? form.value.sujet,
+    message: form.value.message,
+  })
+  submitted.value = true
+  window.location.href = mailtoHref.value
 }
 </script>
 
@@ -141,8 +132,12 @@ async function handleSubmit() {
               v-if="submitted"
               class="mt-8 rounded-xl border border-green-200 bg-green-50 p-6 text-green-800"
             >
-              <p class="font-semibold">Message envoyé avec succès&nbsp;!</p>
-              <p class="mt-1 text-sm">Notre équipe vous contactera très prochainement.</p>
+              <p class="font-semibold">Votre messagerie va s'ouvrir avec le mail pré-rempli.</p>
+              <p class="mt-1 text-sm">
+                Vérifiez le contenu puis cliquez sur « Envoyer » dans votre messagerie. Rien
+                ne s'ouvre ?
+                <a :href="mailtoHref" class="font-semibold underline">Cliquez ici pour ouvrir le mail</a>.
+              </p>
             </div>
 
             <div v-else class="mt-8 space-y-5">
@@ -269,16 +264,11 @@ async function handleSubmit() {
                   >.
                 </label>
               </div>
-              <p v-if="sendError" role="alert" class="text-sm font-medium text-red-700">
-                {{ sendError }}
-              </p>
               <button
                 type="submit"
-                :disabled="sending"
-                :aria-busy="sending"
-                class="rounded-lg bg-[#000066] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#000088] disabled:cursor-not-allowed disabled:opacity-60"
+                class="rounded-lg bg-[#000066] px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#000088]"
               >
-                {{ sending ? 'Envoi en cours...' : 'Envoyer le message' }}
+                Envoyer le message
               </button>
             </div>
           </div>

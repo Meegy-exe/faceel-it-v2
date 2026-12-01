@@ -8,14 +8,14 @@ import { scrollRevealClass, useScrollReveal } from '@/composables/useScrollRevea
 // d'office  le CSP de production (`client/security-headers.conf`) déclare
 // `img-src 'self'` sans exception, une image hotlinkée y serait simplement
 // bloquée par le navigateur après déploiement.
-import eventAfterwork from '@/assets/images/photos/afterwork.jpg'
-import eventPaintball from '@/assets/images/photos/paintball.jpg'
-import eventCourseGroupe from '@/assets/images/photos/course-groupe.jpg'
-import eventCourseSolo from '@/assets/images/photos/course-solo.jpg'
-import eventPadelEquipe from '@/assets/images/padel-equipe.jpg'
-import sportImg1 from '@/assets/images/photos/f-it-01.jpg'
-import sportImg2 from '@/assets/images/photos/f-it-02.jpg'
-import sportImg3 from '@/assets/images/photos/f-it-03.jpg'
+import eventAfterwork from '@/assets/images/photos/afterwork.webp'
+import eventPaintball from '@/assets/images/photos/paintball.webp'
+import eventCourseGroupe from '@/assets/images/photos/course-groupe.webp'
+import eventCourseSolo from '@/assets/images/photos/course-solo.webp'
+import eventPadelEquipe from '@/assets/images/padel-equipe.webp'
+import sportImg1 from '@/assets/images/photos/f-it-01.webp'
+import sportImg2 from '@/assets/images/photos/f-it-02.webp'
+import sportImg3 from '@/assets/images/photos/f-it-03.webp'
 
 /**
  * Section « Nos événements » - extraite de `HomeView.vue` (V1.0) pour être

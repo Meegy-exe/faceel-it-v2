@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import TheFooter from '@/components/layout/TheFooter.vue'
-import photoAfterwork from '@/assets/images/photos/afterwork.jpg'
+import photoAfterwork from '@/assets/images/photos/afterwork.webp'
 
 const email = ref('')
 const password = ref('')

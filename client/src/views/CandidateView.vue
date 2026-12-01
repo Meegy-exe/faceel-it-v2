@@ -6,7 +6,7 @@ import EventsSection from '@/components/home/EventsSection.vue'
 import { scrollRevealClass, useScrollReveal } from '@/composables/useScrollReveal'
 import { useSeo } from '@/composables/useSeo'
 import photoVeloEquipe from '@/assets/images/photos/velo-equipe.jpg'
-import photoCourseGroupe from '@/assets/images/photos/course-groupe.jpg'
+import photoCourseGroupe from '@/assets/images/photos/course-groupe.webp'
 
 /**
  * Page « Je suis candidat »  V0.9.

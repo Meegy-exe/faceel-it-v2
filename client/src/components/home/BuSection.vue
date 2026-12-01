@@ -3,6 +3,10 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import imgNoemie from '@/assets/images/photos/bus/digital/noemie.jpeg'
 import imgStephanie from '@/assets/images/photos/bus/digital/stephanie.jpeg'
+import imgRobin from '@/assets/images/photos/bus/data-ia/robin_rins_presentation.webp'
+import imgLena from '@/assets/images/photos/bus/data-ia/lena.webp'
+import imgLaetitia from '@/assets/images/photos/bus/product/leatitia.webp'
+import imgVictoire from '@/assets/images/photos/bus/product/victoire.webp'
 
 type BuSlug = 'data-ia' | 'digital' | 'product'
 
@@ -12,6 +16,8 @@ interface Member {
   role: string
   /** Photo réelle ; à défaut, les initiales servent de repli décoratif. */
   photo?: string
+  /** Texte alternatif SEO de la photo ; à défaut, le nom sert de repli. */
+  photoAlt?: string
   /** TODO  citation réelle à fournir par le membre ; aucun témoignage
    *  fictif attribué à une personne réelle (cf. CLAUDE.md, intégrité du
    *  contenu). Découpée en segments pour un affichage sur un nombre de
@@ -47,9 +53,19 @@ const MEMBERS: Record<BuSlug, [Member, Member]> = {
       id: 'di1',
       name: 'Robin Rins',
       role: 'Directeur BU Data & IA',
+      photo: imgRobin,
+      photoAlt: 'Robin Rins, Directeur BU Data & IA chez Faceel-IT à Lille',
       quote: ['[Citation à venir]'],
     },
-    { id: 'di2', name: 'Lena Lebecq', role: 'Responsable RH', quote: ['[Citation à venir]'] },
+    {
+      id: 'di2',
+      name: 'Lena Lebecq',
+      role: 'Responsable RH',
+      photo: imgLena,
+      photoAlt:
+        'Lena Lebecq, Responsable RH BU Data & IA chez Faceel-IT dans la métropole lilloise',
+      quote: ['[Citation à venir]'],
+    },
   ],
   digital: [
     {
@@ -77,6 +93,9 @@ const MEMBERS: Record<BuSlug, [Member, Member]> = {
       id: 'pr1',
       name: 'Laetitia Lesaffre',
       role: 'Directrice BU Product',
+      photo: imgLaetitia,
+      photoAlt:
+        'Laetitia Lesaffre, Directrice BU Product chez Faceel-IT dans la métropole lilloise',
       quote: [
         '« Etre à l’écoute est pour moi le plus important',
         'pour répondre au mieux au besoin de nos clients. »',
@@ -86,6 +105,9 @@ const MEMBERS: Record<BuSlug, [Member, Member]> = {
       id: 'pr2',
       name: 'Victoire Machowiak',
       role: 'Responsable RH BU Product',
+      photo: imgVictoire,
+      photoAlt:
+        'Victoire Machowiak, Responsable RH BU Product chez Faceel-IT dans la métropole lilloise',
       quote: ['« Je cherche avant tout des qualités humaines', 'avant des qualités techniques. »'],
     },
   ],
@@ -266,7 +288,7 @@ onBeforeUnmount(stopAutoSlide)
               <img
                 v-if="leftMember.photo"
                 :src="leftMember.photo"
-                :alt="leftMember.name"
+                :alt="leftMember.photoAlt ?? leftMember.name"
                 class="h-full w-full object-cover object-top"
               />
               <!-- decoratif : masque aux lecteurs d'ecran, ignore le test de contraste -->
@@ -354,7 +376,7 @@ onBeforeUnmount(stopAutoSlide)
               <img
                 v-if="rightMember.photo"
                 :src="rightMember.photo"
-                :alt="rightMember.name"
+                :alt="rightMember.photoAlt ?? rightMember.name"
                 class="h-full w-full object-cover object-top"
               />
               <!-- decoratif : masque aux lecteurs d'ecran, ignore le test de contraste -->
@@ -414,7 +436,7 @@ onBeforeUnmount(stopAutoSlide)
               <img
                 v-if="currentMobileProfile.photo"
                 :src="currentMobileProfile.photo"
-                :alt="currentMobileProfile.name"
+                :alt="currentMobileProfile.photoAlt ?? currentMobileProfile.name"
                 class="h-full w-full object-cover object-top"
               />
               <!-- decoratif : masque aux lecteurs d'ecran, ignore le test de contraste -->

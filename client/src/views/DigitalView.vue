@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
-import imgHero from '@/assets/images/photos/f-it-01.jpg'
+import imgHero from '@/assets/images/photos/f-it-01.webp'
 import imgNoemie from '@/assets/images/photos/bus/digital/noemie.jpeg'
 import imgStephanie from '@/assets/images/photos/bus/digital/stephanie.jpeg'
 import imgAngular from '@/assets/images/stacks/angular.svg'

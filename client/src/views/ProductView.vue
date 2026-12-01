@@ -369,6 +369,9 @@ const QUOTES = [
   },
 ]
 
+// chiffres masques tant que les vraies valeurs ne sont pas validees
+const SHOW_KPIS = false
+
 // TODO: valeurs a confirmer, indicateurs fictifs en attendant les vrais chiffres
 const KPIS = [
   { label: 'Collaborateurs', value: 'XX' },
@@ -465,7 +468,7 @@ onUnmounted(() => {
         </div>
       </div>
 
-      <div class="px-4 sm:px-6 lg:px-8 xl:px-12">
+      <div v-if="SHOW_KPIS" class="px-4 sm:px-6 lg:px-8 xl:px-12">
         <Transition
           mode="out-in"
           enter-active-class="transition-all duration-300 ease-out"

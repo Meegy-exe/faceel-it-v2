@@ -121,14 +121,14 @@ function nextTech2() {
   >
     <section
       data-theme="light"
-      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-[#ff6200] overflow-hidden py-12 md:py-24"
+      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-[#ff6200] overflow-hidden py-12 max-sm:[@media(max-height:700px)]:pb-10 md:py-24"
     >
       <div
-        class="relative z-10 w-full pl-6 md:pl-12 lg:pl-20 pr-4 sm:pr-6 lg:pr-8 flex flex-col lg:flex-row items-center justify-between gap-12"
+        class="relative z-10 w-full pl-6 md:pl-12 lg:pl-20 pr-4 sm:pr-6 lg:pr-8 flex flex-col lg:flex-row items-center justify-between gap-12 lg:max-xl:[@media(max-height:800px)]:gap-8 xl:[@media(max-height:800px)]:gap-16 max-sm:[@media(max-height:700px)]:gap-4"
       >
         <div
           ref="heroTextEl"
-          class="w-full lg:w-3/5 flex flex-col items-start text-left pt-24 lg:pt-0 shrink-0"
+          class="w-full lg:w-3/5 flex flex-col items-start text-left pt-24 max-sm:[@media(max-height:700px)]:pt-20 lg:pt-0 shrink-0"
         >
           <h1
             class="font-display text-6xl lg:text-7xl font-medium text-white mb-6"
@@ -137,20 +137,20 @@ function nextTech2() {
             Boulanger<span class="sr-only"> - référence client de notre ESN à Wasquehal</span>
           </h1>
           <p
-            class="text-xl lg:text-[22px] text-white font-light leading-relaxed lg:whitespace-nowrap"
+            class="text-xl lg:text-[22px] text-white font-light leading-relaxed lg:whitespace-nowrap lg:max-xl:[@media(max-height:800px)]:whitespace-normal lg:max-xl:[@media(max-height:800px)]:max-w-lg lg:max-xl:[@media(max-height:800px)]:text-lg xl:[@media(max-height:800px)]:whitespace-normal xl:[@media(max-height:800px)]:max-w-xl xl:[@media(max-height:800px)]:text-xl"
             :class="scrollRevealClass(heroTextReveal, 'up', { delayClass: 'delay-150' })"
           >
             Refonte complète de l'application pour moderniser l'interface et accompagner le<br
-              class="hidden lg:block"
+              class="hidden lg:block lg:max-xl:[@media(max-height:800px)]:hidden xl:[@media(max-height:800px)]:hidden"
             /> lancement des projets stratégiques.
           </p>
         </div>
 
-        <div class="w-full lg:w-2/5 flex justify-center lg:justify-end mt-12 lg:mt-0">
+        <div class="w-full lg:w-2/5 flex justify-center lg:justify-end mt-12 max-sm:[@media(max-height:700px)]:mt-2 lg:mt-0">
           <img
             src="/images/partners/boulanger-white.svg"
             alt="Logo Boulanger"
-            class="w-full max-w-[300px] lg:max-w-[450px] xl:max-w-[500px] object-contain drop-shadow-xl"
+            class="w-full max-w-[300px] max-sm:[@media(max-height:700px)]:max-w-[190px] lg:max-w-[450px] xl:max-w-[500px] object-contain drop-shadow-xl"
           />
         </div>
       </div>
@@ -158,12 +158,12 @@ function nextTech2() {
 
     <section
       data-theme="light"
-      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-white overflow-visible py-12 md:py-24"
+      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-white overflow-visible py-12 md:py-24 lg:max-xl:[@media(max-height:800px)]:py-12"
     >
       <div
-        class="relative z-10 w-full px-6 md:px-16 lg:px-24 xl:px-32 flex flex-col lg:flex-row items-center justify-between gap-12 xl:gap-20"
+        class="relative z-10 w-full px-6 md:px-16 lg:px-24 lg:max-xl:[@media(max-height:800px)]:px-12 xl:px-32 flex flex-col lg:flex-row items-center justify-between gap-12 lg:max-xl:[@media(max-height:800px)]:gap-10 xl:gap-20"
       >
-        <div class="w-full lg:w-1/2 flex flex-col items-start text-left pt-24 lg:pt-0 shrink-0">
+        <div class="w-full lg:w-1/2 flex flex-col items-start text-left pt-24 lg:pt-0 lg:max-xl:[@media(max-height:800px)]:pr-6 shrink-0">
           <div ref="s2TextEl" class="max-w-[560px]">
             <a
               href="https://www.boulanger.com"
@@ -179,7 +179,7 @@ function nextTech2() {
             </a>
 
             <h2
-              class="font-display text-3xl leading-tight md:text-5xl lg:text-[44px] xl:text-[50px] font-medium text-[#d14600] mb-8"
+              class="font-display text-3xl leading-tight md:text-5xl lg:text-[44px] lg:max-xl:[@media(max-height:800px)]:text-[2.1rem] xl:text-[50px] font-medium text-[#d14600] mb-8"
               :class="scrollRevealClass(s2TextReveal)"
             >
               Réussir la refonte de l'application mobile afin d'élever l'expérience client
@@ -198,16 +198,16 @@ function nextTech2() {
 
         <!-- desktop seulement : la colonne image originale reste collee au premier bloc -->
         <div
-          class="hidden lg:flex w-full lg:w-1/2 justify-end mt-24 lg:mt-0 relative h-[400px] lg:h-[500px] xl:h-[600px]"
+          class="hidden lg:flex w-full lg:w-1/2 justify-end mt-24 lg:mt-0 relative h-[400px] lg:h-[500px] lg:max-xl:[@media(max-height:800px)]:h-[400px] xl:h-[600px]"
         >
           <div
-            class="absolute top-1/2 right-0 -translate-y-1/2 w-[320px] h-[260px] sm:w-[400px] sm:h-[300px] lg:w-[480px] lg:h-[380px] xl:w-[550px] xl:h-[440px] bg-[#ff6200] rounded-2xl shadow-lg"
+            class="absolute top-1/2 right-0 -translate-y-1/2 w-[320px] h-[260px] sm:w-[400px] sm:h-[300px] lg:w-[480px] lg:h-[380px] lg:max-xl:[@media(max-height:800px)]:w-[340px] lg:max-xl:[@media(max-height:800px)]:h-[320px] xl:w-[550px] xl:h-[440px] bg-[#ff6200] rounded-2xl shadow-lg"
           ></div>
 
           <img
             src="/images/partners/boulanger/tel.png"
             alt="Application Boulanger"
-            class="absolute top-1/2 right-4 lg:right-12 xl:right-16 -translate-y-1/2 z-10 w-[90%] max-w-[260px] sm:max-w-[340px] lg:max-w-[420px] xl:max-w-[500px] object-contain drop-shadow-2xl animate-float motion-reduce:animate-none scale-[1.2] xl:scale-[1.3]"
+            class="absolute top-1/2 right-4 lg:right-12 lg:max-xl:[@media(max-height:800px)]:right-8 xl:right-16 -translate-y-1/2 z-10 w-[90%] max-w-[260px] sm:max-w-[340px] lg:max-w-[420px] lg:max-xl:[@media(max-height:800px)]:max-w-[290px] xl:max-w-[500px] object-contain drop-shadow-2xl animate-float motion-reduce:animate-none scale-[1.2] lg:max-xl:[@media(max-height:800px)]:scale-100 xl:scale-[1.3]"
           />
         </div>
       </div>
@@ -253,39 +253,46 @@ function nextTech2() {
 
     <section
       data-theme="light"
-      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-[#ff6200] overflow-visible py-12 md:py-24"
+      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-[#ff6200] overflow-visible py-12 max-sm:[@media(max-height:700px)]:pt-20 max-sm:[@media(max-height:700px)]:pb-8 md:py-24 lg:max-xl:[@media(max-height:800px)]:pt-12 lg:max-xl:[@media(max-height:800px)]:pb-16"
     >
       <div
-        class="relative z-10 w-full px-6 md:px-16 lg:px-24 xl:px-32 flex flex-col-reverse lg:flex-row items-center justify-between gap-12 xl:gap-20"
+        class="relative z-10 w-full px-6 md:px-16 lg:px-24 lg:max-xl:[@media(max-height:800px)]:px-12 xl:px-32 xl:[@media(max-height:800px)]:px-16 flex flex-col-reverse lg:flex-row items-center justify-between gap-12 lg:max-xl:[@media(max-height:800px)]:gap-10 xl:gap-20 xl:[@media(max-height:800px)]:gap-12"
       >
         <!-- image masquee sur mobile, repasse dans la section orange suivante -->
         <div
-          class="hidden lg:flex w-full lg:w-1/2 justify-center items-center relative h-[450px] sm:h-[550px] lg:h-[650px] mt-16 lg:mt-0 shrink-0"
+          class="hidden lg:flex w-full lg:w-1/2 justify-center items-center relative h-[450px] sm:h-[550px] lg:h-[650px] lg:max-xl:[@media(max-height:800px)]:h-[500px] lg:max-xl:[@media(max-height:800px)]:min-w-0 xl:[@media(max-height:800px)]:h-[460px] mt-16 lg:mt-0 shrink-0"
         >
+          <!-- 1024x768 seulement : le titre passe au-dessus du téléphone, la copie
+               de la colonne de droite est alors masquée (jamais deux titres). -->
+          <h2
+            class="hidden lg:max-xl:[@media(max-height:800px)]:block absolute top-0 left-0 z-20 font-display text-[2rem] font-medium leading-[1.2] text-white"
+          >
+            Un projet à forte valeur ajoutée
+          </h2>
           <div
-            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[280px] sm:w-[400px] sm:h-[340px] lg:w-[480px] lg:h-[400px] xl:w-[560px] xl:h-[460px] bg-white rounded-2xl shadow-xl"
+            class="absolute top-1/2 lg:max-xl:[@media(max-height:800px)]:top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] h-[280px] sm:w-[400px] sm:h-[340px] lg:w-[480px] lg:h-[400px] xl:w-[560px] xl:h-[460px] lg:max-xl:[@media(max-height:800px)]:w-[340px] lg:max-xl:[@media(max-height:800px)]:h-[320px] xl:[@media(max-height:800px)]:w-[420px] xl:[@media(max-height:800px)]:h-[380px] bg-white rounded-2xl shadow-xl"
           ></div>
 
           <img
             src="/images/partners/boulanger/tel-front.png"
             alt="Application Boulanger Assistant IA"
-            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[380px] xl:max-w-[460px] object-contain drop-shadow-2xl animate-float motion-reduce:animate-none scale-[1.25] lg:scale-[1.3] xl:scale-[1.35]"
+            class="absolute top-1/2 lg:max-xl:[@media(max-height:800px)]:top-[60%] left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-full max-w-[260px] sm:max-w-[320px] lg:max-w-[380px] xl:max-w-[460px] lg:max-xl:[@media(max-height:800px)]:max-w-[290px] xl:[@media(max-height:800px)]:max-w-[340px] object-contain drop-shadow-2xl animate-float motion-reduce:animate-none scale-[1.25] lg:scale-[1.3] xl:scale-[1.35] lg:max-xl:[@media(max-height:800px)]:scale-100 xl:[@media(max-height:800px)]:scale-110"
           />
         </div>
 
         <div
           ref="s3TextEl"
-          class="w-full lg:w-1/2 max-w-[680px] flex flex-col items-start text-left text-white shrink-0 pt-24 lg:pt-0 lg:-translate-x-24"
+          class="w-full lg:w-1/2 max-w-[680px] flex flex-col items-start text-left text-white shrink-0 pt-24 max-sm:[@media(max-height:700px)]:pt-0 lg:pt-0 lg:-translate-x-24 lg:max-xl:[@media(max-height:800px)]:translate-x-0 lg:max-xl:[@media(max-height:800px)]:pl-2 xl:[@media(max-height:800px)]:translate-x-0 xl:[@media(max-height:800px)]:pl-4 min-w-0"
         >
           <h2
-            class="font-display text-4xl lg:text-[44px] xl:text-[50px] font-medium mb-8 leading-[1.2]"
+            class="lg:max-xl:[@media(max-height:800px)]:hidden font-display text-4xl max-sm:[@media(max-height:700px)]:text-3xl lg:text-[44px] xl:text-[50px] lg:max-xl:[@media(max-height:800px)]:text-[2rem] font-medium mb-8 max-sm:[@media(max-height:700px)]:mb-4 leading-[1.2]"
             :class="scrollRevealClass(s3TextReveal)"
           >
             Un projet à forte valeur ajoutée
           </h2>
 
           <p
-            class="text-[17px] lg:text-[19px] text-white/90 mb-8 leading-relaxed"
+            class="text-[17px] max-sm:[@media(max-height:700px)]:text-[15px] lg:text-[19px] lg:max-xl:[@media(max-height:800px)]:text-base text-white/90 mb-8 max-sm:[@media(max-height:700px)]:mb-4 lg:max-xl:[@media(max-height:800px)]:mb-6 leading-relaxed max-sm:[@media(max-height:700px)]:leading-snug lg:max-xl:[@media(max-height:800px)]:leading-snug"
             :class="scrollRevealClass(s3TextReveal, 'up', { delayClass: 'delay-150' })"
           >
             Pour ce projet, chaque rôle est essentiel. <strong>Thibaut L.</strong> a assuré le lien
@@ -297,20 +304,20 @@ function nextTech2() {
           </p>
 
           <ul
-            class="space-y-6 text-[17px] lg:text-[19px] text-white/90 list-disc list-inside marker:text-white"
+            class="space-y-6 max-sm:[@media(max-height:700px)]:space-y-3 lg:max-xl:[@media(max-height:800px)]:space-y-5 text-[17px] max-sm:[@media(max-height:700px)]:text-[15px] lg:text-[19px] lg:max-xl:[@media(max-height:800px)]:text-base text-white/90 list-disc list-inside marker:text-white"
             :class="scrollRevealClass(s3TextReveal, 'up', { delayClass: 'delay-300' })"
           >
-            <li class="leading-relaxed">
+            <li class="leading-relaxed max-sm:[@media(max-height:700px)]:leading-snug">
               <strong>Architecture KMM &amp; Scalabilité :</strong> Création d'un SDK en utilisant
               Kotlin Multiplatform pour une structure technique robuste, évolutive et une
               maintenance optimisée de vos apps mobiles.
             </li>
-            <li class="hidden lg:list-item leading-relaxed">
+            <li class="hidden lg:list-item leading-relaxed lg:max-xl:[@media(max-height:800px)]:leading-snug">
               <strong>Performance Native (Jetpack &amp; SwiftUI) :</strong> Développement intégral
               du front-end mobile natif pour garantir une navigation fluide, une interface moderne
               et une expérience utilisateur (UX) haut de gamme.
             </li>
-            <li class="hidden lg:list-item leading-relaxed">
+            <li class="hidden lg:list-item leading-relaxed lg:max-xl:[@media(max-height:800px)]:leading-snug">
               <strong>Innovation IA &amp; Agilité :</strong> Intégration d'une IA conversationnelle
               personnalisée pour booster l'engagement, avec un pilotage de projet transparent et
               réactif via Jira.
@@ -362,18 +369,18 @@ function nextTech2() {
 
     <section
       data-theme="light"
-      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-white overflow-visible py-12 md:py-24"
+      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-white overflow-visible py-12 md:py-24 lg:max-xl:[@media(max-height:800px)]:pt-12 lg:max-xl:[@media(max-height:800px)]:pb-16"
     >
       <div
         class="relative z-10 w-full px-6 md:px-16 lg:px-24 xl:px-32 flex flex-col lg:flex-row items-center justify-between gap-12 xl:gap-20"
       >
         <div class="w-full lg:w-1/2 flex flex-col items-start text-left pt-24 lg:pt-0 shrink-0">
-          <div ref="s4TextEl" class="max-w-[560px]">
+          <div ref="s4TextEl" class="max-w-[560px] md:max-lg:portrait:max-w-2xl">
             <div
-              class="mb-6 flex items-center justify-center w-12 h-12 bg-[#ff6200] rounded-full shadow-md"
+              class="mb-6 flex items-center justify-center w-12 h-12 md:max-lg:portrait:w-16 md:max-lg:portrait:h-16 bg-[#ff6200] rounded-full shadow-md"
             >
               <svg
-                class="w-6 h-6 text-white"
+                class="w-6 h-6 md:max-lg:portrait:w-8 md:max-lg:portrait:h-8 text-white"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -389,14 +396,14 @@ function nextTech2() {
             </div>
 
             <h2
-              class="font-display text-4xl lg:text-[44px] xl:text-[50px] font-medium text-[#d14600] mb-8 leading-[1.2]"
+              class="font-display text-4xl md:max-lg:portrait:text-5xl lg:text-[44px] lg:max-xl:[@media(max-height:800px)]:text-4xl xl:text-[50px] font-medium text-[#d14600] mb-8 lg:max-xl:[@media(max-height:800px)]:mb-6 leading-[1.2]"
               :class="scrollRevealClass(s4TextReveal)"
             >
               Des résultats plus que satisfaisants
             </h2>
 
             <p
-              class="text-[17px] lg:text-[19px] text-primary-950/80 mb-6 leading-relaxed"
+              class="text-[17px] md:max-lg:portrait:text-xl lg:text-[19px] lg:max-xl:[@media(max-height:800px)]:text-base text-primary-950/80 mb-6 lg:max-xl:[@media(max-height:800px)]:mb-4 leading-relaxed"
               :class="scrollRevealClass(s4TextReveal, 'up', { delayClass: 'delay-150' })"
             >
               Dans un contexte de haute intensité marqué par le <strong>Black Friday</strong>, nos
@@ -406,7 +413,7 @@ function nextTech2() {
             </p>
 
             <ul
-              class="space-y-4 text-[17px] lg:text-[19px] text-primary-950/80 list-square list-inside marker:text-primary-950"
+              class="space-y-4 md:max-lg:portrait:space-y-6 lg:max-xl:[@media(max-height:800px)]:space-y-3 text-[17px] md:max-lg:portrait:text-xl lg:text-[19px] lg:max-xl:[@media(max-height:800px)]:text-base text-primary-950/80 list-square list-inside marker:text-primary-950"
               :class="scrollRevealClass(s4TextReveal, 'up', { delayClass: 'delay-300' })"
             >
               <li class="leading-relaxed flex items-start">
@@ -502,15 +509,15 @@ function nextTech2() {
 
     <section
       data-theme="light"
-      class="relative min-h-dvh w-full flex flex-col justify-center py-24 lg:py-32 bg-[#faf9f6] snap-start snap-always"
+      class="relative min-h-dvh w-full flex flex-col justify-center py-24 max-sm:[@media(max-height:700px)]:pt-20 max-sm:[@media(max-height:700px)]:pb-6 lg:py-32 bg-[#faf9f6] snap-start snap-always"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div
           ref="s5HeaderEl"
-          class="flex flex-col items-center mb-16 lg:mb-24"
+          class="flex flex-col items-center mb-16 max-sm:[@media(max-height:700px)]:mb-5 lg:mb-24"
           :class="scrollRevealClass(s5HeaderReveal)"
         >
-          <h2 class="font-display text-4xl lg:text-5xl font-medium text-[#0b0c10] mb-4 text-center">
+          <h2 class="font-display text-4xl max-sm:[@media(max-height:700px)]:text-2xl lg:text-5xl font-medium text-[#0b0c10] mb-4 max-sm:[@media(max-height:700px)]:mb-2 text-center">
             Les technos que nous avons utilisées
           </h2>
           <div class="w-48 h-1 bg-green-500"></div>
@@ -521,22 +528,22 @@ function nextTech2() {
           <Transition mode="out-in" name="fade">
             <div
               :key="activeTech1.title"
-              class="flex min-h-[250px] w-full flex-col items-center text-center"
+              class="flex min-h-[250px] max-sm:[@media(max-height:700px)]:min-h-0 w-full flex-col items-center text-center"
             >
               <img
                 :src="activeTech1.icon"
                 :alt="activeTech1.title"
-                class="h-32 object-contain mb-8 drop-shadow-sm"
+                class="h-32 max-sm:[@media(max-height:700px)]:h-28 object-contain mb-8 max-sm:[@media(max-height:700px)]:mb-3 drop-shadow-sm"
               />
               <h3 class="text-xl font-bold text-[#0b0c10] mb-2">{{ activeTech1.title }}</h3>
               <div class="w-12 h-[3px] bg-green-500 mb-4"></div>
-              <p class="text-[16px] text-primary-950/80 leading-relaxed">
+              <p class="text-[16px] max-sm:[@media(max-height:700px)]:text-sm text-primary-950/80 leading-relaxed max-sm:[@media(max-height:700px)]:leading-snug">
                 {{ activeTech1.description }}
               </p>
             </div>
           </Transition>
 
-          <div class="mt-8 flex items-center gap-6">
+          <div class="mt-8 max-sm:[@media(max-height:700px)]:mt-4 flex items-center gap-6">
             <button
               type="button"
               aria-label="Techno précédente"
@@ -620,15 +627,15 @@ function nextTech2() {
 
     <section
       data-theme="light"
-      class="relative min-h-dvh w-full flex flex-col justify-center py-24 lg:py-32 bg-[#faf9f6] snap-start snap-always"
+      class="relative min-h-dvh w-full flex flex-col justify-center py-24 max-sm:[@media(max-height:700px)]:pt-20 max-sm:[@media(max-height:700px)]:pb-6 lg:py-32 bg-[#faf9f6] snap-start snap-always"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div
           ref="s6HeaderEl"
-          class="flex flex-col items-center mb-16 lg:mb-24"
+          class="flex flex-col items-center mb-16 max-sm:[@media(max-height:700px)]:mb-5 lg:mb-24"
           :class="scrollRevealClass(s6HeaderReveal)"
         >
-          <h2 class="font-display text-4xl lg:text-5xl font-medium text-[#0b0c10] mb-4 text-center">
+          <h2 class="font-display text-4xl max-sm:[@media(max-height:700px)]:text-2xl lg:text-5xl font-medium text-[#0b0c10] mb-4 max-sm:[@media(max-height:700px)]:mb-2 text-center">
             Les technos que nous avons utilisées
           </h2>
           <div class="w-48 h-1 bg-green-500"></div>
@@ -639,22 +646,22 @@ function nextTech2() {
           <Transition mode="out-in" name="fade">
             <div
               :key="activeTech2.title"
-              class="flex min-h-[250px] w-full flex-col items-center text-center"
+              class="flex min-h-[250px] max-sm:[@media(max-height:700px)]:min-h-0 w-full flex-col items-center text-center"
             >
               <img
                 :src="activeTech2.icon"
                 :alt="activeTech2.title"
-                class="h-32 object-contain mb-8 drop-shadow-sm"
+                class="h-32 max-sm:[@media(max-height:700px)]:h-28 object-contain mb-8 max-sm:[@media(max-height:700px)]:mb-3 drop-shadow-sm"
               />
               <h3 class="text-xl font-bold text-[#0b0c10] mb-2">{{ activeTech2.title }}</h3>
               <div class="w-12 h-[3px] bg-green-500 mb-4"></div>
-              <p class="text-[16px] text-primary-950/80 leading-relaxed">
+              <p class="text-[16px] max-sm:[@media(max-height:700px)]:text-sm text-primary-950/80 leading-relaxed max-sm:[@media(max-height:700px)]:leading-snug">
                 {{ activeTech2.description }}
               </p>
             </div>
           </Transition>
 
-          <div class="mt-8 flex items-center gap-6">
+          <div class="mt-8 max-sm:[@media(max-height:700px)]:mt-4 flex items-center gap-6">
             <button
               type="button"
               aria-label="Techno précédente"

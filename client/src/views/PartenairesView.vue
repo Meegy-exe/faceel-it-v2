@@ -139,7 +139,7 @@ onUnmounted(stopTimer)
 
     <section
       data-theme="light"
-      class="relative min-h-screen w-full snap-start snap-always flex items-center justify-center px-4 py-20 bg-white"
+      class="relative min-h-screen w-full snap-start snap-always flex items-center justify-center px-4 py-20 max-sm:[@media(max-height:700px)]:pt-20 max-sm:[@media(max-height:700px)]:pb-6 bg-white"
       @mouseenter="stopTimer"
       @mouseleave="startTimer"
     >
@@ -155,20 +155,28 @@ onUnmounted(stopTimer)
         >
           <div
             :key="activePartner.name"
-            class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[480px] lg:min-h-[360px]"
+            class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-sm:[@media(max-height:700px)]:gap-3 items-center min-h-[480px] max-sm:[@media(max-height:700px)]:min-h-0 lg:min-h-[360px]"
           >
             <div
-              class="flex items-center justify-start py-4 lg:justify-center lg:p-12 aspect-video lg:aspect-square"
+              class="flex items-center justify-center py-4 lg:justify-center lg:p-12 aspect-video max-sm:[@media(max-height:700px)]:aspect-auto max-sm:[@media(max-height:700px)]:h-[110px] max-sm:[@media(max-height:700px)]:py-0 md:max-lg:aspect-[2/1] lg:aspect-square"
             >
               <img
                 :src="activePartner.logo"
                 :alt="activePartner.name"
-                class="w-auto max-w-[240px] h-24 lg:max-w-[300px] object-contain object-left lg:object-center"
+                class="mx-auto w-auto max-w-[240px] h-24 sm:h-28 md:max-w-[320px] md:h-36 lg:max-w-[300px] lg:h-24 object-contain object-center"
               />
             </div>
-            <div class="flex h-[320px] lg:h-auto flex-col justify-center">
-              <h3 class="text-4xl font-bold text-primary-950 mb-6">{{ activePartner.name }}</h3>
-              <p class="text-lg text-primary-900/80 leading-relaxed mb-8">
+            <div
+              class="flex h-[320px] max-sm:[@media(max-height:700px)]:h-auto lg:h-auto flex-col items-center justify-center text-center lg:items-start lg:text-left"
+            >
+              <h3
+                class="text-4xl max-sm:[@media(max-height:700px)]:text-3xl font-bold text-primary-950 mb-6 max-sm:[@media(max-height:700px)]:mb-2"
+              >
+                {{ activePartner.name }}
+              </h3>
+              <p
+                class="text-lg max-sm:[@media(max-height:700px)]:text-sm max-sm:[@media(max-height:700px)]:leading-snug text-primary-900/80 leading-relaxed mb-8 max-sm:[@media(max-height:700px)]:mb-4"
+              >
                 {{ activePartner.description }}
               </p>
               <a
@@ -196,7 +204,9 @@ onUnmounted(stopTimer)
           </div>
         </Transition>
 
-        <div class="mt-12 flex items-center justify-center gap-6">
+        <div
+          class="mt-12 max-sm:[@media(max-height:700px)]:mt-4 flex items-center justify-center gap-6"
+        >
           <button
             type="button"
             aria-label="Partenaire précédent"

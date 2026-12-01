@@ -125,8 +125,11 @@
  ├─→ `@/assets/images/photos/padel-equipe.webp`
 
 ### `src/views/ProductView.vue`
- ├─→ `@/assets/images/photos/f-it-02.webp`
+ ├─→ `@/assets/images/photos/f-it-01.webp`
  ├─→ `@/assets/images/photos/faceel_04.jpeg`
+ ├─→ `@/assets/images/photos/bus/product/leatitia.webp`
+ ├─→ `@/assets/images/photos/bus/product/victoire.webp`
+ ├─→ `@/assets/video/temoignage_vincent_delevoye.mp4`
  ├─→ `@/components/layout/TheFooter.vue`
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`

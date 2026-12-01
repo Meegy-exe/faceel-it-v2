@@ -2,10 +2,8 @@ name: Deploy (self-hosted VPS)
 
 on:
   push:
-    # TEMPORAIRE : la branche main n'existe pas encore. On déclenche sur
-    # deploy/staging le temps de valider la pipeline de bout en bout, puis
-    # bascule définitive sur [ "main" ].
-    branches: [ "deploy/staging" ]
+    # Un merge ou push sur main déclenche le déploiement en production.
+    branches: [ "main" ]
   workflow_dispatch:
 
 # Un seul déploiement à la fois ; un nouveau push attend la fin du précédent

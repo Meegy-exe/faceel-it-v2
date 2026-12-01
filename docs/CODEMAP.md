@@ -135,9 +135,13 @@
  ├─→ `@/components/layout/TheFooter.vue`
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
- ├─→ `@/assets/images/photos/paintball.webp`
- ├─→ `@/assets/images/photos/afterwork.webp`
- ├─→ `@/assets/images/photos/lille.jpg`
+ ├─→ `@/assets/images/photos/course-groupe.webp`
+ ├─→ `@/assets/images/photos/padel-equipe.webp`
+ ├─→ `@/assets/images/photos/collaborateurs/travail_rh.webp`
+ ├─→ `@/assets/images/photos/direction/arnaud_perdigon.webp`
+ ├─→ `@/assets/images/photos/direction/laurent_descleves.webp`
+ ├─→ `@/assets/images/photos/direction/robin_rins.webp`
+ ├─→ `@/assets/video/formation_sarra_ben_mustapha.mp4`
 
 ### `src/views/ContactView.vue`
  ├─→ `@/services/emailService`

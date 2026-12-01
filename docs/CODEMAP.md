@@ -35,7 +35,11 @@
  ├─→ `@/composables/useWaveCanvas`
 
 ### `src/views/DataIaView.vue`
- ├─→ `@/assets/images/photos/lille.jpg`
+ ├─→ `@/assets/images/photos/ambient/faeel_it_floral.webp`
+ ├─→ `@/assets/images/photos/event/human_day.webp`
+ ├─→ `@/assets/images/photos/bus/data-ia/robin_rins_presentation_full.webp`
+ ├─→ `@/assets/images/photos/bus/data-ia/lena.webp`
+ ├─→ `@/assets/images/photos/collaborateurs/travail_rh.webp`
  ├─→ `@/assets/images/photos/faceel_04.jpeg`
  ├─→ `@/components/icons/IconGcp.vue`
  ├─→ `@/components/icons/IconOmni.vue`

@@ -1,7 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
+import { computed, onBeforeUnmount, onMounted, onUnmounted, ref, useTemplateRef, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { useRouter } from 'vue-router'
-import photoLille from '@/assets/images/photos/lille.jpg'
+import photoAmbient from '@/assets/images/photos/ambient/faeel_it_floral.webp'
+import photoHumanDay from '@/assets/images/photos/event/human_day.webp'
+import photoRobin from '@/assets/images/photos/bus/data-ia/robin_rins_presentation_full.webp'
+import photoLena from '@/assets/images/photos/bus/data-ia/lena.webp'
+import photoCollaborateurs from '@/assets/images/photos/collaborateurs/travail_rh.webp'
 import imgFaceel04 from '@/assets/images/photos/faceel_04.jpeg'
 import IconGcp from '@/components/icons/IconGcp.vue'
 import IconOmni from '@/components/icons/IconOmni.vue'
@@ -38,6 +43,11 @@ const executionEl = useTemplateRef<HTMLElement>('executionEl')
 const executionReveal = useScrollReveal(executionEl)
 const isExecutionVisible = computed(() => executionReveal.value !== 'hidden')
 
+/** Section témoignage (placeholder « SURTITRE / Nom Prénom / Photo ») masquée
+ *  tant que le vrai témoignage n'est pas fourni. Passer à `true` pour la
+ *  réafficher : le bloc est conservé dans le template, seul `v-if` le coupe
+ *  (donc plus de rendu DOM ni de section `snap-start` dans le défilement). */
+const SHOW_TEMOIGNAGE = false
 
 const temoignageEl = useTemplateRef<HTMLElement>('temoignageEl')
 const temoignageReveal = useScrollReveal(temoignageEl)
@@ -52,19 +62,32 @@ const jobsReveal = useScrollReveal(jobsEl)
 const isJobsVisible = computed(() => jobsReveal.value !== 'hidden')
 
 /** Profils de la section Équipe BU, repris de l'ancienne section Leadership.
- *  La citation reste un placeholder : aucun texte réel n'existait dans la
- *  source, on n'en invente pas (cf. CLAUDE.md, intégrité du contenu). */
+ *  Citations validées fournies par les intéressés ; photo et citation changent
+ *  avec le profil actif (un seul index pilote tout le bloc). */
 const leadershipTeam = [
   {
     name: 'Robin Rins',
     role: 'Directeur BU Data & IA',
-    quote: '[Citation à venir]',
+    quote: '« Des missions variées, des technologies modernes et le goût de l’exigence. »',
+    photo: photoRobin,
+    /* Léger zoom ancré sur le visage : met Robin en valeur et chasse les bords
+       (public, chaise) du cadre. */
+    photoClass: 'origin-[40%_18%] scale-[1.15] object-[40%_18%]',
+    /* Cadre large (tablette portrait, ~670x320) : pas de zoom, cadrage calé pour
+       garder tête entière et menton hors de la zone basse. */
+    tabletClass: 'object-[40%_28%]',
+    photoAlt: 'Robin Rins, Directeur BU Data & IA chez Faceel-IT à Lille',
     linkedin: 'https://www.linkedin.com/in/robin-rins/',
   },
   {
     name: 'Lena Lebecq',
     role: 'Responsable RH',
-    quote: '[Citation à venir]',
+    quote: "« L'exigence dans la méthode, la bienveillance dans la relation. »",
+    photo: photoLena,
+    photoClass: 'object-top',
+    tabletClass: 'object-[50%_25%]',
+    photoAlt:
+      'Lena Lebecq, Responsable RH BU Data & IA chez Faceel-IT dans la métropole lilloise',
     linkedin: 'https://www.linkedin.com/in/l%C3%A9na-lebecq-795242201/',
   },
 ]
@@ -129,6 +152,95 @@ const EXPERTISE_OFFERS: ExpertiseOffer[] = [
       '**Maintenance**, évolutions et supervision de vos **solutions data**, pour un patrimoine data fiable et aligné sur vos usages **métier**.',
     iconPath: 'M4 5h16v5H4Z M4 14h16v5H4Z M8 7.5h.01 M8 16.5h.01',
   },
+]
+
+/* Tablette portrait (768 x 1024) : 2 cartes d'expertise à la fois, en
+   rotation sur les 3 (le gabarit à 3 colonnes y était trop étroit). Ailleurs,
+   les 3 cartes restent affichées ensemble. `useMediaQuery` vaut `false` au
+   pré-rendu SSG et à l'hydratation, puis se met à jour au montage : pas
+   d'écart HTML pré-rendu / rendu client. */
+const isTabletPortrait = useMediaQuery(
+  '(min-width: 768px) and (max-width: 1023px) and (orientation: portrait)',
+)
+const prefersReducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+const expertiseStart = ref(0)
+const expertisePaused = ref(false)
+const EXPERTISE_ROTATION_MS = 4500
+
+const displayedOffers = computed(() =>
+  isTabletPortrait.value
+    ? [0, 1].map(
+        (i) => EXPERTISE_OFFERS[(expertiseStart.value + i) % EXPERTISE_OFFERS.length]!,
+      )
+    : EXPERTISE_OFFERS,
+)
+
+let expertiseInterval: ReturnType<typeof setInterval> | undefined
+
+function stopExpertiseRotation() {
+  clearInterval(expertiseInterval)
+  expertiseInterval = undefined
+}
+
+function startExpertiseRotation() {
+  stopExpertiseRotation()
+  if (!isTabletPortrait.value || expertisePaused.value || prefersReducedMotion.value) return
+  expertiseInterval = setInterval(() => {
+    expertiseStart.value = (expertiseStart.value + 1) % EXPERTISE_OFFERS.length
+  }, EXPERTISE_ROTATION_MS)
+}
+
+/* Pas de rotation hors tablette portrait, en pause (survol/focus) ni sous
+   `prefers-reduced-motion` : dans ce dernier cas, les 2 premières cartes
+   restent fixes plutôt que de changer d'elles-mêmes. */
+watch([isTabletPortrait, expertisePaused, prefersReducedMotion], startExpertiseRotation, {
+  immediate: true,
+})
+
+/** Navigation manuelle (flèches, swipe) : le cycle automatique repart de zéro,
+ *  sinon une rotation pourrait s'enchaîner juste après l'action de
+ *  l'utilisateur. `expertisePaused` est aussi remis à `false` : sur écran
+ *  tactile, un tap émule `mouseenter` sans jamais émettre `mouseleave`, ce qui
+ *  laisserait la rotation bloquée en pause. */
+function goToExpertise(delta: 1 | -1) {
+  const count = EXPERTISE_OFFERS.length
+  expertiseStart.value = (expertiseStart.value + delta + count) % count
+  expertisePaused.value = false
+  startExpertiseRotation()
+}
+
+const SWIPE_THRESHOLD_PX = 45
+let swipeStartX = 0
+let swipeStartY = 0
+
+function onExpertiseTouchStart(e: TouchEvent) {
+  const touch = e.touches[0]
+  if (!touch) return
+  swipeStartX = touch.clientX
+  swipeStartY = touch.clientY
+}
+
+/** Swipe horizontal franc uniquement : un geste surtout vertical (scroll de la
+ *  page) est ignoré. */
+function onExpertiseTouchEnd(e: TouchEvent) {
+  if (!isTabletPortrait.value) return
+  const touch = e.changedTouches[0]
+  if (!touch) return
+  const dx = touch.clientX - swipeStartX
+  const dy = touch.clientY - swipeStartY
+  if (Math.abs(dx) < SWIPE_THRESHOLD_PX || Math.abs(dx) < Math.abs(dy) * 1.5) return
+  goToExpertise(dx < 0 ? 1 : -1)
+}
+
+onBeforeUnmount(stopExpertiseRotation)
+
+/* Chiffres clés : affichés en bande dans la section « force d'exécution » à
+   partir de `md`, et en bas de la carte partenaires du Hero sous `md`
+   (jamais les deux en même temps, cf. `md:hidden` / `max-md:hidden`). */
+const KEY_STATS = [
+  { value: '5', label: 'partenaires officiels' },
+  { value: '15', label: 'experts' },
+  { value: '50', label: 'clients accompagnés' },
 ]
 
 /* Contenu statique du fichier (jamais de saisie utilisateur) : **x** devient <strong>x</strong>. */
@@ -264,7 +376,7 @@ function goToSelectedJobDetail() {
       id="hero"
       ref="heroEl"
       data-theme="dark"
-      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden flex flex-col gap-8 bg-gradient-to-b from-[#000066] from-60% to-[#00001a] px-4 pt-24 pb-12 text-center sm:px-6 lg:px-8 xl:px-12"
+      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden flex flex-col gap-8 max-sm:gap-5 bg-gradient-to-b from-[#000066] from-60% to-[#00001a] px-4 pt-24 pb-12 text-center sm:px-6 lg:px-8 xl:px-12"
     >
       <div
         aria-hidden="true"
@@ -282,12 +394,12 @@ function goToSelectedJobDetail() {
           Votre <strong>expert data et intelligence artificielle à Lille</strong>
         </h1>
         <p
-          class="hero-lede mx-auto mt-6 max-w-3xl animate-fade-up text-base font-semibold leading-relaxed text-[#12D80A] motion-reduce:animate-none sm:text-xl xl:text-2xl [animation-delay:200ms]"
+          class="hero-lede mx-auto mt-6 max-sm:mt-4 max-w-3xl animate-fade-up text-base font-semibold leading-relaxed text-[#12D80A] motion-reduce:animate-none sm:text-xl xl:text-2xl [animation-delay:200ms]"
         >
           Plus qu'une <strong>ESN</strong>, nous sommes un collectif de
           <strong>consultants Data & IA</strong> de haut niveau
-          <strong>dans la métropole lilloise</strong>. Transparence totale, chiffres assumés, et une force de frappe
-          technologique pour déployer vos solutions Data & IA.
+          <strong>dans la métropole lilloise</strong>. Transparence totale, chiffres assumés, et une
+          force de frappe technologique pour déployer vos solutions Data & IA.
         </p>
       </div>
 
@@ -298,7 +410,7 @@ function goToSelectedJobDetail() {
            empilés de la colonne 3 sont `flex-1` pour se répartir cette
            hauteur à parts égales alignement garanti, pas approximatif. -->
       <div
-        class="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-4 px-4 sm:grid-cols-2 sm:gap-6 xl:gap-8 xl:grid-cols-3"
+        class="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-4 max-sm:gap-3 max-[459px]:[@media(max-height:700px)]:flex-1 max-[459px]:[@media(max-height:700px)]:content-center px-4 sm:grid-cols-2 sm:gap-6 xl:gap-8 xl:grid-cols-3"
         :class="
           isHeroVisible
             ? 'translate-x-0 opacity-100 transition-all duration-1000 ease-out'
@@ -311,20 +423,28 @@ function goToSelectedJobDetail() {
              simultané à partir de `xl`, où `v-show` perd (volontairement) la
              main au profit de la grille à 2 colonnes ci-dessous. -->
         <div
-          class="carousel-wrapper relative h-[240px] sm:h-[480px] xl:col-span-2 xl:grid xl:h-auto xl:grid-cols-2 xl:gap-8"
+          class="carousel-wrapper max-[459px]:[@media(max-height:700px)]:hidden relative h-[240px] sm:h-[480px] xl:col-span-2 xl:grid xl:h-auto xl:grid-cols-2 xl:gap-8"
         >
           <div
             v-show="activeSlide === 0"
-            class="bento-photo-card absolute inset-0 flex h-[240px] sm:h-[480px] items-center justify-center rounded-3xl border border-white/10 bg-white/10 backdrop-blur-sm p-4 xl:relative xl:inset-auto xl:!flex"
+            class="bento-photo-card absolute inset-0 flex h-[240px] sm:h-[480px] items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-white/10 backdrop-blur-sm xl:relative xl:inset-auto xl:!flex"
           >
-            <p class="text-sm text-white/50">Photo conférence / meetup</p>
+            <img
+              :src="photoHumanDay"
+              alt="Programme officiel de la 7e édition du Human Day à la Cité des Échanges, tenu en main avec un stylo Faceel-IT"
+              class="h-full w-full object-cover object-center"
+            />
           </div>
 
           <div
             v-show="activeSlide === 1"
-            class="bento-photo-card absolute inset-0 flex h-[240px] sm:h-[480px] items-center justify-center rounded-3xl border border-white/10 bg-white/10 backdrop-blur-sm p-4 xl:relative xl:inset-auto xl:!flex"
+            class="bento-photo-card absolute inset-0 flex h-[240px] sm:h-[480px] items-center justify-center overflow-hidden rounded-3xl border border-white/10 bg-white/10 backdrop-blur-sm xl:relative xl:inset-auto xl:!flex"
           >
-            <p class="text-sm text-white/50">Photo Sarah</p>
+            <img
+              :src="photoCollaborateurs"
+              alt="Deux collaborateurs de Faceel-IT au travail sur leurs ordinateurs dans les locaux de Wasquehal"
+              class="h-full w-full object-cover object-[50%_65%]"
+            />
           </div>
         </div>
 
@@ -337,7 +457,11 @@ function goToSelectedJobDetail() {
           <div
             class="lille-photo-card relative hidden flex-1 min-h-0 overflow-hidden rounded-3xl border border-white/10 bg-white/10 backdrop-blur-sm xl:block"
           >
-            <img :src="photoLille" alt="" class="absolute inset-0 h-full w-full object-cover" />
+            <img
+              :src="photoAmbient"
+              alt="Logo en bois Faceel-IT sur le mur végétal des locaux de Wasquehal"
+              class="absolute inset-0 h-full w-full object-cover object-[50%_55%]"
+            />
           </div>
 
           <!-- Carte partenaires l'accent saturé reste une touche (bordure),
@@ -390,6 +514,21 @@ function goToSelectedJobDetail() {
                 <IconPowerBi class="h-28 md:h-32 w-auto max-w-[45%] object-contain text-white" />
               </div>
             </div>
+
+            <!-- Chiffres clés compacts, mobile uniquement : sous `md`, la bande
+                 de la section « force d'exécution » est masquée (pas de doublon). -->
+            <ul
+              class="hero-stats mt-3 grid grid-cols-3 gap-2 border-t border-white/15 pt-3 text-center md:hidden"
+            >
+              <li v-for="stat in KEY_STATS" :key="stat.label">
+                <span class="block font-display text-2xl font-bold leading-none text-accent-500">{{
+                  stat.value
+                }}</span>
+                <span class="mt-1 block text-[11px] leading-tight text-white/70">{{
+                  stat.label
+                }}</span>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
@@ -430,15 +569,21 @@ function goToSelectedJobDetail() {
            continuent de s'appliquer quelle que soit la valeur de base, donc
            ce changement n'a besoin d'aucun ajustement mobile supplémentaire. -->
       <div
-        class="expertise-grid mx-auto mt-16 grid w-full max-w-[1400px] grid-cols-1 gap-6 sm:gap-8 md:mt-24 md:grid-cols-3 xl:gap-10"
+        class="expertise-grid mx-auto mt-16 flex w-full max-w-[1400px] flex-col gap-4 sm:gap-8 md:mt-24 md:grid md:touch-pan-y md:grid-cols-3 md:grid-rows-[1fr_auto_auto_auto] md:gap-y-0 xl:gap-x-10"
+        @mouseenter="expertisePaused = true"
+        @mouseleave="expertisePaused = false"
+        @focusin="expertisePaused = true"
+        @focusout="expertisePaused = false"
+        @touchstart.passive="onExpertiseTouchStart"
+        @touchend.passive="onExpertiseTouchEnd"
       >
         <article
-          v-for="(offer, index) in EXPERTISE_OFFERS"
+          v-for="(offer, index) in displayedOffers"
           :key="offer.name"
           :style="{ transitionDelay: isExpertiseVisible ? `${index * 150}ms` : '0ms' }"
           :class="[
-            'expertise-card flex items-start gap-4 rounded-3xl bg-gray-50 p-6 text-left sm:p-8 md:flex-col md:justify-between md:gap-6 md:min-h-[450px] md:p-10 xl:min-h-[500px]',
-            offer.featured && 'border-l-4 border-accent-500',
+            'expertise-card flex shrink-0 items-start gap-4 rounded-3xl bg-gray-50 p-6 text-left sm:p-8 md:row-span-4 md:grid md:grid-rows-subgrid md:gap-0 md:min-h-[450px] md:p-10 xl:min-h-[500px]',
+            offer.featured && !isTabletPortrait && 'border-l-4 border-accent-500',
             isExpertiseVisible
               ? 'translate-y-0 opacity-100 transition-all duration-700 ease-out'
               : 'translate-y-8 opacity-0 transition-none',
@@ -446,8 +591,10 @@ function goToSelectedJobDetail() {
         >
           <div
             :class="[
-              'expertise-icon flex size-11 shrink-0 items-center justify-center rounded-2xl md:size-16 xl:size-20',
-              offer.featured ? 'bg-accent-500 text-[#000066]' : 'bg-[#000066] text-white',
+              'expertise-icon flex size-11 shrink-0 items-center justify-center rounded-2xl md:mb-6 md:size-16 md:self-start xl:size-20',
+              offer.featured && !isTabletPortrait
+                ? 'bg-accent-500 text-[#000066]'
+                : 'bg-[#000066] text-white',
             ]"
             aria-hidden="true"
           >
@@ -467,7 +614,11 @@ function goToSelectedJobDetail() {
             </svg>
           </div>
 
-          <div class="min-w-0">
+          <!-- `md:contents` : à partir de `md`, les 3 lignes de texte deviennent
+               des lignes de la sous-grille de la carte (cf. `grid-rows-subgrid`),
+               alignées d'une carte à l'autre : sur-titre, titre et description
+               démarrent au même niveau quelle que soit la longueur du titre. -->
+          <div class="min-w-0 md:contents">
             <p class="text-xs font-bold uppercase tracking-widest text-accent-700">
               {{ offer.name }}
             </p>
@@ -481,6 +632,44 @@ function goToSelectedJobDetail() {
             </p>
           </div>
         </article>
+      </div>
+
+      <!-- Flèches de navigation manuelle : uniquement en mode rotatif (tablette
+           portrait). Absentes du DOM ailleurs (`v-if`), donc invisibles et
+           inertes sur les autres formats. -->
+      <div v-if="isTabletPortrait" class="mt-6 flex items-center justify-center gap-4">
+        <button
+          type="button"
+          aria-label="Expertise précédente"
+          class="inline-flex size-11 items-center justify-center rounded-full border border-[#000066]/30 bg-white text-[#000066] transition-colors duration-200 hover:bg-[#000066]/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#000066] motion-reduce:transition-none"
+          @click="goToExpertise(-1)"
+        >
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M15 6l-6 6 6 6"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+        <button
+          type="button"
+          aria-label="Expertise suivante"
+          class="inline-flex size-11 items-center justify-center rounded-full border border-[#000066]/30 bg-white text-[#000066] transition-colors duration-200 hover:bg-[#000066]/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#000066] motion-reduce:transition-none"
+          @click="goToExpertise(1)"
+        >
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M9 6l6 6-6 6"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
       </div>
     </section>
 
@@ -501,12 +690,12 @@ function goToSelectedJobDetail() {
       />
 
       <div
-        class="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-2 md:items-center md:gap-16 xl:gap-24"
+        class="execution-grid mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-2 md:items-center md:gap-16 xl:gap-24"
       >
         <img
           :src="imgFaceel04"
           alt="Équipe Faceel-IT en intervention chez un client."
-          class="min-h-[400px] w-full rounded-3xl object-cover shadow-2xl md:min-h-[600px]"
+          class="execution-photo min-h-[400px] w-full rounded-3xl object-cover shadow-2xl md:min-h-[600px]"
           :class="
             isExecutionVisible
               ? 'translate-x-0 opacity-100 transition-all duration-700 ease-out'
@@ -526,7 +715,7 @@ function goToSelectedJobDetail() {
             Au-delà du <strong>conseil data</strong>, une force d'exécution.
           </h2>
           <div
-            class="mt-3 space-y-3 text-sm leading-relaxed text-white sm:text-base md:mt-4 md:space-y-4 md:text-lg xl:text-xl"
+            class="execution-copy mt-3 space-y-3 text-sm leading-relaxed text-white sm:text-base md:mt-4 md:space-y-4 md:text-lg xl:text-xl"
             :class="
               isExecutionVisible
                 ? 'translate-x-0 opacity-100 transition-all duration-700 delay-150 ease-out'
@@ -534,17 +723,20 @@ function goToSelectedJobDetail() {
             "
           >
             <p>
-              Expertise technique de pointe, consultants certifiés sur les <strong>outils data</strong> de référence,
-              pragmatisme assumé : nous testons et choisissons le bon outil pour chaque cas d'usage.
+              Expertise technique de pointe, consultants certifiés sur les
+              <strong>outils data</strong> de référence, pragmatisme assumé : nous testons et
+              choisissons le bon outil pour chaque cas d'usage.
             </p>
             <p>
               Tout le potentiel de nos outils partenaires réside dans leur paramétrage spécifique et
-              leur <strong>intégration à vos outils existants</strong>. Au plus près de vos équipes, nos
-              <strong>ingénieurs data</strong> calibrent la solution à votre métier, vos données et votre environnement.
+              leur <strong>intégration à vos outils existants</strong>. Au plus près de vos équipes,
+              nos <strong>ingénieurs data</strong> calibrent la solution à votre métier, vos données
+              et votre environnement.
             </p>
             <p>
-              Grâce à nos <strong>partenariats officiels avec les éditeurs</strong>, vous bénéficiez en
-              continu des dernières <strong>innovations Data & IA</strong> et d'un accès premium à leurs équipes.
+              Grâce à nos <strong>partenariats officiels avec les éditeurs</strong>, vous bénéficiez
+              en continu des dernières <strong>innovations Data & IA</strong> et d'un accès premium
+              à leurs équipes.
             </p>
           </div>
         </div>
@@ -553,7 +745,7 @@ function goToSelectedJobDetail() {
       <!-- Bannière de chiffres clés `bg-white/10` (au lieu de `bg-gray-50`)
            pour suivre le fond bleu, même traitement que les cartes du Hero. -->
       <div
-        class="mx-auto mt-16 w-full max-w-[1400px] rounded-3xl bg-white/10 px-8 py-10"
+        class="execution-stats mx-auto mt-16 w-full max-md:hidden max-w-[1400px] rounded-3xl bg-white/10 px-8 py-10"
         :class="
           isExecutionVisible
             ? 'translate-y-0 opacity-100 transition-all duration-700 delay-300 ease-out'
@@ -562,11 +754,7 @@ function goToSelectedJobDetail() {
       >
         <div class="grid grid-cols-1 gap-8 sm:grid-cols-3">
           <div
-            v-for="stat in [
-              { value: '5', label: 'partenaires officiels' },
-              { value: '15', label: 'experts' },
-              { value: '50', label: 'clients accompagnés' },
-            ]"
+            v-for="stat in KEY_STATS"
             :key="stat.label"
             class="text-center"
           >
@@ -592,18 +780,21 @@ function goToSelectedJobDetail() {
       class="w-full shrink-0 snap-start snap-always min-h-dvh grid grid-cols-1 lg:grid-cols-2"
     >
       <div
-        class="flex flex-col justify-center bg-[#000066] p-8 pt-28 text-white sm:p-12 sm:pt-28 lg:p-16 lg:pt-28"
+        class="leader-col flex flex-col justify-center bg-[#000066] p-8 pt-28 text-white sm:p-12 sm:pt-28 md:max-lg:portrait:pb-24 lg:p-16 lg:pt-28"
       >
-        <h2 class="mt-3 font-display text-4xl font-black text-balance md:text-5xl">
+        <h2 class="leader-title mt-3 font-display text-4xl font-black text-balance md:text-5xl">
           Les experts Data &amp; IA
         </h2>
-        <p class="mt-4 max-w-xl text-base leading-relaxed text-gray-300">
+        <p class="leader-intro mt-4 max-w-xl text-base leading-relaxed text-gray-300">
           Nos BUs, expertes de vos besoins, vous accompagnent depuis notre ESN à Wasquehal
           (métropole lilloise, Hauts-de-France).
         </p>
 
         <!-- hauteur minimale : évite que la section saute quand le profil change -->
-        <div class="mt-12 min-h-[220px] lg:mt-16" aria-live="polite">
+        <div
+          class="leader-profile mt-12 min-h-[220px] md:max-lg:portrait:mt-8 lg:mt-16"
+          aria-live="polite"
+        >
           <Transition
             mode="out-in"
             enter-active-class="transition-opacity duration-300 motion-reduce:transition-none"
@@ -637,7 +828,7 @@ function goToSelectedJobDetail() {
         </div>
 
         <!-- points de navigation : zone cliquable de 32 px autour d'un point de 10 px -->
-        <div class="mt-6 flex gap-1">
+        <div class="leader-pager mt-6 flex gap-1">
           <button
             v-for="(member, index) in leadershipTeam"
             :key="member.name"
@@ -657,22 +848,73 @@ function goToSelectedJobDetail() {
             />
           </button>
         </div>
+
+        <!-- Mobile (< 768px) et tablette portrait (768 x 1024) : la colonne photo de
+             droite n'existe
+             pas (masquée sous `lg`), la photo du profil actif passe sous le
+             texte, même transition. `pb-24` du parent : dégage la bulle « it »
+             en bas à droite. Absente du DOM visuel ailleurs (`hidden`). -->
+        <div
+          class="leader-photo relative mt-6 hidden h-[320px] overflow-hidden rounded-xl border border-white/15 bg-primary-700 shadow-2xl shadow-black/30 max-md:mt-3 max-md:block max-md:h-36 md:max-lg:portrait:block md:max-lg:portrait:rounded-2xl"
+        >
+          <Transition
+            mode="out-in"
+            enter-active-class="transition-opacity duration-300 motion-reduce:transition-none"
+            leave-active-class="transition-opacity duration-300 motion-reduce:transition-none"
+            enter-from-class="opacity-0"
+            leave-to-class="opacity-0"
+          >
+            <img
+              :key="activeProfile.name"
+              :src="activeProfile.photo"
+              :alt="activeProfile.photoAlt"
+              class="absolute inset-0 h-full w-full object-cover"
+              :class="activeProfile.tabletClass"
+            />
+          </Transition>
+        </div>
       </div>
 
-      <!-- TODO : photo d'équipe de la BU à fournir (aucune image dans l'ancienne
-           section) ; remplacer ce bloc par une <img> object-cover h-full w-full
-           avec alt="L'équipe Data et IA de Faceel-IT". En attendant, role="img" +
-           aria-label porte le même nom accessible. -->
-      <div
-        class="hidden h-full w-full items-center justify-center bg-primary-700 text-lg font-medium text-white/60 lg:flex"
-        role="img"
-        aria-label="L'équipe Data et IA de Faceel-IT"
-      >
-        Placeholder Image
+      <!-- Photo du profil actif (même index que le texte à gauche), fondu entre
+           les deux. Colonne 50/50 conservée, mais la photo est encadrée (padding
+           + coins arrondis + filet clair) sur le même bleu que la colonne de
+           texte : collée bord à bord, l'arrière-plan de salle la rendait trop
+           chargée. `pt-28` : même départ que le texte à gauche (navbar fixe).
+           `absolute inset-0` : l'image ne pèse pas sur la hauteur de la ligne
+           de grille, c'est la colonne de texte qui la dicte ; `object-top`
+           garde les visages. Masquée sous `lg`, comme avant. -->
+      <div class="hidden h-full w-full bg-[#000066] p-12 pt-28 lg:block xl:p-16 xl:pt-28">
+        <div
+          class="relative h-full w-full overflow-hidden rounded-2xl border border-white/15 bg-primary-700 shadow-2xl shadow-black/30"
+        >
+          <Transition
+            mode="out-in"
+            enter-active-class="transition-opacity duration-300 motion-reduce:transition-none"
+            leave-active-class="transition-opacity duration-300 motion-reduce:transition-none"
+            enter-from-class="opacity-0"
+            leave-to-class="opacity-0"
+          >
+            <img
+              :key="activeProfile.name"
+              :src="activeProfile.photo"
+              :alt="activeProfile.photoAlt"
+              class="absolute inset-0 h-full w-full object-cover"
+              :class="activeProfile.photoClass"
+            />
+          </Transition>
+          <!-- Fondu vers le bleu de la section en bas du cadre : pas de coupe
+               dure sur le bas de la photo (bords de salle, public). -->
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-[#000066]/80 to-transparent"
+          />
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 5bis (Témoignage Consultant) reprise de la section
+    <!-- MASQUÉE TEMPORAIREMENT (cf. `SHOW_TEMOIGNAGE` dans le script) : placeholder
+         sans contenu réel. Réactiver en passant le drapeau à `true`.
+         SECTION 5bis (Témoignage Consultant) reprise de la section
          `#temoignage` de DigitalView.vue, mise en miroir : layout inversé
          (texte à gauche, photo à droite l'original a la photo à gauche) et
          couleurs inversées (fond blanc au lieu de bg-[#000066], textes en
@@ -684,6 +926,7 @@ function goToSelectedJobDetail() {
          `data-theme="light"`) signalé tel quel, Parlons IA n'a pas été
          touchée (hors du périmètre demandé). -->
     <section
+      v-if="SHOW_TEMOIGNAGE"
       id="temoignage"
       ref="temoignageEl"
       data-theme="light"
@@ -806,7 +1049,7 @@ function goToSelectedJobDetail() {
       />
 
       <div class="mx-auto w-full max-w-[1400px] px-6">
-        <div class="mb-4 grid grid-cols-1 gap-3 sm:mb-16 sm:gap-8 md:grid-cols-2">
+        <div class="ia-head mb-4 grid grid-cols-1 gap-3 sm:mb-16 sm:gap-8 md:grid-cols-2">
           <div
             :class="
               isParlonsIaVisible
@@ -814,7 +1057,9 @@ function goToSelectedJobDetail() {
                 : '-translate-x-8 opacity-0'
             "
           >
-            <h2 class="mt-2 font-display text-[28px] font-black text-white sm:text-4xl md:text-6xl">
+            <h2
+              class="ia-title mt-2 font-display text-[28px] font-black text-white sm:text-4xl md:text-6xl"
+            >
               Vos projets <strong>métier, accélérés</strong> par l'intelligence artificielle.
             </h2>
           </div>
@@ -826,10 +1071,10 @@ function goToSelectedJobDetail() {
                 : 'translate-x-8 opacity-0'
             "
           >
-            <p class="text-base leading-relaxed text-white sm:text-lg">
-              De l'<strong>automatisation des processus</strong> aux <strong>agents IA sur mesure</strong>,
-              l'intelligence artificielle transforme vos processus métier. Explorez ce potentiel avec
-              nos <strong>experts IA</strong>.
+            <p class="ia-lede text-base leading-relaxed text-white sm:text-lg">
+              De l'<strong>automatisation des processus</strong> aux
+              <strong>agents IA sur mesure</strong>, l'intelligence artificielle transforme vos
+              processus métier. Explorez ce potentiel avec nos <strong>experts IA</strong>.
             </p>
           </div>
         </div>
@@ -852,12 +1097,12 @@ function goToSelectedJobDetail() {
             <div
               v-for="(card, index) in IA_CARDS"
               :key="card.title"
-              class="col-start-1 row-start-1 rounded-[2rem] border-2 border-accent-500 bg-white p-5 transition-opacity duration-500 ease-in-out motion-reduce:transition-none md:p-10"
+              class="ia-card col-start-1 row-start-1 rounded-[2rem] border-2 border-accent-500 bg-white p-5 transition-opacity duration-500 ease-in-out motion-reduce:transition-none md:p-10"
               :class="index === activeIaIndex ? 'opacity-100' : 'pointer-events-none opacity-0'"
               :aria-hidden="index !== activeIaIndex"
             >
               <div
-                class="flex size-12 items-center justify-center rounded-2xl bg-accent-500 md:size-14"
+                class="ia-card-icon flex size-12 items-center justify-center rounded-2xl bg-accent-500 md:size-14"
                 aria-hidden="true"
               >
                 <svg
@@ -876,17 +1121,17 @@ function goToSelectedJobDetail() {
                 </svg>
               </div>
               <p
-                class="mt-5 font-display text-lg font-bold text-[#000066] md:mt-8 md:text-2xl"
+                class="ia-card-title mt-5 font-display text-lg font-bold text-[#000066] md:mt-8 md:text-2xl"
                 v-html="boldify(card.title)"
               />
               <p
-                class="mt-3 text-sm leading-relaxed text-gray-800 md:text-base"
+                class="ia-card-desc mt-3 text-sm leading-relaxed text-gray-800 md:text-base"
                 v-html="boldify(card.description)"
               />
             </div>
           </div>
 
-          <div class="mt-4 flex items-center justify-center gap-4 sm:mt-8">
+          <div class="ia-pager mt-4 flex items-center justify-center gap-4 sm:mt-8">
             <div class="flex gap-2" aria-hidden="true">
               <span
                 v-for="(card, index) in IA_CARDS"
@@ -914,7 +1159,7 @@ function goToSelectedJobDetail() {
           </div>
         </div>
 
-        <div class="mt-4 flex justify-center sm:mt-12">
+        <div class="ia-cta mt-4 flex justify-center sm:mt-12">
           <RouterLink
             to="/contact-entreprise"
             class="rounded-full bg-[#12D80A] px-8 py-4 font-bold text-white transition-colors hover:bg-accent-400"
@@ -938,15 +1183,15 @@ function goToSelectedJobDetail() {
             : 'translate-y-8 opacity-0'
         "
       >
-        <p class="text-sm font-bold uppercase tracking-widest text-accent-500">
+        <p class="jobs-eyebrow text-sm font-bold uppercase tracking-widest text-accent-500">
           REJOIGNEZ LA BU DATA & IA
         </p>
         <h2
-          class="mt-2 mb-3 font-display text-3xl font-black text-[#000066] sm:mb-6 md:text-6xl xl:text-7xl"
+          class="jobs-title mt-2 mb-3 font-display text-3xl font-black text-[#000066] sm:mb-6 md:text-6xl xl:text-7xl"
         >
           Façonnez l'avenir de l'intelligence artificielle
         </h2>
-        <p class="mx-auto mt-2 max-w-2xl text-lg text-gray-600 sm:mt-4 md:text-xl">
+        <p class="jobs-intro mx-auto mt-2 max-w-2xl text-lg text-gray-600 sm:mt-4 md:text-xl">
           Envie de concevoir des modèles innovants et de valoriser la donnée au cœur de nos projets
           ? Découvrez nos opportunités.
         </p>
@@ -954,12 +1199,12 @@ function goToSelectedJobDetail() {
 
       <div
         v-if="dataJobs.length > 0"
-        class="mx-auto mt-4 flex w-full max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto pb-4 hide-scrollbar sm:mt-10 lg:grid lg:grid-cols-3 lg:gap-12 lg:overflow-visible lg:pb-0"
+        class="jobs-list mx-auto mt-4 flex w-full max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto pb-4 hide-scrollbar sm:mt-10 lg:grid lg:grid-cols-3 lg:gap-12 lg:overflow-visible lg:pb-0"
       >
         <div
           v-for="(job, index) in dataJobs"
           :key="index"
-          class="relative flex w-[85vw] min-h-[260px] shrink-0 cursor-pointer snap-center flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none lg:w-auto lg:min-h-[400px] lg:p-12 lg:shadow-2xl"
+          class="jobs-card relative flex w-[85vw] min-h-[260px] shrink-0 cursor-pointer snap-center flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none lg:w-auto lg:min-h-[400px] lg:p-12 lg:shadow-2xl"
           :style="{ transitionDelay: isJobsVisible ? `${index * 150}ms` : '0ms' }"
           :class="
             isJobsVisible
@@ -971,7 +1216,7 @@ function goToSelectedJobDetail() {
           <div>
             <router-link
               :to="{ name: 'offre-detail', params: { id: job.id } }"
-              class="block text-2xl font-bold text-[#000066] transition-colors hover:text-accent-500 md:text-3xl"
+              class="jobs-card-title block text-2xl font-bold text-[#000066] transition-colors hover:text-accent-500 md:text-3xl"
               @click.stop
             >
               {{ job.title }}
@@ -979,12 +1224,12 @@ function goToSelectedJobDetail() {
             <p class="mt-2 text-sm text-gray-700">{{ job.contract }} - {{ job.location }}</p>
           </div>
 
-          <p class="my-4 line-clamp-2 text-sm leading-relaxed text-gray-600 md:my-6">
+          <p class="jobs-card-desc my-4 line-clamp-2 text-sm leading-relaxed text-gray-600 md:my-6">
             {{ job.shortDescription }}
           </p>
 
           <!-- badges stack tech, limite a 3 stacks -->
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div class="jobs-tags mt-8 flex flex-wrap gap-3">
             <span
               v-for="(stack, stackIndex) in job.stacks.slice(0, 3)"
               :key="stackIndex"
@@ -1018,7 +1263,7 @@ function goToSelectedJobDetail() {
         spontanée !
       </p>
 
-      <div class="mt-4 flex w-full justify-center sm:mt-12">
+      <div class="jobs-cta mt-4 flex w-full justify-center sm:mt-12">
         <button
           type="button"
           class="inline-flex items-center gap-2 rounded-full bg-[#12D80A] px-10 py-4 text-lg font-bold text-[#000066] shadow-[0_10px_30px_rgba(18,216,10,0.3)] transition-transform hover:scale-105 md:text-xl"
@@ -1288,6 +1533,52 @@ function goToSelectedJobDetail() {
   }
 }
 
+/* Tablette paysage / petit laptop (ex. 1024 x 768) : 2 colonnes, photo à
+   gauche, carte partenaires à droite.
+   Cause du déséquilibre : la grille n'avait aucune hauteur définie (hauteur
+   = contenu). La ligne prenait donc la hauteur NATURELLE de la photo (image
+   portrait, bien plus haute que la carte), débordait sous `#hero`
+   (`overflow: hidden`, `h-dvh`) et passait sous le bouton flottant en bas à
+   droite ; le `padding-bottom` de la section n'y pouvait rien, le contenu
+   dépassant déjà de la section. Comme au palier mobile plus bas, la grille
+   prend ici EXACTEMENT l'espace restant sous l'en-tête (`flex: 1` dans
+   `#hero`, déjà en colonne) et sa ligne unique se le voit attribuer en
+   entier (`minmax(0, 1fr)`) : les deux colonnes s'étirent à cette hauteur,
+   la photo est rognée par `object-cover` au lieu de pousser la ligne.
+   `.col3-stack` hérite en outre du `padding: 1.5rem` de `.bento-photo-card`
+   (inset de la carte, bordure verte tronquée) : neutralisé, comme celui des
+   cartes photo, sinon l'image apparaîtrait encadrée. Le `padding-bottom`
+   de `#hero` réserve la zone du bouton flottant. */
+@media (min-width: 768px) and (max-width: 1279px) and (max-height: 800px) {
+  #hero {
+    padding-bottom: 5.5rem !important;
+  }
+
+  #hero .mx-auto.grid {
+    flex: 1 1 0;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  #hero .carousel-wrapper .bento-photo-card {
+    padding: 0 !important;
+  }
+
+  #hero .col3-stack {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  #hero .partners-card {
+    flex: 1 1 auto;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
+
 /* Mobile / écrans étroits en hauteur réduite : en dessous de `md` (768px),
    `.carousel-wrapper` et `.col3-stack` ne sont plus côte à côte dans la même
    ligne de grille (1 colonne sous `sm`, 2 colonnes entre `sm` et `md`), donc
@@ -1455,6 +1746,44 @@ function goToSelectedJobDetail() {
   }
 }
 
+/* Mobile court (375 x 667) : la carte photo est masquée (cf. template), la
+   carte partenaires reste seule. On resserre les 2 rangées de logos et on
+   homogénise leur poids visuel (Power BI, dont le viewBox est très marge,
+   reste plus haut que les autres pour paraître de même taille). Placé après
+   les paliers 581-820px pour gagner à spécificité égale ; ne couvre pas
+   <= 630px, où l'alternance par paires reste active. */
+@media (max-width: 459px) and (min-height: 631px) and (max-height: 700px) {
+  #hero .partners-card {
+    padding: 1rem !important;
+  }
+
+  #hero .partners-card p.font-display {
+    margin-bottom: 0.25rem !important;
+  }
+
+  #hero .partners-logo-carousel {
+    margin-top: 0.5rem !important;
+    display: grid !important;
+    row-gap: 0.75rem;
+  }
+
+  #hero .partner-pair {
+    gap: 1rem !important;
+  }
+
+  #hero .partner-pair:first-child svg {
+    height: 2.75rem !important;
+  }
+
+  #hero .partner-pair:last-child svg {
+    height: 3rem !important;
+  }
+
+  #hero .partner-pair:last-child svg:last-child {
+    height: 4.5rem !important;
+  }
+}
+
 /* Dernier palier, pour les hauteurs mobiles extrêmes (ex. 568px) : les
    168-210px de plancher des paliers précédents restent trop grands une
    fois cumulés avec le padding et la typographie de base. */
@@ -1606,12 +1935,715 @@ function goToSelectedJobDetail() {
   }
 }
 
+/* Tablette portrait (768 x 1024), section « force d'exécution » : la bande
+   de chiffres clés sortait de l'écran (py-32 + photo min-h 600px + colonne de
+   texte étroite de 328px, donc très haute + marge de 4rem). On resserre le
+   bloc supérieur (photo, titre, texte, écart de colonnes) et la bande, et on
+   garde `padding-bottom` pour la bulle « it » (64px + 32px de marge). */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  #execution {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+
+  #execution .execution-grid {
+    gap: 2rem !important;
+  }
+
+  #execution .execution-photo {
+    min-height: 450px !important;
+  }
+
+  #execution h2 {
+    font-size: 1.875rem !important;
+    line-height: 1.15 !important;
+  }
+
+  #execution .execution-copy {
+    margin-top: 0.75rem !important;
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #execution .execution-copy > * + * {
+    margin-top: 0.75rem !important;
+  }
+
+  #execution .execution-stats {
+    margin-top: 2rem !important;
+    padding-block: 1.5rem !important;
+  }
+}
+
+/* Mobile (< 768px), section « force d'exécution » : base `py-20`, photo
+   `min-h-[400px]`, `gap-10`, textes `text-sm`, bande de chiffres `py-10` +
+   `gap-8` empilés. Tout est resserré pour que le bloc tienne dans l'écran
+   (~880px estimés à 428 x 926). La photo garde `object-cover` avec le haut
+   de l'image (visages) cadré. `min-height: 0` : annule le plancher Tailwind
+   sans quoi la hauteur fixée serait ignorée. La section reste `min-h-dvh` :
+   sur un mobile très court (375 x 667), elle grandit plutôt que de couper. */
+@media (max-width: 767px) {
+  #execution {
+    padding-top: 5.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+
+  #execution .execution-grid {
+    gap: 1.25rem !important;
+  }
+
+  #execution .execution-photo {
+    height: 10rem !important;
+    min-height: 0 !important;
+    object-position: top;
+  }
+
+  #execution h2 {
+    font-size: 1.5rem !important;
+    line-height: 1.15 !important;
+  }
+
+  #execution .execution-copy {
+    margin-top: 0.5rem !important;
+    font-size: 0.875rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #execution .execution-copy > * + * {
+    margin-top: 0.5rem !important;
+  }
+
+  #execution .execution-stats {
+    margin-top: 1.25rem !important;
+    padding: 1rem !important;
+  }
+
+  #execution .execution-stats > div {
+    gap: 0.75rem !important;
+  }
+
+  #execution .execution-stats p:first-child {
+    font-size: 1.875rem !important;
+    line-height: 1.1 !important;
+  }
+}
+
+/* Laptop (ex. 1366 x 768), section « force d'exécution » : sans règle
+   dédiée, `py-32`, la photo de 600px, le titre `xl:text-6xl` et les
+   paragraphes `xl:text-xl` (colonne de ~590px) donnaient ~1000px de contenu
+   pour 768px d'écran : titre rogné sous le header fixe, bande de chiffres
+   repoussée contre le bord bas, sous la bulle « it ». Le `padding-top` de 6rem
+   dégage la navbar (80px) ; le `padding-bottom` de 6rem réserve la bulle (64px
+   + 32px de marge). Plafonné à 820px de haut : 1920 x 1080 garde ses gabarits.
+   Dès 1024px de large (1024 x 768 inclus) ; la tablette portrait 768 x 1024
+   (< 1024px de large) garde sa propre règle. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  #execution {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+
+  #execution .execution-grid {
+    gap: 3rem !important;
+  }
+
+  #execution .execution-photo {
+    height: 23rem !important;
+    min-height: 0 !important;
+    object-position: top;
+  }
+
+  #execution h2 {
+    font-size: 2.25rem !important;
+    line-height: 1.15 !important;
+  }
+
+  #execution .execution-copy {
+    margin-top: 0.75rem !important;
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #execution .execution-copy > * + * {
+    margin-top: 0.75rem !important;
+  }
+
+  #execution .execution-stats {
+    margin-top: 1.5rem !important;
+    padding-block: 1.25rem !important;
+  }
+}
+
+/* Tablette portrait (768 x 1024), section « Parlons IA » : le titre en
+   `md:text-6xl` dans une demi-colonne de ~340px passait sur 7 lignes et
+   repoussait le bouton CTA sous le bord de l'écran. Titre à 2.25rem, colonne
+   de titre un peu plus large que celle du paragraphe, marges verticales
+   resserrées ; `padding-bottom` de 6rem : réserve la bulle « it » (64px +
+   32px de marge). La hauteur des cartes reste pilotée par la plus haute
+   (grille empilée), donc pas de saut au changement de carte. */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  #parlons-ia {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+
+  #parlons-ia .ia-head {
+    grid-template-columns: 1.25fr 1fr !important;
+    margin-bottom: 1.5rem !important;
+    gap: 1.5rem !important;
+  }
+
+  #parlons-ia .ia-title {
+    font-size: 2.25rem !important;
+    line-height: 1.15 !important;
+  }
+
+  #parlons-ia .ia-pager {
+    margin-top: 1.5rem !important;
+  }
+
+  #parlons-ia .ia-cta {
+    margin-top: 2rem !important;
+  }
+}
+
+/* Petit mobile court (375 x 667), section « Parlons IA » : titre 28px sur
+   ~4 lignes + paragraphe + carte `p-5` + pagination + CTA dépassaient 667px
+   (~880px estimés) : le haut du titre passait sous le header fixe (64px) et le
+   CTA sortait de l'écran. `padding-top: 5rem` dégage la navbar ; le reste est
+   resserré (titre, paragraphe, carte, pagination, bouton). Plafonné à 700px
+   de haut : 428 x 926 garde ses gabarits. */
+@media (max-width: 459px) and (max-height: 700px) {
+  #parlons-ia {
+    padding-top: 5rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  #parlons-ia .ia-head {
+    margin-bottom: 0.75rem !important;
+    gap: 0.5rem !important;
+  }
+
+  #parlons-ia .ia-title {
+    margin-top: 0 !important;
+    font-size: 1.5rem !important;
+    line-height: 1.15 !important;
+  }
+
+  #parlons-ia .ia-lede {
+    font-size: 0.8125rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #parlons-ia .ia-card {
+    padding: 1rem !important;
+  }
+
+  #parlons-ia .ia-card-icon {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
+
+  #parlons-ia .ia-card-title {
+    margin-top: 0.75rem !important;
+    font-size: 1rem !important;
+    line-height: 1.25 !important;
+  }
+
+  #parlons-ia .ia-card-desc {
+    margin-top: 0.5rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #parlons-ia .ia-pager {
+    margin-top: 0.75rem !important;
+  }
+
+  #parlons-ia .ia-pager button {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
+
+  #parlons-ia .ia-cta {
+    margin-top: 0.75rem !important;
+  }
+
+  #parlons-ia .ia-cta a {
+    padding: 0.75rem 1.5rem !important;
+    font-size: 0.875rem !important;
+  }
+}
+
+/* Mobile court (375 x 667), section « Les experts Data & IA » : avec la photo
+   du profil actif sous les points de navigation (cf. template, `max-md:block`),
+   le contenu (~830px estimés) dépassait l'écran. Resserrage du haut de section,
+   du titre, de l'intro, du bloc profil (plancher de 220px retiré, la citation
+   fixe sa hauteur) et des marges, pour tenir en ~640px. Au-delà de 700px de
+   haut (ex. 428 x 926), la place suffit : aucun changement. */
+@media (max-width: 767px) and (max-height: 700px) {
+  #leadership .leader-col {
+    padding-top: 5rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  #leadership .leader-title {
+    margin-top: 0 !important;
+    font-size: 1.875rem !important;
+    line-height: 1.1 !important;
+  }
+
+  #leadership .leader-intro {
+    margin-top: 0.5rem !important;
+    font-size: 0.875rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #leadership .leader-profile {
+    margin-top: 1.5rem !important;
+    min-height: 0 !important;
+  }
+
+  #leadership .leader-pager {
+    margin-top: 0.25rem !important;
+  }
+}
+
+/* Mobile court (375 x 667), section « Façonnez l'avenir » : le titre (3xl) et
+   l'intro (lg) sur plusieurs lignes, la carte `min-h-[260px]` (description
+   tronquée à 2 lignes avec « ... ») et le CTA dépassaient 667px (~760px
+   estimés) : haut du titre sous le header fixe (64px), bouton rogné en bas.
+   `padding-top: 5rem` dégage la navbar ; le reste est resserré et la
+   description s'affiche en entier (`line-clamp` neutralisé) à une taille
+   réduite, pour ne plus paraître cassée. Le bouton « it » flottant n'existe
+   pas sous `md` (masqué dans `App.vue`) : aucun conflit. Plafonné à 700px de
+   haut : 428 x 926 garde ses gabarits. */
+@media (max-width: 459px) and (max-height: 700px) {
+  #offres {
+    padding-top: 5rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  #offres .jobs-title {
+    margin-bottom: 0.5rem !important;
+    font-size: 1.5rem !important;
+    line-height: 1.15 !important;
+  }
+
+  #offres .jobs-intro {
+    margin-top: 0.5rem !important;
+    font-size: 0.875rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #offres .jobs-list {
+    margin-top: 0.75rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  #offres .jobs-card {
+    min-height: 0 !important;
+    padding: 1rem !important;
+  }
+
+  #offres .jobs-card-title {
+    font-size: 1.25rem !important;
+    line-height: 1.25 !important;
+  }
+
+  #offres .jobs-card-desc {
+    display: block !important;
+    margin-block: 0.5rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1.4 !important;
+    -webkit-line-clamp: unset !important;
+    overflow: visible !important;
+  }
+
+  #offres .jobs-tags {
+    margin-top: 0.5rem !important;
+    gap: 0.5rem !important;
+  }
+
+  #offres .jobs-tags span {
+    padding: 0.25rem 0.75rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  #offres .jobs-cta {
+    margin-top: 0.75rem !important;
+  }
+
+  #offres .jobs-cta button {
+    padding: 0.75rem 2rem !important;
+    font-size: 1rem !important;
+  }
+}
+
+/* Laptop (ex. 1366 x 768), section « Parlons IA » : titre `md:text-6xl` sur
+   ~4 lignes, `sm:mb-16`, carte `md:p-10`, `sm:mt-8` / `sm:mt-12` autour de la
+   pagination et du CTA, `pt-28` / `pb-20` : ~940px estimés pour 768px. Le haut
+   du titre passait sous le header fixe (80px) et le CTA sous le bord bas.
+   `padding-top: 6rem` dégage la navbar ; `padding-bottom: 6rem` réserve la
+   bulle « it » (64px + 32px de marge). Plafonné à 820px de haut : 1920 x 1080
+   garde ses gabarits ; largeur >= 1280px : 1024 x 768 et la tablette
+   portrait gardent leurs propres règles. */
+@media (min-width: 1280px) and (max-height: 820px) {
+  #parlons-ia {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+
+  #parlons-ia .ia-head {
+    margin-bottom: 1.5rem !important;
+    gap: 1.5rem !important;
+  }
+
+  #parlons-ia .ia-title {
+    margin-top: 0 !important;
+    font-size: 2.75rem !important;
+    line-height: 1.1 !important;
+  }
+
+  #parlons-ia .ia-card {
+    padding: 1.5rem !important;
+  }
+
+  #parlons-ia .ia-card-icon {
+    width: 3rem !important;
+    height: 3rem !important;
+  }
+
+  #parlons-ia .ia-card-title {
+    margin-top: 1rem !important;
+    font-size: 1.375rem !important;
+  }
+
+  #parlons-ia .ia-card-desc {
+    margin-top: 0.5rem !important;
+  }
+
+  #parlons-ia .ia-pager {
+    margin-top: 1rem !important;
+  }
+
+  #parlons-ia .ia-cta {
+    margin-top: 1.5rem !important;
+  }
+}
+
+/* Tablette paysage (1024 x 768), section « Parlons IA » : colonnes de ~470px,
+   donc titre `md:text-6xl` sur ~5 lignes, plus carte `md:p-10` et marges
+   `sm:mt-8` / `sm:mt-12` : le haut du titre passait sous le header fixe (80px)
+   et le CTA sous le bord bas. `padding-top: 6rem` dégage la navbar ;
+   `padding-bottom: 6rem` réserve la bulle « it » (64px + 32px de marge).
+   Titre et intro un cran plus petits qu'à 1366 (colonnes plus étroites), le
+   reste comme le palier laptop. 1366 x 768 (>= 1280px) et 768 x 1024
+   (< 1024px de large) gardent leurs propres règles. */
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 820px) {
+  #parlons-ia {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+
+  #parlons-ia .ia-head {
+    margin-bottom: 1.5rem !important;
+    gap: 1.5rem !important;
+  }
+
+  #parlons-ia .ia-title {
+    margin-top: 0 !important;
+    font-size: 2.25rem !important;
+    line-height: 1.15 !important;
+  }
+
+  #parlons-ia .ia-lede {
+    font-size: 1rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #parlons-ia .ia-card {
+    padding: 1.5rem !important;
+  }
+
+  #parlons-ia .ia-card-icon {
+    width: 3rem !important;
+    height: 3rem !important;
+  }
+
+  #parlons-ia .ia-card-title {
+    margin-top: 1rem !important;
+    font-size: 1.375rem !important;
+  }
+
+  #parlons-ia .ia-card-desc {
+    margin-top: 0.5rem !important;
+  }
+
+  #parlons-ia .ia-pager {
+    margin-top: 1rem !important;
+  }
+
+  #parlons-ia .ia-cta {
+    margin-top: 1.5rem !important;
+  }
+}
+
+/* Laptop (ex. 1366 x 768), section « Façonnez l'avenir » : `md:py-32` (256px de
+   padding), titre `xl:text-7xl`, cartes `lg:min-h-[400px]` + `lg:p-12`, marges
+   `sm:mt-10` / `sm:mt-12` : ~1075px estimés pour 768px. Le haut du titre
+   passait sous le header fixe (80px) et le CTA sous le bord bas.
+   `padding-top: 6rem` dégage la navbar ; `padding-bottom: 6rem` réserve la
+   bulle « it » (64px + 32px de marge). Plafonné à 820px de haut : 1920 x 1080
+   garde ses gabarits. Appliqué dès 1024px de large (1024 x 768 inclus, avec
+   le complément ci-dessous) ; la tablette portrait (< 1024px) garde sa
+   propre règle. */
+@media (min-width: 1024px) and (max-height: 820px) {
+  #offres {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+
+  #offres .jobs-title {
+    margin-bottom: 0.75rem !important;
+    font-size: 2.75rem !important;
+    line-height: 1.1 !important;
+  }
+
+  #offres .jobs-intro {
+    margin-top: 0.5rem !important;
+    font-size: 1.0625rem !important;
+    line-height: 1.4 !important;
+  }
+
+  #offres .jobs-list {
+    margin-top: 1.5rem !important;
+  }
+
+  #offres .jobs-card {
+    min-height: 0 !important;
+    padding: 1.5rem !important;
+  }
+
+  #offres .jobs-card-title {
+    font-size: 1.5rem !important;
+    line-height: 1.25 !important;
+  }
+
+  #offres .jobs-card-desc {
+    margin-block: 0.75rem !important;
+  }
+
+  #offres .jobs-tags {
+    margin-top: 0.75rem !important;
+  }
+
+  #offres .jobs-cta {
+    margin-top: 1.5rem !important;
+  }
+
+  #offres .jobs-cta button {
+    padding-block: 0.75rem !important;
+  }
+}
+
+/* 1024 x 768 (< 1280px de large), section « Façonnez l'avenir » : en plus du
+   palier laptop ci-dessus, les 3 colonnes ne font que ~260px (padding de
+   page `lg:px-24`, `lg:gap-12`) : les titres de cartes, les tags et les
+   descriptions passent sur plus de lignes qu'à 1366px. Titre et surtitre un
+   cran plus petits, écart entre cartes et padding réduits pour que les 3
+   cartes et le CTA tiennent au-dessus du bord bas. */
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 820px) {
+  #offres {
+    padding-left: 3rem !important;
+    padding-right: 3rem !important;
+  }
+
+  #offres .jobs-eyebrow {
+    font-size: 0.75rem !important;
+  }
+
+  #offres .jobs-title {
+    margin-bottom: 0.5rem !important;
+    font-size: 2.25rem !important;
+    line-height: 1.15 !important;
+  }
+
+  #offres .jobs-intro {
+    margin-top: 0.25rem !important;
+    font-size: 1rem !important;
+  }
+
+  #offres .jobs-list {
+    gap: 1.5rem !important;
+    margin-top: 1rem !important;
+  }
+
+  #offres .jobs-card {
+    padding: 1.25rem !important;
+  }
+
+  #offres .jobs-card-title {
+    font-size: 1.25rem !important;
+  }
+
+  #offres .jobs-card-desc {
+    margin-block: 0.5rem !important;
+    font-size: 0.8125rem !important;
+  }
+
+  #offres .jobs-tags {
+    margin-top: 0.5rem !important;
+    gap: 0.375rem !important;
+  }
+
+  #offres .jobs-tags span {
+    padding: 0.25rem 0.75rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  #offres .jobs-cta {
+    margin-top: 1rem !important;
+  }
+}
+
+/* Grand écran (ex. 1920 x 1080) : `py-32` (256px) + photo `min-h-[600px]` +
+   `mt-16` + bande de chiffres (~150px) dépassaient `100dvh` (la fenêtre d'un
+   écran 1080p n'offre que ~950px de viewport) : la section devenait plus haute
+   que l'écran et, avec `snap-mandatory`, laissait un cran de scroll
+   intermédiaire avant d'aimanter la section suivante. Les paddings sont
+   ramenés au minimum utile (navbar 80px en haut, bulle « it » en bas) et la
+   photo (hauteur max d'origine, 600px) s'ajuste à l'espace restant :
+   `100dvh - 26rem` = 2 x 6rem de padding + bande de chiffres + marges. À 1080px
+   de viewport, la photo reprend ses 600px ; à 950px, elle descend à ~534px. */
+@media (min-width: 1280px) and (min-height: 821px) {
+  #execution {
+    padding-top: 6rem !important;
+    padding-bottom: 6rem !important;
+  }
+
+  #execution .execution-photo {
+    height: min(600px, calc(100dvh - 26rem)) !important;
+    min-height: 0 !important;
+    object-position: top;
+  }
+
+  #execution .execution-stats {
+    margin-top: 2rem !important;
+  }
+}
+
+/* 1024 x 768 (< 1280px de large) : colonnes plus étroites (~456px) donc texte
+   plus haut qu'à 1366px ; titre et paragraphes un cran plus petits, photo un
+   peu plus basse, pour tenir sous 768px sans toucher à la bulle « it ». */
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 820px) {
+  #execution {
+    padding-top: 5.5rem !important;
+  }
+
+  #execution .execution-grid {
+    gap: 2rem !important;
+  }
+
+  #execution .execution-photo {
+    height: 21rem !important;
+  }
+
+  #execution h2 {
+    font-size: 2rem !important;
+  }
+
+  #execution .execution-copy {
+    font-size: 0.9375rem !important;
+    line-height: 1.35 !important;
+  }
+}
+
+/* Mobile (< 768px) : place du header fixe pour que le titre ne soit jamais
+   rogné. Déclaré après les paliers de hauteur ci-dessus pour les surcharger
+   à spécificité égale (`!important` des deux côtés). À ces hauteurs, les 3
+   cartes empilées tiennent dans `h-dvh` sans zone défilante (cf. mesures dans
+   les paliers : ~330px de contenu pour 667px d'écran). */
+@media (max-width: 767px) {
+  #expertise-offre {
+    padding-top: 5.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+}
+
+/* Mobile grand (ex. 428 x 926) : au-dessus de 900px de haut, aucun palier
+   ci-dessus ne s'applique et les gabarits de base (grille `mt-16`, `p-6`,
+   `gap-6`, icône 44px) faisaient déborder la 3e carte (~40px). Mêmes leviers
+   que les paliers compacts, en plus doux : marge sous le titre, écart entre
+   cartes, padding vertical, icône. Au-delà de 1000px de haut, la place
+   suffit et les gabarits de base restent. */
+@media (max-width: 767px) and (min-height: 901px) and (max-height: 1000px) {
+  #expertise-offre .expertise-grid {
+    margin-top: 2.5rem !important;
+    gap: 1rem !important;
+  }
+
+  #expertise-offre .expertise-card {
+    padding: 1.25rem !important;
+  }
+
+  #expertise-offre .expertise-icon {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
+
+  #expertise-offre .expertise-headline,
+  #expertise-offre .expertise-desc {
+    line-height: 1.375 !important;
+  }
+}
+
 /* Hauteurs égales des cartes empilées (alignées sur la plus haute) pas
    en dessous de 601px de haut : à 568px, ce gain d'une vingtaine de pixels
    suffisait à faire déborder la section (mesuré). */
 @media (max-width: 767px) and (min-height: 601px) {
   #expertise-offre .expertise-grid {
     grid-auto-rows: 1fr;
+  }
+}
+
+/* Tablette portrait (768 x 1024) : 2 cartes côte à côte, en rotation (cf.
+   `displayedOffers` dans le script). Le fondu ne joue que sur la carte
+   nouvellement montée, et jamais sous `prefers-reduced-motion`. */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
+  /* Hauteur STRICTEMENT constante pendant la rotation. Les lignes de la
+     sous-grille (cf. `grid-rows-subgrid`) ne se calculent que sur les 2 cartes
+     affichées : la paire « Centre de formation + Assistance tech » (sans la
+     carte la plus dense, « Centre de service » : titre 4 lignes, description
+     5 lignes) était donc plus basse que les deux autres, et les flèches en
+     dessous sautaient avec elle. La grille a désormais une hauteur FIXE,
+     calibrée sur le pire cas (~455px de contenu + padding, 500px de marge
+     confortable) ; les planchers de lignes couvrent ce même pire cas, la
+     1re ligne (icône, `1fr`) absorbe le reste. */
+  #expertise-offre .expertise-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: 1fr minmax(1.25rem, auto) minmax(8.5rem, auto) minmax(7.5rem, auto) !important;
+    height: 500px;
+    align-items: stretch;
+  }
+
+  #expertise-offre .expertise-card {
+    min-height: 0 !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) and (prefers-reduced-motion: no-preference) {
+  #expertise-offre .expertise-card {
+    animation: expertise-swap 600ms ease-out;
+  }
+}
+
+@keyframes expertise-swap {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 

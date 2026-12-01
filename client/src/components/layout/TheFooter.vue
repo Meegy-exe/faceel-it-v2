@@ -48,13 +48,13 @@ const isStaticFooter = computed(() => props.disableAnimation || route.meta.stati
  */
 const blueSectionClass = computed(() =>
   props.fullPageScroll
-    ? 'relative isolate h-dvh shrink-0 w-full snap-start snap-always md:flex md:flex-1 md:flex-col md:justify-center md:snap-align-none md:pt-16 lg:pt-20 overflow-hidden flex flex-col justify-center [@media(max-height:568px)]:justify-end bg-[#000066] text-white'
+    ? 'relative isolate h-dvh max-sm:[@media(max-height:700px)]:h-auto max-sm:[@media(max-height:700px)]:min-h-dvh shrink-0 w-full snap-start snap-always md:flex md:flex-1 md:flex-col md:justify-center md:snap-align-none md:pt-16 lg:pt-20 overflow-hidden max-sm:[@media(max-height:700px)]:overflow-visible flex flex-col justify-center [@media(max-height:568px)]:justify-end bg-[#000066] text-white'
     : 'relative isolate w-full flex-1 flex flex-col justify-center overflow-hidden bg-[#000066] text-white',
 )
 
 const whiteSectionClass = computed(() =>
   props.fullPageScroll
-    ? 'h-dvh shrink-0 w-full snap-start snap-always md:flex md:flex-none md:h-auto md:flex-col md:justify-center md:snap-align-none overflow-hidden flex flex-col justify-center bg-white text-gray-800'
+    ? 'h-dvh max-sm:[@media(max-height:700px)]:h-auto max-sm:[@media(max-height:700px)]:min-h-dvh shrink-0 w-full snap-start snap-always md:flex md:flex-none md:h-auto md:flex-col md:justify-center md:snap-align-none overflow-hidden max-sm:[@media(max-height:700px)]:overflow-visible flex flex-col justify-center bg-white text-gray-800'
     : 'w-full bg-white text-gray-800',
 )
 
@@ -72,7 +72,7 @@ const whiteReveal = useScrollReveal(whiteEl)
     <section data-theme="dark" :class="blueSectionClass">
       <div
         ref="blueEl"
-        class="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 [@media(max-height:568px)]:pt-20 [@media(max-height:568px)]:pb-2 transition-all duration-700 ease-out motion-reduce:transition-none sm:px-6 lg:px-8 lg:py-6 xl:px-12"
+        class="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 max-sm:[@media(max-height:700px)]:pt-16 max-sm:[@media(max-height:700px)]:pb-6 [@media(max-height:568px)]:pt-20 [@media(max-height:568px)]:pb-2 transition-all duration-700 ease-out motion-reduce:transition-none sm:px-6 lg:px-8 lg:py-6 xl:px-12"
         :class="[
           isStaticFooter ? '' : scrollRevealClass(blueReveal, 'up', { durationClass: 'duration-1000' }),
           // pas d'anim mobile footer
@@ -301,7 +301,7 @@ const whiteReveal = useScrollReveal(whiteEl)
         <div
           class="grid grid-cols-2 gap-x-4 gap-y-8 [@media(max-width:1023px)_and_(max-height:610px)]:gap-y-4 md:grid-cols-3 lg:flex lg:items-start lg:gap-x-10"
         >
-          <nav aria-label="Nos BUs" class="lg:flex-1">
+          <nav aria-label="Nos BUs" class="min-w-0 lg:flex-1">
             <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">NOS BUs</p>
             <ul class="mt-5 space-y-3 text-sm">
               <li>
@@ -331,7 +331,7 @@ const whiteReveal = useScrollReveal(whiteEl)
             </ul>
           </nav>
 
-          <nav aria-label="Notre agence" class="lg:flex-1">
+          <nav aria-label="Notre agence" class="min-w-0 lg:flex-1">
             <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">
               NOTRE AGENCE
             </p>
@@ -355,7 +355,7 @@ const whiteReveal = useScrollReveal(whiteEl)
             </ul>
           </nav>
 
-          <nav aria-label="Informations légales" class="col-span-2 md:col-span-1 lg:flex-1">
+          <nav aria-label="Informations légales" class="col-span-2 min-w-0 md:col-span-1 lg:flex-1">
             <p class="text-xs font-semibold uppercase tracking-widest text-gray-500">
               Informations légales
             </p>
@@ -426,7 +426,7 @@ const whiteReveal = useScrollReveal(whiteEl)
         </div>
 
         <div
-          class="mt-12 lg:mt-8 [@media(max-width:1023px)_and_(max-height:610px)]:mt-4 border-t border-gray-200 pt-10 lg:pt-6 [@media(max-width:1023px)_and_(max-height:610px)]:pt-4"
+          class="mt-12 max-sm:[@media(max-height:700px)]:mt-6 lg:mt-8 [@media(max-width:1023px)_and_(max-height:610px)]:mt-4 border-t border-gray-200 pt-10 max-sm:[@media(max-height:700px)]:pt-4 lg:pt-6 [@media(max-width:1023px)_and_(max-height:610px)]:pt-4"
         >
           <div
             class="hidden flex-col items-center gap-6 sm:w-full sm:flex-row sm:justify-between lg:flex"
@@ -548,7 +548,7 @@ const whiteReveal = useScrollReveal(whiteEl)
           </div>
 
           <p
-            class="mt-8 lg:mt-4 [@media(max-width:1023px)_and_(max-height:610px)]:mt-4 text-center text-sm text-gray-400"
+            class="mt-8 lg:mt-4 [@media(max-width:1023px)_and_(max-height:610px)]:mt-4 text-center text-sm text-gray-600"
           >
             Faceel-IT - ESN, Wasquehal, Hauts-de-France.
           </p>

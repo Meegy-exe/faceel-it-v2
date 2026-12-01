@@ -3,8 +3,11 @@ import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
 import type { RouteLocationRaw } from 'vue-router'
 // TODO: remplacer par la photo de l'équipe Product (assets/images/photos/bus/product/ est vide)
-import imgHero from '@/assets/images/photos/f-it-02.webp'
+import imgHero from '@/assets/images/photos/f-it-01.webp'
 import imgFaceel04 from '@/assets/images/photos/faceel_04.jpeg'
+import imgLaetitia from '@/assets/images/photos/bus/product/leatitia.webp'
+import imgVictoire from '@/assets/images/photos/bus/product/victoire.webp'
+import videoVincent from '@/assets/video/temoignage_vincent_delevoye.mp4'
 import TheFooter from '@/components/layout/TheFooter.vue'
 import { scrollRevealClass, useScrollReveal } from '@/composables/useScrollReveal'
 import { useSeo } from '@/composables/useSeo'
@@ -22,6 +25,71 @@ useSeo({
 })
 
 const router = useRouter()
+
+/**
+ * Photos du cadre central de « Nos BUs, Expertes de vos besoins. » et
+ * citation associée (`quoteId` = `QUOTES[].id`). Pour en ajouter ou remplacer
+ * une : importer le fichier ci-dessus puis ajouter une entrée ici
+ * (`position` = `object-position` pour cadrer le visage). Une seule entrée :
+ * cadre fixe, sans rotation, les deux citations restent visibles ; liste
+ * vide : repli sur le texte placeholder.
+ */
+interface QuotePhoto {
+  id: string
+  src: string
+  alt: string
+  position: string
+  quoteId: 'left' | 'right'
+}
+
+const QUOTE_PHOTOS: QuotePhoto[] = [
+  {
+    id: 'laetitia',
+    src: imgLaetitia,
+    alt: 'Laetitia Lesaffre, Directrice BU Product',
+    position: '55% 35%',
+    quoteId: 'left',
+  },
+  {
+    id: 'victoire',
+    src: imgVictoire,
+    alt: 'Victoire Machowiak, Responsable RH BU Product',
+    position: '50% 25%',
+    quoteId: 'right',
+  },
+]
+
+/** Intervalle de rotation : assez long pour lire une citation. */
+const QUOTE_ROTATION_MS = 5000
+
+const quotePhotoIndex = ref(0)
+const hasMultipleQuotePhotos = computed(() => QUOTE_PHOTOS.length > 1)
+/** Personne affichée ; `null` = pas de rotation, toutes les citations visibles. */
+const activeQuoteId = computed(() =>
+  hasMultipleQuotePhotos.value ? QUOTE_PHOTOS[quotePhotoIndex.value]!.quoteId : null,
+)
+
+// Rotation automatique, suspendue tant que la souris survole le bloc (photo
+// ou citations) ou qu'un de ses éléments a le focus, et jamais démarrée sous
+// `prefers-reduced-motion` (le clic sur la photo reste possible).
+const quotesInteracting = ref(false)
+let quoteTimer: ReturnType<typeof setInterval> | undefined
+
+function nextQuotePhoto() {
+  quotePhotoIndex.value = (quotePhotoIndex.value + 1) % QUOTE_PHOTOS.length
+}
+
+onMounted(() => {
+  if (!hasMultipleQuotePhotos.value) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  quoteTimer = setInterval(() => {
+    if (!quotesInteracting.value) nextQuotePhoto()
+  }, QUOTE_ROTATION_MS)
+})
+
+onUnmounted(() => {
+  if (quoteTimer !== undefined) clearInterval(quoteTimer)
+})
 
 const heroTextEl = useTemplateRef<HTMLElement>('heroTextEl')
 const heroTextReveal = useScrollReveal(heroTextEl)
@@ -372,6 +440,14 @@ const QUOTES = [
 // chiffres masques tant que les vraies valeurs ne sont pas validees
 const SHOW_KPIS = false
 
+// Ancienne section « Nos clients le disent, nos collaborateurs le pensent ! »
+// (placeholders Photo / Prénom Nom) mise de côté, pas supprimée : repasser à
+// `true` pour la réafficher quand les vrais témoignages seront fournis.
+const SHOW_PLACEHOLDER_TESTIMONIALS = false
+
+// Section vidéo « Paroles de collaborateurs », même principe que DigitalView.vue.
+const COLLAB_VIDEO = { name: 'Vincent Delevoye', role: 'Ingénieur OPS', src: videoVincent }
+
 // TODO: valeurs a confirmer, indicateurs fictifs en attendant les vrais chiffres
 const KPIS = [
   { label: 'Collaborateurs', value: 'XX' },
@@ -411,7 +487,7 @@ onUnmounted(() => {
       />
 
       <div
-        class="grid w-full grid-cols-1 items-stretch gap-4 px-4 pt-20 pb-4 sm:px-6 md:pt-24 lg:pt-24 lg:gap-12 lg:px-8 lg:pb-4 lg:grid-cols-[2fr_3fr] xl:px-12"
+        class="grid w-full grid-cols-1 items-stretch gap-4 px-4 pt-20 pb-4 sm:px-6 md:pt-24 lg:pt-24 lg:gap-12 lg:px-8 lg:pb-4 lg:grid-cols-[2fr_3fr] xl:mx-auto xl:max-w-[1600px] xl:grid-cols-[3fr_4fr] xl:gap-20 xl:px-12"
       >
         <div
           ref="heroTextEl"
@@ -425,16 +501,16 @@ onUnmounted(() => {
         >
           <!-- fix contraste texte : vert accent trop sombre une fois rendu sur navy -->
           <p class="mb-3 font-bold uppercase tracking-widest text-blue-100 lg:mb-3">BU Product</p>
-          <h1 class="mb-3 font-display text-2xl font-black leading-tight text-white md:mb-4 md:text-4xl lg:mb-4 lg:text-5xl">
+          <h1 class="mb-3 font-display text-2xl font-black leading-tight text-white md:mb-4 md:text-4xl lg:mb-4 lg:text-5xl 2xl:text-6xl">
             Notre expertise dans la métropole lilloise
           </h1>
-          <p class="mb-2 text-sm text-white sm:text-base md:mb-6 md:text-xl lg:mb-4 lg:text-lg">
+          <p class="mb-2 text-sm text-white sm:text-base md:mb-6 md:text-xl lg:mb-4 lg:text-lg xl:text-xl 2xl:text-2xl">
             De l'atelier de cadrage à la conception UX/UI, jusqu'au pilotage de votre roadmap
             produit : notre BU Product accompagne vos projets digitaux au plus près de vos
             utilisateurs.
           </p>
 
-          <ul class="mt-6 hidden flex-col gap-3 text-lg md:mt-8 md:flex md:text-xl lg:mt-2 lg:gap-2 lg:text-lg">
+          <ul class="mt-6 hidden flex-col gap-3 text-lg md:mt-8 md:flex md:text-xl lg:mt-2 lg:gap-2 lg:text-lg xl:mt-4 xl:gap-3 xl:text-xl 2xl:text-2xl">
             <li class="flex items-center gap-3 text-white">
               <span class="text-accent-500" aria-hidden="true">&bull;</span>
               Product management et pilotage de roadmap produit
@@ -448,16 +524,27 @@ onUnmounted(() => {
               Des produits digitaux utiles, mesurés et améliorés en continu
             </li>
           </ul>
+
+          <!-- Bouton repris du héro de DigitalView.vue (même style), visible
+               uniquement sur desktop : masqué sur mobile et tablette. Noir
+               pur sur accent-500 pour le contraste WCAG (6,8:1). -->
+          <button
+            type="button"
+            class="mt-4 hidden w-fit self-start rounded-full bg-accent-500 px-8 py-3 text-base font-bold text-black shadow-soft transition-all duration-300 hover:scale-105 hover:shadow-glow lg:inline-flex xl:mt-6 xl:px-10 xl:py-4 xl:text-lg"
+            @click="router.push({ name: 'offres', query: { bu: 'Product' } })"
+          >
+            Découvrir nos offres
+          </button>
         </div>
 
         <!-- wrapper = 1 colonne de la grille ; l'espacement est en padding (pas en margin)
              pour que l'img remplisse son wrapper sans deborder sur le texte -->
-        <div class="min-w-0 lg:order-first lg:pl-6 lg:pr-10 xl:pl-10">
+        <div class="min-w-0 lg:order-first lg:pl-6 lg:pr-10 xl:self-center xl:pl-10">
           <img
             ref="heroImageEl"
             :src="imgHero"
             alt="Equipe Product de Faceel-IT"
-            class="mt-2 max-h-[160px] w-full rounded-[2rem] object-cover object-[center_30%] shadow-2xl transition-all duration-500 ease-out hover:scale-[1.02] hover:shadow-2xl md:max-h-[300px] lg:mt-0 lg:aspect-[3/2] lg:h-full lg:max-h-[80vh]"
+            class="mt-2 max-h-[160px] w-full rounded-[2rem] object-cover object-[center_30%] shadow-2xl transition-all duration-500 ease-out hover:scale-[1.02] hover:shadow-2xl md:max-h-[300px] lg:mt-0 lg:aspect-[3/2] lg:h-full lg:max-h-[80vh] xl:h-[min(62vh,640px)] xl:max-h-none"
             :class="
               scrollRevealClass(heroImageReveal, 'left', {
                 offsetClass: '-translate-x-16',
@@ -524,21 +611,59 @@ onUnmounted(() => {
       <!-- mobile : photo, citation 1, citation 2 ; desktop : citation | photo | citation -->
       <div
         ref="quotesGridEl"
+        @mouseenter="quotesInteracting = true"
+        @mouseleave="quotesInteracting = false"
+        @focusin="quotesInteracting = true"
+        @focusout="quotesInteracting = false"
         class="mx-auto mt-6 grid w-full max-w-[1500px] grid-cols-1 items-center gap-4 sm:mt-12 sm:grid-cols-[1fr_auto_1fr] sm:gap-6 lg:mt-16 lg:gap-10"
       >
-        <!-- TODO: remplacer par la photo de Laëtitia et Victoire -->
-        <div
-          role="img"
-          aria-label="Photo de Laëtitia et Victoire"
-          class="order-1 mx-auto flex size-36 cursor-pointer items-center justify-center overflow-hidden rounded-[2rem] bg-gray-100 text-center transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:scale-100 [@media(max-height:700px)]:size-28 sm:order-2 sm:size-56 md:size-64 lg:size-72"
+        <!-- Cadre central : taille fixe (classes `size-*`), photos superposées
+             en fondu : changer de photo ne déplace jamais le texte autour. -->
+        <component
+          :is="hasMultipleQuotePhotos ? 'button' : 'div'"
+          :type="hasMultipleQuotePhotos ? 'button' : undefined"
+          :role="hasMultipleQuotePhotos || QUOTE_PHOTOS.length === 0 ? undefined : 'img'"
+          :aria-label="
+            hasMultipleQuotePhotos
+              ? `Photo suivante, ${quotePhotoIndex + 1} sur ${QUOTE_PHOTOS.length}`
+              : QUOTE_PHOTOS[0]?.alt
+          "
+          class="relative order-1 mx-auto block size-36 max-sm:col-start-1 max-sm:row-start-1 sm:order-2 overflow-hidden rounded-[2rem] bg-gray-100 text-center transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary-900 motion-reduce:transition-none motion-reduce:hover:scale-100 [@media(max-height:700px)]:size-28 sm:size-56 md:size-64 lg:size-72"
+          :class="hasMultipleQuotePhotos ? 'cursor-pointer' : ''"
+          @click="hasMultipleQuotePhotos ? nextQuotePhoto() : undefined"
         >
-          <span class="px-2 text-sm font-medium text-gray-500 md:text-xl">Photo (Laëtitia &amp; Victoire)</span>
-        </div>
+          <template v-if="QUOTE_PHOTOS.length > 0">
+            <img
+              v-for="(photo, index) in QUOTE_PHOTOS"
+              :key="photo.id"
+              :src="photo.src"
+              alt=""
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 size-full object-cover transition-opacity duration-700 ease-in-out motion-reduce:transition-none"
+              :class="index === quotePhotoIndex ? 'opacity-100' : 'opacity-0'"
+              :style="{ objectPosition: photo.position }"
+            />
+          </template>
+          <!-- TODO: aucune photo configurée dans QUOTE_PHOTOS -->
+          <span
+            v-else
+            class="flex size-full items-center justify-center px-2 text-sm font-medium text-gray-500 md:text-xl"
+          >
+            Photo (Laëtitia &amp; Victoire)
+          </span>
+        </component>
+        <!-- Hors du bouton (son aria-label l'emporterait) : annonce la
+             personne affichée aux lecteurs d'écran. Position absolue : pas de
+             cellule de grille. -->
+        <span v-if="hasMultipleQuotePhotos" class="sr-only" aria-live="polite">
+          {{ QUOTE_PHOTOS[quotePhotoIndex]!.alt }}
+        </span>
 
         <figure
           v-for="(quote, index) in QUOTES"
           :key="quote.id"
-          class="min-w-0 px-2 py-0 sm:px-0 sm:py-2 lg:px-6 lg:py-4"
+          class="min-w-0 px-2 py-0 max-sm:col-start-1 max-sm:row-start-2 sm:px-0 sm:py-2 lg:px-6 lg:py-4"
           :class="[
             index === 0 ? 'order-2 sm:order-1' : 'order-3',
             scrollRevealClass(quotesReveal, 'up', {
@@ -546,13 +671,26 @@ onUnmounted(() => {
             }),
           ]"
         >
-          <blockquote class="text-sm italic leading-relaxed text-primary-900 sm:text-xs md:text-sm lg:text-xl xl:text-2xl">
-            « {{ quote.text }} »
-          </blockquote>
-          <figcaption class="mt-2 sm:mt-4 lg:mt-8">
-            <p class="font-display text-base font-bold text-accent-700 sm:text-sm lg:text-xl">{{ quote.name }}</p>
-            <p class="text-sm text-primary-900/70 sm:text-xs lg:text-base">{{ quote.role }}</p>
-          </figcaption>
+          <!-- Les deux citations restent dans la grille : la place est celle de
+               la plus grande, l'inactive est seulement `invisible` (absente de
+               l'arbre d'accessibilité). Sur mobile elles partagent la même
+               cellule, donc une seule occupe la hauteur. -->
+          <div
+            class="transition-opacity duration-700 ease-in-out motion-reduce:transition-none"
+            :class="
+              activeQuoteId === null || activeQuoteId === quote.id
+                ? 'visible opacity-100'
+                : 'invisible opacity-0'
+            "
+          >
+            <blockquote class="text-sm italic leading-relaxed text-primary-900 sm:text-xs md:text-sm lg:text-xl xl:text-2xl">
+              « {{ quote.text }} »
+            </blockquote>
+            <figcaption class="mt-2 sm:mt-4 lg:mt-8">
+              <p class="font-display text-base font-bold text-accent-700 sm:text-sm lg:text-xl">{{ quote.name }}</p>
+              <p class="text-sm text-primary-900/70 sm:text-xs lg:text-base">{{ quote.role }}</p>
+            </figcaption>
+          </div>
         </figure>
       </div>
     </section>
@@ -811,7 +949,43 @@ onUnmounted(() => {
       </div>
     </section>
 
+    <!-- Section vidéo (remplace temporairement les témoignages placeholders
+         ci-dessous). Reprend la structure de « Paroles de collaborateurs »
+         (DigitalView.vue) avec une seule vidéo centrée ; thème CLAIR pour
+         garder l'alternance (la section précédente et la suivante sont
+         sombres). `preload="metadata"` : le fichier pèse ~14 Mo. -->
     <section
+      id="temoignage-video"
+      data-theme="light"
+      class="relative min-h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center overflow-hidden bg-white px-4 pt-20 pb-6 sm:px-6 md:pt-24 md:pb-16 lg:px-8"
+    >
+      <div class="mx-auto w-full max-w-[1400px]">
+        <h2
+          class="text-center font-display text-2xl font-black text-primary-900 sm:text-3xl md:text-4xl lg:text-5xl"
+        >
+          Paroles de collaborateurs
+        </h2>
+
+        <figure class="temoignage-video mx-auto mt-4 md:mt-8">
+          <!-- TODO: sous-titres (<track kind="captions">) à fournir avec la vidéo. -->
+          <video
+            controls
+            playsinline
+            preload="metadata"
+            :src="COLLAB_VIDEO.src"
+            :aria-label="'Témoignage vidéo de ' + COLLAB_VIDEO.name"
+            class="aspect-video w-full rounded-2xl border border-primary-900/15 bg-black object-cover shadow-2xl shadow-primary-950/20"
+          />
+          <figcaption class="mt-3 text-center">
+            <span class="block font-semibold text-primary-900">{{ COLLAB_VIDEO.name }}</span>
+            <span class="block text-sm text-accent-700">{{ COLLAB_VIDEO.role }}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section
+      v-if="SHOW_PLACEHOLDER_TESTIMONIALS"
       id="temoignages"
       data-theme="light"
       class="relative min-h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center overflow-x-hidden bg-white px-4 pt-32 pb-16 sm:px-6 lg:px-8 xl:px-12"
@@ -1200,6 +1374,20 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+/* Largeur de la vidéo (16:9) bornée par la hauteur d'écran pour que la section
+   tienne dans `100dvh` : `--vid-reserve` = padding haut sous le header fixe,
+   titre, légende, padding bas (bulle « it »). Valeurs estimées, non mesurées. */
+.temoignage-video {
+  --vid-reserve: 15rem;
+  width: min(100%, 52rem, calc((100dvh - var(--vid-reserve)) * 16 / 9));
+}
+
+@media (min-width: 768px) {
+  .temoignage-video {
+    --vid-reserve: 19rem;
+  }
+}
+
 /* Etat initial : le texte occupe deja sa taille finale (aucun layout shift), un masque
    clip-path le cache par la droite. .typewriter ne fait que lancer l'ouverture. */
 .typewriter-base {

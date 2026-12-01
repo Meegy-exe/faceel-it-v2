@@ -90,11 +90,6 @@ export const mainNavEntries: NavItem[] = [
         description: 'Culture, avantages, collectif',
         to: { name: 'candidat', hash: '#collectif' },
       },
-      {
-        label: "Nos offres d'emploi",
-        description: 'Data, cloud, dev, conseil',
-        to: { name: 'offres' },
-      },
     ],
   },
   {
@@ -122,6 +117,7 @@ export const mainNavEntries: NavItem[] = [
       "Une ESN à taille humaine fondée sur l'expertise, la proximité et l'engagement. Découvrez notre histoire et notre collectif.",
     ctaLabel: 'Notre histoire',
     ctaTo: { name: 'histoire' },
+    to: { name: 'histoire' },
     subItems: [
       {
         label: 'Notre histoire',

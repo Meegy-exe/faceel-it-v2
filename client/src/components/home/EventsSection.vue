@@ -2,17 +2,16 @@
 import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useSwipe } from '@vueuse/core'
 import { scrollRevealClass, useScrollReveal } from '@/composables/useScrollReveal'
-// PHOTOS « NOS ÉVÉNEMENTS »  déjà présentes dans `client/src/assets/images/photos/`, aucune n'est encore
-// utilisée ailleurs sur le site : pas de nouveau fichier à importer, pas de
-// dépendance à un hébergeur d'images tiers. `picsum.photos` était exclu
-// d'office  le CSP de production (`client/security-headers.conf`) déclare
-// `img-src 'self'` sans exception, une image hotlinkée y serait simplement
-// bloquée par le navigateur après déploiement.
+// PHOTOS « NOS ÉVÉNEMENTS »  fichiers de `client/src/assets/images/photos/`,
+// partagés avec d'autres vues (Histoire, Sport, connexion, offres) : modifier
+// ou remplacer un fichier ici impacte aussi ces pages. Pas d'hébergeur d'images
+// tiers : le CSP de production (`client/security-headers.conf`) déclare
+// `img-src 'self'` sans exception, une image hotlinkée y serait bloquée.
 import eventAfterwork from '@/assets/images/photos/afterwork.webp'
 import eventPaintball from '@/assets/images/photos/paintball.webp'
 import eventCourseGroupe from '@/assets/images/photos/course-groupe.webp'
 import eventCourseSolo from '@/assets/images/photos/course-solo.webp'
-import eventPadelEquipe from '@/assets/images/padel-equipe.webp'
+import eventPadelEquipe from '@/assets/images/photos/padel-equipe.webp'
 import sportImg1 from '@/assets/images/photos/f-it-01.webp'
 import sportImg2 from '@/assets/images/photos/f-it-02.webp'
 import sportImg3 from '@/assets/images/photos/f-it-03.webp'

@@ -19,7 +19,7 @@
  ├─→ `@/features/navigation/footerNav`
  ├─→ `@/stores/useProfileStore`
  ├─→ `@/assets/images/photos/f-it-01.webp`
- ├─→ `@/assets/images/padel-equipe.webp`
+ ├─→ `@/assets/images/photos/padel-equipe.webp`
 
 ### `src/router/routes.ts`
  ├─→ `./staticPrerenderRoutes`
@@ -55,7 +55,7 @@
  ├─→ `@/composables/useSeo`
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/assets/images/photos/velo-equipe.jpg`
- ├─→ `@/assets/images/padel-equipe.webp`
+ ├─→ `@/assets/images/photos/padel-equipe.webp`
  ├─→ `@/assets/images/photos/f-it-01.webp`
  ├─→ `@/assets/images/photos/f-it-02.webp`
  ├─→ `@/assets/images/photos/f-it-03.webp`
@@ -87,6 +87,8 @@
  ├─→ `@/assets/images/photos/f-it-01.webp`
  ├─→ `@/assets/images/photos/bus/digital/noemie.jpeg`
  ├─→ `@/assets/images/photos/bus/digital/stephanie.jpeg`
+ ├─→ `@/assets/video/temoignage_quentin_cheruel.mp4`
+ ├─→ `@/assets/video/temoignage_romain_senechal.mp4`
  ├─→ `@/assets/images/stacks/angular.svg`
  ├─→ `@/assets/images/stacks/docker.svg`
  ├─→ `@/assets/images/stacks/java.svg`
@@ -120,7 +122,7 @@
  ├─→ `@/data/chatbotFlow`
  ├─→ `@/composables/useSeo`
  ├─→ `@/components/layout/TheFooter.vue`
- ├─→ `@/assets/images/padel-equipe.webp`
+ ├─→ `@/assets/images/photos/padel-equipe.webp`
 
 ### `src/views/ProductView.vue`
  ├─→ `@/assets/images/photos/f-it-02.webp`
@@ -133,9 +135,13 @@
  ├─→ `@/components/layout/TheFooter.vue`
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
- ├─→ `@/assets/images/photos/paintball.webp`
- ├─→ `@/assets/images/photos/afterwork.webp`
- ├─→ `@/assets/images/photos/lille.jpg`
+ ├─→ `@/assets/images/photos/course-groupe.webp`
+ ├─→ `@/assets/images/photos/padel-equipe.webp`
+ ├─→ `@/assets/images/photos/collaborateurs/travail_rh.webp`
+ ├─→ `@/assets/images/photos/direction/arnaud_perdigon.webp`
+ ├─→ `@/assets/images/photos/direction/laurent_descleves.webp`
+ ├─→ `@/assets/images/photos/direction/robin_rins.webp`
+ ├─→ `@/assets/video/formation_sarra_ben_mustapha.mp4`
 
 ### `src/views/ContactView.vue`
  ├─→ `@/services/emailService`
@@ -151,11 +157,12 @@
 ### `src/views/CandidateView.vue`
  ├─→ `@/components/ui/BaseButton.vue`
  ├─→ `@/components/layout/TheFooter.vue`
+ ├─→ `@/assets/video/5_ans.mp4`
  ├─→ `@/components/home/EventsSection.vue`
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
- ├─→ `@/assets/images/photos/velo-equipe.jpg`
- ├─→ `@/assets/images/photos/course-groupe.webp`
+ ├─→ `@/assets/images/photos/afterwork/after_work_prison_island.webp`
+ ├─→ `@/assets/images/photos/afterwork/afterwork.webp`
 
 ### `src/views/OfferDetailView.vue`
  ├─→ `@/composables/useSeo`
@@ -294,7 +301,7 @@
  ├─→ `@/assets/images/photos/paintball.webp`
  ├─→ `@/assets/images/photos/course-groupe.webp`
  ├─→ `@/assets/images/photos/course-solo.webp`
- ├─→ `@/assets/images/padel-equipe.webp`
+ ├─→ `@/assets/images/photos/padel-equipe.webp`
  ├─→ `@/assets/images/photos/f-it-01.webp`
  ├─→ `@/assets/images/photos/f-it-02.webp`
  ├─→ `@/assets/images/photos/f-it-03.webp`

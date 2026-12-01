@@ -400,7 +400,7 @@ onUnmounted(() => {
     <section
       id="hero"
       data-theme="dark"
-      class="relative min-h-dvh w-full shrink-0 snap-start snap-always bg-[#000066] flex flex-col"
+      class="relative min-h-dvh w-full shrink-0 snap-start snap-always bg-[#000066] flex flex-col justify-center"
     >
       <div
         class="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-primary-700/40 to-transparent"
@@ -408,7 +408,7 @@ onUnmounted(() => {
       />
 
       <div
-        class="grid w-full grid-cols-1 items-stretch gap-4 px-4 pt-32 pb-4 sm:px-6 lg:gap-12 lg:px-8 lg:pb-8 lg:grid-cols-2 xl:px-12"
+        class="grid w-full grid-cols-1 items-stretch gap-4 px-4 pt-20 pb-4 sm:px-6 md:pt-24 lg:pt-24 lg:gap-12 lg:px-8 lg:pb-4 lg:grid-cols-[2fr_3fr] xl:px-12"
       >
         <div
           ref="heroTextEl"
@@ -421,17 +421,17 @@ onUnmounted(() => {
           "
         >
           <!-- fix contraste texte : vert accent trop sombre une fois rendu sur navy -->
-          <p class="mb-3 font-bold uppercase tracking-widest text-blue-100 lg:mb-6">BU Product</p>
-          <h1 class="mb-4 font-display text-4xl font-black text-white lg:mb-8 lg:text-6xl">
+          <p class="mb-3 font-bold uppercase tracking-widest text-blue-100 lg:mb-3">BU Product</p>
+          <h1 class="mb-3 font-display text-2xl font-black leading-tight text-white md:mb-4 md:text-4xl lg:mb-4 lg:text-5xl">
             Notre expertise dans la métropole lilloise
           </h1>
-          <p class="mb-6 text-lg text-white md:text-xl lg:mb-8">
+          <p class="mb-2 text-sm text-white sm:text-base md:mb-6 md:text-xl lg:mb-4 lg:text-lg">
             De l'atelier de cadrage à la conception UX/UI, jusqu'au pilotage de votre roadmap
             produit : notre BU Product accompagne vos projets digitaux au plus près de vos
             utilisateurs.
           </p>
 
-          <ul class="mt-6 flex flex-col gap-3 text-lg md:mt-8 md:text-xl lg:gap-4">
+          <ul class="mt-6 hidden flex-col gap-3 text-lg md:mt-8 md:flex md:text-xl lg:mt-2 lg:gap-2 lg:text-lg">
             <li class="flex items-center gap-3 text-white">
               <span class="text-accent-500" aria-hidden="true">&bull;</span>
               Product management et pilotage de roadmap produit
@@ -454,7 +454,7 @@ onUnmounted(() => {
             ref="heroImageEl"
             :src="imgHero"
             alt="Equipe Product de Faceel-IT"
-            class="mt-2 max-h-[160px] w-full rounded-[2rem] object-cover shadow-2xl transition-all duration-500 ease-out hover:scale-[1.02] hover:shadow-2xl lg:mt-0 lg:aspect-[3/2] lg:h-full lg:max-h-[80vh]"
+            class="mt-2 max-h-[160px] w-full rounded-[2rem] object-cover object-[center_30%] shadow-2xl transition-all duration-500 ease-out hover:scale-[1.02] hover:shadow-2xl md:max-h-[300px] lg:mt-0 lg:aspect-[3/2] lg:h-full lg:max-h-[80vh]"
             :class="
               scrollRevealClass(heroImageReveal, 'left', {
                 offsetClass: '-translate-x-16',
@@ -477,20 +477,20 @@ onUnmounted(() => {
           <!-- force premier plan, fix z-index couleur -->
           <div
             :key="kpiIndex"
-            class="relative z-20 mt-8 grid min-h-[140px] w-full grid-cols-2 gap-8 px-8 pb-8 text-center transform-gpu md:hidden"
+            class="relative z-20 mt-4 grid min-h-[96px] w-full grid-cols-2 gap-8 px-8 pb-4 text-center transform-gpu md:hidden"
           >
             <div v-for="kpi in visibleKpis" :key="kpi.label">
-              <p class="font-display text-4xl font-bold text-accent-500">{{ kpi.value }}</p>
+              <p class="font-display text-3xl font-bold text-accent-500">{{ kpi.value }}</p>
               <p class="mt-2 text-sm text-white">{{ kpi.label }}</p>
             </div>
           </div>
         </Transition>
 
         <div
-          class="relative z-20 mt-16 hidden w-full grid-cols-3 gap-4 px-4 pb-8 text-center sm:gap-6 md:grid md:px-16 lg:gap-8 lg:px-32"
+          class="relative z-20 mt-8 hidden w-full grid-cols-3 gap-4 px-4 pb-8 text-center sm:gap-6 md:grid md:px-16 lg:mt-6 lg:pb-4 lg:gap-8 lg:px-32"
         >
           <div v-for="kpi in KPIS" :key="kpi.label">
-            <p class="font-display text-2xl font-bold text-accent-500 md:text-3xl lg:text-5xl">
+            <p class="font-display text-2xl font-bold text-accent-500 md:text-3xl lg:text-4xl">
               {{ kpi.value }}
             </p>
             <p class="mt-2 text-xs text-white sm:text-sm lg:text-base">{{ kpi.label }}</p>
@@ -502,7 +502,7 @@ onUnmounted(() => {
     <section
       id="presentation"
       data-theme="light"
-      class="relative min-h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center bg-light px-4 pt-36 pb-24 sm:px-6 lg:px-8 lg:pb-32 xl:px-12"
+      class="relative min-h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center bg-light px-4 pt-20 pb-8 sm:px-6 md:pt-36 md:pb-24 lg:px-8 lg:pb-32 xl:px-12"
     >
       <header
         ref="introHeaderEl"
@@ -513,7 +513,7 @@ onUnmounted(() => {
           Nos BUs, Expertes de vos besoins.
         </h2>
         <!-- accent-700 : le vert accent clair ne passe pas le contraste sur fond clair -->
-        <p class="mt-4 text-base font-semibold leading-relaxed text-accent-700 md:text-lg">
+        <p class="mt-3 text-sm font-semibold leading-relaxed text-accent-700 [@media(max-height:700px)]:text-xs md:mt-4 md:text-lg">
           Chez Faceel-it, l'accompagnement c'est une vraie valeur, pas juste un mot. C'est pour ça que nous nous sommes organisés en BUs spécialisées : chaque client reçoit une réponse sur-mesure.
         </p>
       </header>
@@ -521,13 +521,13 @@ onUnmounted(() => {
       <!-- mobile : photo, citation 1, citation 2 ; desktop : citation | photo | citation -->
       <div
         ref="quotesGridEl"
-        class="mx-auto mt-12 grid w-full max-w-[1500px] grid-cols-1 items-center gap-6 sm:grid-cols-[1fr_auto_1fr] sm:gap-6 lg:mt-16 lg:gap-10"
+        class="mx-auto mt-6 grid w-full max-w-[1500px] grid-cols-1 items-center gap-4 sm:mt-12 sm:grid-cols-[1fr_auto_1fr] sm:gap-6 lg:mt-16 lg:gap-10"
       >
         <!-- TODO: remplacer par la photo de Laëtitia et Victoire -->
         <div
           role="img"
           aria-label="Photo de Laëtitia et Victoire"
-          class="order-1 mx-auto flex size-44 cursor-pointer items-center justify-center overflow-hidden rounded-[2rem] bg-gray-100 text-center transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:scale-100 sm:order-2 sm:size-56 md:size-64 lg:size-72"
+          class="order-1 mx-auto flex size-36 cursor-pointer items-center justify-center overflow-hidden rounded-[2rem] bg-gray-100 text-center transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:scale-100 [@media(max-height:700px)]:size-28 sm:order-2 sm:size-56 md:size-64 lg:size-72"
         >
           <span class="px-2 text-sm font-medium text-gray-500 md:text-xl">Photo (Laëtitia &amp; Victoire)</span>
         </div>
@@ -535,7 +535,7 @@ onUnmounted(() => {
         <figure
           v-for="(quote, index) in QUOTES"
           :key="quote.id"
-          class="min-w-0 px-2 py-2 sm:px-0 lg:px-6 lg:py-4"
+          class="min-w-0 px-2 py-0 sm:px-0 sm:py-2 lg:px-6 lg:py-4"
           :class="[
             index === 0 ? 'order-2 sm:order-1' : 'order-3',
             scrollRevealClass(quotesReveal, 'up', {
@@ -543,10 +543,10 @@ onUnmounted(() => {
             }),
           ]"
         >
-          <blockquote class="text-base italic leading-relaxed text-primary-900 sm:text-xs md:text-sm lg:text-xl xl:text-2xl">
+          <blockquote class="text-sm italic leading-relaxed text-primary-900 sm:text-xs md:text-sm lg:text-xl xl:text-2xl">
             « {{ quote.text }} »
           </blockquote>
-          <figcaption class="mt-4 lg:mt-8">
+          <figcaption class="mt-2 sm:mt-4 lg:mt-8">
             <p class="font-display text-base font-bold text-accent-700 sm:text-sm lg:text-xl">{{ quote.name }}</p>
             <p class="text-sm text-primary-900/70 sm:text-xs lg:text-base">{{ quote.role }}</p>
           </figcaption>
@@ -561,7 +561,7 @@ onUnmounted(() => {
       id="expertise-offre"
       ref="expertiseEl"
       data-theme="dark"
-      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-4 pt-24 pb-12 sm:px-6 lg:px-8 xl:px-12"
+      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-4 pt-24 pb-6 sm:px-6 md:pb-12 lg:px-8 xl:px-12"
     >
       <div
         class="mx-auto flex max-w-3xl flex-col items-center text-center"
@@ -572,11 +572,11 @@ onUnmounted(() => {
         "
       >
         <h2
-          class="font-display text-5xl font-black tracking-tight text-white underline decoration-accent-500 decoration-[6px] underline-offset-8 md:text-6xl xl:text-7xl"
+          class="font-display text-4xl font-black tracking-tight text-white underline decoration-accent-500 decoration-[6px] underline-offset-8 md:text-6xl"
         >
           NOTRE EXPERTISE
         </h2>
-        <p class="mt-8 text-lg text-white md:text-xl">
+        <p class="mt-4 text-base text-white md:mt-8 md:text-xl lg:mt-6 lg:text-lg">
           Notre expertise Product, du cadrage à la mise en production.
         </p>
       </div>
@@ -587,14 +587,14 @@ onUnmounted(() => {
            continuent de s'appliquer quelle que soit la valeur de base, donc
            ce changement n'a besoin d'aucun ajustement mobile supplémentaire. -->
       <div
-        class="expertise-grid mx-auto mt-16 flex w-full max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto pb-2 hide-scrollbar md:mt-24 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:pb-0 xl:gap-10"
+        class="expertise-grid mx-auto mt-8 flex w-full max-w-[1400px] shrink-0 snap-x snap-mandatory gap-4 overflow-x-auto pb-2 hide-scrollbar md:mt-12 lg:mt-10 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:pb-0"
       >
         <article
           v-for="(offer, index) in EXPERTISE_OFFERS"
           :key="offer.name"
           :style="{ transitionDelay: isExpertiseVisible ? `${index * 150}ms` : '0ms' }"
           :class="[
-            'expertise-card flex w-[85vw] shrink-0 snap-center items-start gap-4 rounded-3xl bg-gray-50 p-6 text-left sm:p-8 md:w-auto md:flex-col md:gap-6 md:min-h-[450px] md:p-10 xl:min-h-[500px]',
+            'expertise-card flex w-[85vw] shrink-0 snap-center items-start gap-4 rounded-3xl bg-gray-50 p-6 text-left sm:p-8 md:gap-6 md:p-10 lg:w-auto lg:flex-col lg:min-h-[360px] lg:gap-4 lg:p-8',
             offer.featured && 'border-l-4 border-accent-500',
             isExpertiseVisible
               ? 'translate-y-0 opacity-100 transition-all duration-700 ease-out'
@@ -603,13 +603,13 @@ onUnmounted(() => {
         >
           <div
             :class="[
-              'expertise-icon flex size-11 shrink-0 items-center justify-center rounded-2xl md:size-16 xl:size-20',
+              'expertise-icon flex size-11 shrink-0 items-center justify-center rounded-2xl md:size-16',
               offer.featured ? 'bg-accent-500 text-[#000066]' : 'bg-[#000066] text-white',
             ]"
             aria-hidden="true"
           >
             <svg
-              class="size-5 md:size-8 xl:size-9"
+              class="size-5 md:size-8"
               viewBox="0 0 24 24"
               fill="none"
               aria-hidden="true"
@@ -625,16 +625,16 @@ onUnmounted(() => {
           </div>
 
           <!-- md:mt-4 + gap-6 = marge fixe de 40px : le texte démarre au même niveau dans les 3 cartes -->
-          <div class="min-w-0 md:mt-4">
+          <div class="min-w-0 lg:mt-4">
             <p class="text-sm font-bold uppercase tracking-widest text-accent-700">
               {{ offer.name }}
             </p>
             <h3
-              class="expertise-headline mt-2 font-display text-xl font-bold leading-tight text-[#000066] md:text-3xl"
+              class="expertise-headline mt-2 font-display text-xl font-bold leading-tight text-[#000066] md:text-3xl lg:text-2xl"
             >
               {{ offer.headline }}
             </h3>
-            <p class="expertise-desc mt-3 text-base leading-relaxed text-gray-700 md:text-lg">
+            <p class="expertise-desc mt-3 text-base leading-relaxed text-gray-700 md:text-lg lg:text-base">
               {{ offer.description }}
             </p>
           </div>
@@ -645,16 +645,16 @@ onUnmounted(() => {
     <section
       id="experts"
       data-theme="light"
-      class="relative min-h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center bg-white px-4 pt-32 pb-16 sm:px-6 lg:px-8 xl:px-12"
+      class="relative min-h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center bg-white px-4 pt-20 pb-6 sm:px-6 md:pt-32 md:pb-16 lg:px-8 xl:px-12"
     >
-      <div class="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-12 lg:grid-cols-2">
+      <div class="mx-auto grid w-full max-w-7xl grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-12">
         <div class="lg:sticky lg:top-32">
           <h2
-            class="font-display text-4xl font-black text-primary-900 underline decoration-accent-500 decoration-[6px] underline-offset-8 lg:text-5xl"
+            class="font-display text-3xl font-black text-primary-900 underline decoration-accent-500 decoration-[6px] underline-offset-8 md:text-4xl lg:text-5xl"
           >
             Nos experts
           </h2>
-          <p class="mt-6 max-w-md text-lg leading-relaxed text-gray-600">
+          <p class="mt-4 max-w-md text-base leading-relaxed text-gray-600 md:mt-6 md:text-lg">
             Derrière chaque projet, il y a une équipe ! Des profils complémentaires, réunis du
             cadrage à la mise en production.
           </p>
@@ -662,11 +662,11 @@ onUnmounted(() => {
 
         <!-- colonne droite : liste scrollable ; wrapper relatif pour porter le fondu et l'indicateur de scroll -->
         <div class="relative">
-          <div class="flex max-h-[600px] flex-col gap-4 overflow-y-auto pr-4 hide-scrollbar">
+          <div class="flex max-h-[50dvh] flex-col gap-3 overflow-y-auto pr-4 hide-scrollbar md:gap-4 lg:max-h-[600px]">
             <div
               v-for="expert in experts"
               :key="expert.id"
-              class="cursor-pointer rounded-[2rem] border-2 p-6 transition-all duration-300 motion-reduce:transition-none lg:p-8"
+              class="cursor-pointer rounded-[2rem] border-2 p-4 transition-all duration-300 motion-reduce:transition-none md:p-6 lg:p-8"
               :class="
                 activeExpert === expert.id
                   ? 'border-accent-500 bg-white shadow-soft'
@@ -680,11 +680,11 @@ onUnmounted(() => {
                 :aria-expanded="activeExpert === expert.id"
                 :aria-controls="`expert-panel-${expert.id}`"
               >
-                <span class="font-display text-xl font-black text-accent-700">
+                <span class="font-display text-lg font-black text-accent-700 md:text-xl">
                   {{ String(expert.id).padStart(2, '0') }}.
                 </span>
                 <span
-                  class="flex-1 text-xl font-bold transition-colors duration-300 motion-reduce:transition-none"
+                  class="flex-1 text-lg font-bold transition-colors duration-300 motion-reduce:transition-none md:text-xl"
                   :class="activeExpert === expert.id ? 'text-primary-900' : 'text-primary-900/60'"
                 >
                   {{ expert.title }}
@@ -745,7 +745,7 @@ onUnmounted(() => {
       id="execution"
       ref="executionEl"
       data-theme="dark"
-      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-4 py-20 sm:px-6 md:py-32 lg:px-8 xl:px-12"
+      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-4 pt-20 pb-6 sm:px-6 md:pt-24 md:pb-12 lg:px-8 xl:px-12"
     >
       <div
         aria-hidden="true"
@@ -753,12 +753,12 @@ onUnmounted(() => {
       />
 
       <div
-        class="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-10 md:grid-cols-2 md:items-center md:gap-16 xl:gap-24"
+        class="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-4 md:grid-cols-2 md:items-center md:gap-10 lg:gap-16"
       >
         <img
           :src="imgFaceel04"
           alt="Équipe Faceel-IT en intervention chez un client."
-          class="min-h-[400px] w-full rounded-3xl object-cover shadow-2xl md:min-h-[600px]"
+          class="h-40 w-full rounded-3xl object-cover shadow-2xl md:h-[60vh] lg:h-[65vh]"
           :class="
             isExecutionVisible
               ? 'translate-x-0 opacity-100 transition-all duration-700 ease-out'
@@ -768,7 +768,7 @@ onUnmounted(() => {
 
         <div>
           <h2
-            class="font-display text-4xl font-black text-white md:text-5xl xl:text-6xl"
+            class="font-display text-2xl font-black text-white md:text-4xl lg:text-5xl"
             :class="
               isExecutionVisible
                 ? 'translate-y-0 opacity-100 transition-all duration-700 ease-out'
@@ -778,7 +778,7 @@ onUnmounted(() => {
             De la cohésion à l'exécution.
           </h2>
           <div
-            class="mt-4 space-y-4 text-lg leading-relaxed text-white md:text-xl"
+            class="mt-3 space-y-2 text-sm leading-relaxed text-white md:mt-4 md:space-y-4 md:text-base lg:text-lg"
             :class="
               isExecutionVisible
                 ? 'translate-x-0 opacity-100 transition-all duration-700 delay-150 ease-out'
@@ -800,7 +800,7 @@ onUnmounted(() => {
           </div>
           <RouterLink
             to="/contact-entreprise"
-            class="mt-8 inline-block rounded-full bg-[#12D80A] px-8 py-4 font-bold text-white transition-colors hover:bg-accent-400"
+            class="mt-4 inline-block rounded-full bg-[#12D80A] px-6 py-3 font-bold text-white transition-colors hover:bg-accent-400 md:mt-8 md:px-8 md:py-4"
           >
             Parlons de votre projet !
           </RouterLink>
@@ -820,7 +820,7 @@ onUnmounted(() => {
           >
           {{ ' ' }}
           <span class="underline-base" :class="{ 'animated-underline': isTitleVisible }"
-            
+
             >nos collaborateurs le pensent !</span
           >
         </h2>
@@ -871,10 +871,10 @@ onUnmounted(() => {
     <section
       id="parlons-ia"
       data-theme="dark"
-      class="relative min-h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center bg-[#000066] px-4 pt-32 pb-24 sm:px-6 lg:px-8 xl:px-12"
+      class="relative min-h-dvh w-full shrink-0 snap-start snap-always flex flex-col justify-center bg-[#000066] px-4 pt-20 pb-6 sm:px-6 md:pt-32 md:pb-24 lg:px-8 xl:px-12"
     >
       <div
-        class="mx-auto grid min-h-[400px] w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2"
+        class="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 lg:min-h-[400px] lg:grid-cols-2 lg:gap-12"
       >
         <h2 class="font-display text-4xl font-black text-white lg:text-6xl">
           Tu en as besoin
@@ -894,15 +894,15 @@ onUnmounted(() => {
 
         <div>
           <p
-            class="mb-4 text-xl font-bold uppercase tracking-widest text-white underline decoration-accent-500 decoration-[4px] underline-offset-[6px]"
+            class="mb-2 text-base font-bold uppercase tracking-widest text-white underline decoration-accent-500 decoration-[4px] underline-offset-[6px] md:mb-4 md:text-xl"
           >
             Parlons IA
           </p>
-          <p class="mb-6 text-3xl font-bold leading-tight text-white lg:text-4xl">
+          <p class="mb-3 text-2xl font-bold leading-tight text-white md:mb-6 md:text-3xl lg:text-4xl">
             L'IA accélère, l'humain décide.
           </p>
           <!-- TODO: texte a valider par les RH -->
-          <div class="space-y-4 text-lg leading-relaxed text-gray-300 lg:text-xl">
+          <div class="space-y-2 text-sm leading-relaxed text-gray-300 md:space-y-4 md:text-lg lg:text-xl">
             <p>
               Au sein de la BU Product, l'intelligence artificielle nous fait gagner un temps
               précieux sur les tâches répétitives : synthèse de recherches utilisateurs, exploration
@@ -1012,7 +1012,7 @@ onUnmounted(() => {
       id="offres"
       ref="jobsEl"
       data-theme="dark"
-      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-8 pt-24 pb-6 text-center sm:py-24 md:py-32 lg:px-24"
+      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-8 pt-24 pb-6 text-center sm:py-24 md:py-32 lg:px-12 lg:pt-24 lg:pb-8"
     >
       <div
         :class="
@@ -1022,7 +1022,7 @@ onUnmounted(() => {
         "
       >
         <h2
-          class="mt-2 mb-3 font-display text-3xl font-black text-white underline decoration-accent-500 decoration-[6px] underline-offset-8 sm:mb-6 md:text-6xl xl:text-7xl"
+          class="mt-2 mb-3 font-display text-2xl font-black text-white underline decoration-accent-500 decoration-[6px] underline-offset-8 sm:mb-6 sm:text-3xl md:text-6xl lg:mb-4"
         >
           REJOIGNEZ LA BU PRODUCT
         </h2>
@@ -1033,12 +1033,12 @@ onUnmounted(() => {
 
       <div
         v-if="productJobs.length > 0"
-        class="mx-auto mt-4 flex w-full max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto pb-4 hide-scrollbar sm:mt-10 md:grid md:grid-cols-3 md:gap-12 md:overflow-visible md:pb-0"
+        class="-mx-8 mt-4 flex max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto px-8 pb-4 hide-scrollbar sm:mt-10 lg:mx-auto lg:mt-6 lg:grid lg:w-full lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:px-0 lg:pb-0"
       >
         <div
           v-for="(job, index) in productJobs"
           :key="index"
-          class="relative flex w-[85vw] min-h-[260px] shrink-0 cursor-pointer snap-center flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none md:w-auto md:min-h-[400px] md:p-12 md:shadow-2xl"
+                    class="relative flex w-[75vw] min-h-[260px] shrink-0 cursor-pointer snap-center flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none sm:w-[60vw] lg:w-auto lg:min-h-[340px] lg:p-8 lg:shadow-2xl"
           :style="{ transitionDelay: isJobsVisible ? `${index * 150}ms` : '0ms' }"
           :class="
             isJobsVisible
@@ -1050,7 +1050,7 @@ onUnmounted(() => {
           <div>
             <router-link
               :to="{ name: 'offre-detail', params: { id: job.id } }"
-              class="block text-2xl font-bold text-[#000066] transition-colors hover:text-accent-500 md:text-3xl"
+              class="block text-xl font-bold text-[#000066] transition-colors hover:text-accent-500 sm:text-2xl"
               @click.stop
             >
               {{ job.title }}
@@ -1062,11 +1062,11 @@ onUnmounted(() => {
             {{ job.shortDescription }}
           </p>
 
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div class="mt-4 flex flex-wrap gap-3 pr-12 sm:mt-8 lg:mt-4">
             <span
               v-for="(stack, stackIndex) in job.stacks.slice(0, 3)"
               :key="stackIndex"
-              class="rounded-full bg-accent-500 px-4 py-2 text-sm font-bold text-white"
+              class="rounded-full bg-accent-500 px-4 py-2 text-sm font-bold text-black"
             >
               {{ stack }}
             </span>
@@ -1075,7 +1075,7 @@ onUnmounted(() => {
           <button
             type="button"
             aria-label="Voir la fiche complete de l'offre"
-            class="absolute bottom-6 right-6 hidden size-10 items-center justify-center rounded-full bg-[#000066] text-white transition-colors hover:bg-primary-700 md:flex"
+            class="absolute bottom-6 right-6 hidden size-10 items-center justify-center rounded-full bg-[#000066] text-white transition-colors hover:bg-primary-700 lg:flex"
             @click.stop="goToJob(job.id)"
           >
             <svg
@@ -1096,10 +1096,10 @@ onUnmounted(() => {
         spontanée !
       </p>
 
-      <div class="mt-4 flex w-full justify-center sm:mt-12">
+      <div class="mt-4 flex w-full justify-center sm:mt-12 lg:mt-6">
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-full bg-[#12D80A] px-10 py-4 text-lg font-bold text-[#000066] shadow-[0_10px_30px_rgba(18,216,10,0.3)] transition-transform hover:scale-105 md:text-xl"
+          class="inline-flex items-center gap-2 rounded-full bg-[#12D80A] px-8 py-3 text-base font-bold text-[#000066] shadow-[0_10px_30px_rgba(18,216,10,0.3)] transition-transform hover:scale-105 sm:px-10 sm:py-4 sm:text-lg md:text-xl"
           @click="router.push({ name: 'offres', query: { bu: 'Product' } })"
         >
           Découvrez plus d'offres

@@ -9,8 +9,8 @@ import TheFooter from '@/components/layout/TheFooter.vue'
 import { getMainNavEntries } from '@/features/navigation/mainNav'
 import { footerColumns, footerDescription } from '@/features/navigation/footerNav'
 import { useProfileStore } from '@/stores/useProfileStore'
-import imgCandidat from '@/assets/images/photos/f-it-01.jpg'
-import imgEntreprise from '@/assets/images/padel-equipe.jpg'
+import imgCandidat from '@/assets/images/photos/f-it-01.webp'
+import imgEntreprise from '@/assets/images/padel-equipe.webp'
 
 /**
  * Coquille de l'application : en-tête, contenu, pied de page.

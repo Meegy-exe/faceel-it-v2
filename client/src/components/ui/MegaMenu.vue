@@ -2,8 +2,8 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { onClickOutside } from '@vueuse/core'
-import logoDark from '@/assets/images/logo-bleu.png'
-import logoWhite from '@/assets/images/logo-blanc.png'
+import logoDark from '@/assets/images/logo-bleu-280.webp'
+import logoWhite from '@/assets/images/logo-blanc-280.webp'
 import type { NavItem } from '@/features/navigation/mainNav'
 
 const open = defineModel<boolean>('open', { default: false })
@@ -96,28 +96,112 @@ function closeMenu() {
 
 const HEADER_OFFSET_PX = 80
 
-const observedSections = ref<HTMLElement[]>([])
+/* Cache de géométrie : les bornes des sections ne sont mesurées (lecture de
+   layout) qu'au montage, au changement de route et quand un
+   `ResizeObserver`/`resize` signale un changement de taille. Le calcul du
+   thème actif, lui, ne relit plus que des offsets de défilement (`scrollTop`
+   / `scrollY`), qui ne forcent pas de reflow quand le layout est propre
+   (callback d'observer ou rAF). Tableau brut, hors `ref` : un proxy réactif
+   par section n'apporterait rien (jamais lu en template). */
+interface SectionBounds {
+  el: HTMLElement
+  /** Position dans le contenu du conteneur défilant (indépendante du scroll). */
+  offset: number
+  /** Conteneur défilant le plus proche ; `null` = le document. */
+  scroller: HTMLElement | null
+  /** Top du conteneur défilant dans le viewport au moment de la mesure
+   *  (0 pour le document), stable tant que la page ne défile pas ailleurs. */
+  scrollerTop: number
+}
+
+let sectionBounds: SectionBounds[] = []
+let rootDocTop = 0
 let observer: IntersectionObserver | null = null
+let resizeObserver: ResizeObserver | null = null
+let syncFrame = 0
+let measureFrame = 0
+
+function findScroller(el: HTMLElement): HTMLElement | null {
+  for (let node = el.parentElement; node; node = node.parentElement) {
+    const overflowY = getComputedStyle(node).overflowY
+    if (overflowY === 'auto' || overflowY === 'scroll') return node
+  }
+  return null
+}
+
+/** Seule fonction qui lit la géométrie (rects, styles calculés). */
+function measureSections(sections: HTMLElement[]) {
+  const scrollY = window.scrollY
+  rootDocTop = (props.scrollRoot?.getBoundingClientRect().top ?? 0) + scrollY
+  const scrollerCache = new Map<HTMLElement | null, { top: number; scrollTop: number }>()
+
+  sectionBounds = sections.map((el) => {
+    const scroller = findScroller(el)
+    let ref = scrollerCache.get(scroller)
+    if (!ref) {
+      ref = scroller
+        ? { top: scroller.getBoundingClientRect().top, scrollTop: scroller.scrollTop }
+        : { top: 0, scrollTop: scrollY }
+      scrollerCache.set(scroller, ref)
+    }
+    return {
+      el,
+      offset: el.getBoundingClientRect().top - ref.top + ref.scrollTop,
+      scroller,
+      scrollerTop: ref.top,
+    }
+  })
+}
+
+/* Les callbacks de l'IntersectionObserver peuvent s'enchaîner plusieurs fois
+   par frame : on les fusionne en une seule passe par frame. */
+function scheduleSyncActiveTheme() {
+  if (syncFrame) return
+  syncFrame = requestAnimationFrame(() => {
+    syncFrame = 0
+    syncActiveTheme()
+  })
+}
+
+/** Re-mesure fusionnée (resize, changement de taille d'une section). */
+function scheduleMeasure() {
+  if (measureFrame) return
+  measureFrame = requestAnimationFrame(() => {
+    measureFrame = 0
+    measureSections(sectionBounds.map((b) => b.el))
+    syncActiveTheme()
+  })
+}
 
 function syncActiveTheme() {
-  const sections = observedSections.value
-  if (sections.length === 0) return
+  if (sectionBounds.length === 0) return
 
-  const rootTop = props.scrollRoot?.getBoundingClientRect().top ?? 0
-  const line = rootTop + HEADER_OFFSET_PX
+  const scrollY = window.scrollY
+  const line = rootDocTop - scrollY + HEADER_OFFSET_PX
 
-  let active: HTMLElement | undefined
-  for (const section of sections) {
-    if (section.getBoundingClientRect().top <= line) active = section
+  let active: SectionBounds | undefined
+  for (const bounds of sectionBounds) {
+    const scrolled = bounds.scroller ? bounds.scroller.scrollTop : scrollY
+    const top = bounds.offset + bounds.scrollerTop - scrolled
+    // Sections empilées dans l'ordre du DOM : dès que l'une démarre sous la
+    // ligne, les suivantes aussi.
+    if (top > line) break
+    active = bounds
   }
 
-  isDarkTheme.value = (active ?? sections[0])?.dataset.theme !== 'light'
+  isDarkTheme.value = (active ?? sectionBounds[0])?.el.dataset.theme !== 'light'
 }
 
 function teardownObserver() {
   observer?.disconnect()
   observer = null
-  observedSections.value = []
+  resizeObserver?.disconnect()
+  resizeObserver = null
+  sectionBounds = []
+  if (syncFrame) cancelAnimationFrame(syncFrame)
+  if (measureFrame) cancelAnimationFrame(measureFrame)
+  syncFrame = 0
+  measureFrame = 0
 }
 
 function setupObserver() {
@@ -131,14 +215,22 @@ function setupObserver() {
     return
   }
 
-  observedSections.value = sections
-  observer = new IntersectionObserver(syncActiveTheme, {
+  observer = new IntersectionObserver(scheduleSyncActiveTheme, {
     root: props.scrollRoot ?? null,
     rootMargin: `-${HEADER_OFFSET_PX}px 0px 0px 0px`,
     threshold: 0,
   })
   sections.forEach((section) => observer?.observe(section))
 
+  if (typeof ResizeObserver !== 'undefined') {
+    // Le premier callback (observation initiale) re-mesure une fois : sans
+    // coût, la mesure synchrone ci-dessous couvre déjà le premier rendu.
+    resizeObserver = new ResizeObserver(scheduleMeasure)
+    sections.forEach((section) => resizeObserver?.observe(section))
+  }
+
+  // Mesure synchrone unique : évite tout flash de thème au premier rendu.
+  measureSections(sections)
   syncActiveTheme()
 }
 
@@ -154,8 +246,12 @@ function handleLogoClick() {
   }
 }
 
-onMounted(setupObserver)
+onMounted(() => {
+  setupObserver()
+  window.addEventListener('resize', scheduleMeasure, { passive: true })
+})
 onBeforeUnmount(() => {
+  window.removeEventListener('resize', scheduleMeasure)
   teardownObserver()
   clearTimeout(flashTimeout)
 })

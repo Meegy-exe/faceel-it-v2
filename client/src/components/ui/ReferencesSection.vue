@@ -233,7 +233,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div
-    class="flex h-full w-full flex-col justify-center py-8 [@media(max-height:650px)]:justify-between [@media(max-height:650px)]:pt-20 [@media(max-height:650px)]:pb-8 md:py-12"
+    class="flex h-full w-full flex-col justify-center py-8 max-[459px]:[@media(min-height:651px)]:pt-24 max-[459px]:[@media(min-height:651px)]:pb-6 md:[@media(min-height:651px)_and_(max-height:800px)]:pt-24 md:[@media(min-height:651px)_and_(max-height:800px)]:pb-10 [@media(max-height:650px)]:justify-between [@media(max-height:650px)]:pt-20 [@media(max-height:650px)]:pb-8 md:py-12"
   >
     <div
       ref="track1"
@@ -250,7 +250,7 @@ onBeforeUnmount(() => {
             class="shrink-0 transition-transform duration-300 hover:scale-105"
           >
             <div
-              class="flex h-20 [@media(max-height:650px)]:h-12 w-48 items-center justify-center md:h-24 md:w-56 xl:h-28 xl:w-64"
+              class="flex h-20 [@media(max-height:650px)]:h-12 max-[459px]:[@media(min-height:651px)]:h-16 md:[@media(min-height:651px)_and_(max-height:800px)]:h-20 w-48 max-[459px]:w-40 items-center justify-center md:h-24 md:w-56 xl:h-28 xl:w-64"
             >
               <img
                 :src="logo.src"
@@ -264,7 +264,9 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div class="my-32 text-center md:my-40">
+    <div
+      class="my-32 max-[459px]:[@media(min-height:651px)]:my-16 text-center md:my-40 md:[@media(min-height:651px)_and_(max-height:800px)]:my-20"
+    >
       <!-- fix contraste texte : bleu marine de la charte, plus solide que blue-500 -->
       <p class="text-lg md:text-xl lg:text-2xl font-bold uppercase tracking-wider text-primary-900">
         Ils nous font confiance dans les Hauts-de-France et au-delà
@@ -301,7 +303,7 @@ onBeforeUnmount(() => {
             class="shrink-0 transition-transform duration-300 hover:scale-105"
           >
             <div
-              class="flex h-20 [@media(max-height:650px)]:h-12 w-48 items-center justify-center md:h-24 md:w-56 xl:h-28 xl:w-64"
+              class="flex h-20 [@media(max-height:650px)]:h-12 max-[459px]:[@media(min-height:651px)]:h-16 md:[@media(min-height:651px)_and_(max-height:800px)]:h-20 w-48 max-[459px]:w-40 items-center justify-center md:h-24 md:w-56 xl:h-28 xl:w-64"
             >
               <img
                 :src="logo.src"
@@ -360,6 +362,14 @@ onBeforeUnmount(() => {
 .marquee-track:hover .marquee-left,
 .marquee-track:hover .marquee-right {
   animation-play-state: paused;
+}
+
+/* Mobile : fondu sur les bords latéraux plutôt qu'un tranchage net des logos
+   qui défilent (le débordement reste masqué, seul le bord s'adoucit). */
+@media (max-width: 459px) {
+  .marquee-track {
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

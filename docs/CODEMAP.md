@@ -18,8 +18,8 @@
  ├─→ `@/features/navigation/mainNav`
  ├─→ `@/features/navigation/footerNav`
  ├─→ `@/stores/useProfileStore`
- ├─→ `@/assets/images/photos/f-it-01.jpg`
- ├─→ `@/assets/images/padel-equipe.jpg`
+ ├─→ `@/assets/images/photos/f-it-01.webp`
+ ├─→ `@/assets/images/padel-equipe.webp`
 
 ### `src/router/routes.ts`
  ├─→ `./staticPrerenderRoutes`
@@ -51,10 +51,10 @@
  ├─→ `@/composables/useSeo`
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/assets/images/photos/velo-equipe.jpg`
- ├─→ `@/assets/images/padel-equipe.jpg`
- ├─→ `@/assets/images/photos/f-it-01.jpg`
- ├─→ `@/assets/images/photos/f-it-02.jpg`
- ├─→ `@/assets/images/photos/f-it-03.jpg`
+ ├─→ `@/assets/images/padel-equipe.webp`
+ ├─→ `@/assets/images/photos/f-it-01.webp`
+ ├─→ `@/assets/images/photos/f-it-02.webp`
+ ├─→ `@/assets/images/photos/f-it-03.webp`
 
 ### `src/views/StyleguideView.vue`
  ├─→ `@/components/ui/AnimatedBackground.vue`
@@ -80,7 +80,7 @@
  ├─→ `@/composables/useSeo`
 
 ### `src/views/DigitalView.vue`
- ├─→ `@/assets/images/photos/f-it-01.jpg`
+ ├─→ `@/assets/images/photos/f-it-01.webp`
  ├─→ `@/assets/images/photos/bus/digital/noemie.jpeg`
  ├─→ `@/assets/images/photos/bus/digital/stephanie.jpeg`
  ├─→ `@/assets/images/stacks/angular.svg`
@@ -116,10 +116,10 @@
  ├─→ `@/data/chatbotFlow`
  ├─→ `@/composables/useSeo`
  ├─→ `@/components/layout/TheFooter.vue`
- ├─→ `@/assets/images/padel-equipe.jpg`
+ ├─→ `@/assets/images/padel-equipe.webp`
 
 ### `src/views/ProductView.vue`
- ├─→ `@/assets/images/photos/f-it-02.jpg`
+ ├─→ `@/assets/images/photos/f-it-02.webp`
  ├─→ `@/assets/images/photos/faceel_04.jpeg`
  ├─→ `@/components/layout/TheFooter.vue`
  ├─→ `@/composables/useScrollReveal`
@@ -129,8 +129,8 @@
  ├─→ `@/components/layout/TheFooter.vue`
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
- ├─→ `@/assets/images/photos/paintball.jpg`
- ├─→ `@/assets/images/photos/afterwork.jpg`
+ ├─→ `@/assets/images/photos/paintball.webp`
+ ├─→ `@/assets/images/photos/afterwork.webp`
  ├─→ `@/assets/images/photos/lille.jpg`
 
 ### `src/views/ContactView.vue`
@@ -151,15 +151,15 @@
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
  ├─→ `@/assets/images/photos/velo-equipe.jpg`
- ├─→ `@/assets/images/photos/course-groupe.jpg`
+ ├─→ `@/assets/images/photos/course-groupe.webp`
 
 ### `src/views/OfferDetailView.vue`
  ├─→ `@/composables/useSeo`
  ├─→ `@/data/jobOffers`
- ├─→ `@/assets/images/photos/f-it-01.jpg`
- ├─→ `@/assets/images/photos/f-it-02.jpg`
- ├─→ `@/assets/images/photos/f-it-03.jpg`
- ├─→ `@/assets/images/photos/afterwork.jpg`
+ ├─→ `@/assets/images/photos/f-it-01.webp`
+ ├─→ `@/assets/images/photos/f-it-02.webp`
+ ├─→ `@/assets/images/photos/f-it-03.webp`
+ ├─→ `@/assets/images/photos/afterwork.webp`
 
 ### `src/views/EnterpriseView.vue`
  ├─→ `@/components/ui/ReferencesSection.vue`
@@ -193,7 +193,7 @@
 
 ### `src/views/auth/LoginView.vue`
  ├─→ `@/components/layout/TheFooter.vue`
- ├─→ `@/assets/images/photos/afterwork.jpg`
+ ├─→ `@/assets/images/photos/afterwork.webp`
 
 ### `src/views/auth/RegisterView.vue`
  ├─→ `@/assets/images/photos/lille.jpg`
@@ -274,8 +274,8 @@
  ├─→ `./types`
 
 ### `src/components/ui/MegaMenu.vue`
- ├─→ `@/assets/images/logo-bleu.png`
- ├─→ `@/assets/images/logo-blanc.png`
+ ├─→ `@/assets/images/logo-bleu-280.webp`
+ ├─→ `@/assets/images/logo-blanc-280.webp`
  ├─→ `@/features/navigation/mainNav`
 
 ### `src/components/ui/BaseButton.vue`
@@ -286,14 +286,14 @@
 
 ### `src/components/home/EventsSection.vue`
  ├─→ `@/composables/useScrollReveal`
- ├─→ `@/assets/images/photos/afterwork.jpg`
- ├─→ `@/assets/images/photos/paintball.jpg`
- ├─→ `@/assets/images/photos/course-groupe.jpg`
- ├─→ `@/assets/images/photos/course-solo.jpg`
- ├─→ `@/assets/images/padel-equipe.jpg`
- ├─→ `@/assets/images/photos/f-it-01.jpg`
- ├─→ `@/assets/images/photos/f-it-02.jpg`
- ├─→ `@/assets/images/photos/f-it-03.jpg`
+ ├─→ `@/assets/images/photos/afterwork.webp`
+ ├─→ `@/assets/images/photos/paintball.webp`
+ ├─→ `@/assets/images/photos/course-groupe.webp`
+ ├─→ `@/assets/images/photos/course-solo.webp`
+ ├─→ `@/assets/images/padel-equipe.webp`
+ ├─→ `@/assets/images/photos/f-it-01.webp`
+ ├─→ `@/assets/images/photos/f-it-02.webp`
+ ├─→ `@/assets/images/photos/f-it-03.webp`
 
 ### `src/components/home/UseCasesSection.vue`
  ├─→ `@/composables/useScrollReveal`
@@ -301,6 +301,10 @@
 ### `src/components/home/BuSection.vue`
  ├─→ `@/assets/images/photos/bus/digital/noemie.jpeg`
  ├─→ `@/assets/images/photos/bus/digital/stephanie.jpeg`
+ ├─→ `@/assets/images/photos/bus/data-ia/robin_rins_presentation.webp`
+ ├─→ `@/assets/images/photos/bus/data-ia/lena.webp`
+ ├─→ `@/assets/images/photos/bus/product/leatitia.webp`
+ ├─→ `@/assets/images/photos/bus/product/victoire.webp`
 
 ### `src/layouts/AdminLayout.vue`
  ├─→ `@/stores/useAuthStore`

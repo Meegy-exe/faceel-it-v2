@@ -3,8 +3,8 @@ import { useTemplateRef } from 'vue'
 import TheFooter from '@/components/layout/TheFooter.vue'
 import { scrollRevealClass, useScrollReveal } from '@/composables/useScrollReveal'
 import { useSeo } from '@/composables/useSeo'
-import photoPaintball from '@/assets/images/photos/paintball.jpg'
-import photoAfterwork from '@/assets/images/photos/afterwork.jpg'
+import photoPaintball from '@/assets/images/photos/paintball.webp'
+import photoAfterwork from '@/assets/images/photos/afterwork.webp'
 import photoLille from '@/assets/images/photos/lille.jpg'
 
 /**

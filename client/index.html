@@ -7,6 +7,10 @@
     <!-- Les meta SEO par page (useSeo.ts, sur @unhead/vue) sont figées dans
          le HTML statique par le pré-rendu vite-ssg au build (arbitrage n°5,
          réglé - cf. ssgOptions dans vite.config.ts). -->
+    <!-- Préchargement des seules graisses du premier écran (corps 400, titres
+         800), sous-ensemble latin : coupe la chaîne CSS -> woff2. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource/poppins/files/poppins-latin-800-normal.woff2" />
     <title>Faceel-IT</title>
   </head>
   <body>

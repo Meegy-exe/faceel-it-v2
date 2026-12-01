@@ -3,7 +3,7 @@ import { ref, computed, nextTick, watch } from 'vue'
 import { chatFlow } from '@/data/chatbotFlow'
 import { useSeo } from '@/composables/useSeo'
 import TheFooter from '@/components/layout/TheFooter.vue'
-import teamPhoto from '@/assets/images/padel-equipe.jpg'
+import teamPhoto from '@/assets/images/padel-equipe.webp'
 
 useSeo({
   title: 'Discutons - Faceelbot, ESN à Wasquehal',

@@ -3,10 +3,10 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useSeo } from '@/composables/useSeo'
 import { OFFERS } from '@/data/jobOffers'
-import photoDataIa from '@/assets/images/photos/f-it-01.jpg'
-import photoDigital from '@/assets/images/photos/f-it-02.jpg'
-import photoProduct from '@/assets/images/photos/f-it-03.jpg'
-import photoCloudDevops from '@/assets/images/photos/afterwork.jpg'
+import photoDataIa from '@/assets/images/photos/f-it-01.webp'
+import photoDigital from '@/assets/images/photos/f-it-02.webp'
+import photoProduct from '@/assets/images/photos/f-it-03.webp'
+import photoCloudDevops from '@/assets/images/photos/afterwork.webp'
 
 const route = useRoute()
 

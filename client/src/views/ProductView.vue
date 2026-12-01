@@ -3,7 +3,7 @@ import { computed, onMounted, onUnmounted, ref, useTemplateRef } from 'vue'
 import { useRouter } from 'vue-router'
 import type { RouteLocationRaw } from 'vue-router'
 // TODO: remplacer par la photo de l'équipe Product (assets/images/photos/bus/product/ est vide)
-import imgHero from '@/assets/images/photos/f-it-02.jpg'
+import imgHero from '@/assets/images/photos/f-it-02.webp'
 import imgFaceel04 from '@/assets/images/photos/faceel_04.jpeg'
 import TheFooter from '@/components/layout/TheFooter.vue'
 import { scrollRevealClass, useScrollReveal } from '@/composables/useScrollReveal'

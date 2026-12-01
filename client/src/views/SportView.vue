@@ -4,10 +4,10 @@ import TheFooter from '@/components/layout/TheFooter.vue'
 import { useSeo } from '@/composables/useSeo'
 import { scrollRevealClass, useScrollReveal } from '@/composables/useScrollReveal'
 import photoVeloEquipe from '@/assets/images/photos/velo-equipe.jpg'
-import photoPadelEquipe from '@/assets/images/padel-equipe.jpg'
-import photoFit01 from '@/assets/images/photos/f-it-01.jpg'
-import photoFit02 from '@/assets/images/photos/f-it-02.jpg'
-import photoFit03 from '@/assets/images/photos/f-it-03.jpg'
+import photoPadelEquipe from '@/assets/images/padel-equipe.webp'
+import photoFit01 from '@/assets/images/photos/f-it-01.webp'
+import photoFit02 from '@/assets/images/photos/f-it-02.webp'
+import photoFit03 from '@/assets/images/photos/f-it-03.webp'
 
 useSeo({
   title: 'Sport & sponsoring',

@@ -16,7 +16,8 @@ const profileStore = useProfileStore()
 
 useSeo({
   title: 'Accueil',
-  fullTitle: 'Faceel-IT - ESN à Wasquehal (métropole lilloise) : Data, IA et Transformation digitale',
+  fullTitle:
+    'Faceel-IT - ESN à Wasquehal (métropole lilloise) : Data, IA et Transformation digitale',
   description:
     'ESN à Wasquehal, au coeur de la métropole lilloise, Faceel-IT accompagne les entreprises ' +
     'des Hauts-de-France : Data, Intelligence Artificielle, développement web et applications ' +
@@ -438,7 +439,6 @@ onBeforeUnmount(() => {
         :class="isFirstVisit ? 'animate-hero-text-delayed' : 'animate-hero-text'"
       >
         <div>
-
           <div
             class="mt-6 min-h-[140px] md:min-h-[180px] lg:min-h-[220px] flex items-center max-sm:w-[320px] max-sm:overflow-hidden"
           >
@@ -446,7 +446,9 @@ onBeforeUnmount(() => {
               class="flex max-w-7xl flex-col items-start gap-y-2 animate-fade-up motion-reduce:animate-none font-display text-5xl leading-[1.1] font-extrabold tracking-tight text-balance sm:text-6xl md:text-7xl lg:text-8xl drop-shadow-xl max-sm:text-2xl max-sm:leading-tight"
             >
               <!-- seo local : contexte geo stable, hors phrase animee -->
-              <span class="sr-only">Faceel-IT, ESN à Wasquehal, dans la métropole lilloise, Hauts-de-France.</span>
+              <span class="sr-only"
+                >Faceel-IT, ESN à Wasquehal, dans la métropole lilloise, Hauts-de-France.</span
+              >
               <span class="sr-only">{{ heroFullText }}</span>
               <span class="block text-white max-sm:whitespace-nowrap" aria-hidden="true">
                 {{ typedMain || '\u200B'
@@ -475,7 +477,7 @@ onBeforeUnmount(() => {
     <section
       id="valeurs"
       data-theme="dark"
-      class="relative overflow-hidden h-dvh shrink-0 w-full snap-start snap-always flex flex-col bg-[#000066] px-4 pt-36 [@media(max-height:850px)]:pt-24 [@media(max-height:568px)]:pt-10 pb-8 [@media(max-height:568px)]:pb-4 text-white sm:px-6 lg:px-8 xl:px-12"
+      class="relative overflow-hidden h-dvh shrink-0 w-full snap-start snap-always flex flex-col bg-[#000066] px-4 pt-36 [@media(max-height:850px)]:pt-24 max-[459px]:[@media(max-height:690px)]:pt-20 [@media(max-height:568px)]:pt-10 pb-8 max-[459px]:[@media(max-height:690px)]:pb-4 [@media(max-height:568px)]:pb-4 text-white sm:px-6 lg:px-8 xl:px-12"
     >
       <div class="relative z-10 flex flex-1 flex-col w-full">
         <header
@@ -489,15 +491,15 @@ onBeforeUnmount(() => {
             Nos valeurs
           </h2>
           <p
-            class="mt-4 w-full text-lg leading-relaxed text-white [@media(max-height:568px)]:text-sm [@media(max-height:568px)]:leading-tight"
+            class="mt-4 w-full text-lg max-[459px]:text-base max-[459px]:[@media(max-height:690px)]:text-sm max-[459px]:leading-snug leading-relaxed text-white [@media(max-height:568px)]:text-sm [@media(max-height:568px)]:leading-tight"
           >
             Faceel-it est plus qu'une ESN française et indépendante, basée à Wasquehal, dans la
-            métropole lilloise, c'est une équipe qui se construit autour des valeurs du sport qui nous font
-            avancer ensemble.
+            métropole lilloise, c'est une équipe qui se construit autour des valeurs du sport qui
+            nous font avancer ensemble.
           </p>
         </header>
 
-        <div class="relative flex-1 w-full mt-8 [@media(max-height:568px)]:mt-1">
+        <div class="relative flex-1 w-full mt-8 max-[459px]:mt-3 [@media(max-height:568px)]:mt-1">
           <!-- Core Glow halo lumineux centré derrière la slide active, donc
              relatif au carrousel lui-même (et non à toute la section, sous
              peine d'être décalé par le <header> au-dessus). Pulsation

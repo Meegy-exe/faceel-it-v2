@@ -190,12 +190,15 @@ onBeforeUnmount(() => {
       class="relative my-auto flex w-full items-center overflow-hidden"
       :class="
         arrowBelowOnMobile
-          ? 'flex-col max-[459px]:gap-4 [@media(max-height:568px)]:gap-1 sm:flex-row'
+          ? 'flex-col max-[459px]:gap-4 max-[459px]:overflow-x-clip max-[459px]:overflow-y-visible [@media(max-height:568px)]:gap-1 sm:flex-row'
           : ''
       "
     >
       <!-- Piste avec les MÊMES paddings que les en-têtes de HomeView -->
-      <div class="relative h-[250px] w-full px-4 md:px-24 lg:px-28">
+      <div
+        class="relative h-[250px] w-full px-4 md:px-24 lg:px-28"
+        :class="arrowBelowOnMobile ? 'max-[459px]:[@media(max-height:690px)]:h-[235px]' : ''"
+      >
         <div class="relative h-full w-full">
           <div
             v-for="(_, index) in count"

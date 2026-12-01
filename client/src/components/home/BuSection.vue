@@ -55,7 +55,7 @@ const MEMBERS: Record<BuSlug, [Member, Member]> = {
       role: 'Directeur BU Data & IA',
       photo: imgRobin,
       photoAlt: 'Robin Rins, Directeur BU Data & IA chez Faceel-IT à Lille',
-      quote: ['[Citation à venir]'],
+      quote: ['« Des missions variées, des technologies modernes', 'et le goût de l’exigence. »'],
     },
     {
       id: 'di2',
@@ -64,7 +64,7 @@ const MEMBERS: Record<BuSlug, [Member, Member]> = {
       photo: imgLena,
       photoAlt:
         'Lena Lebecq, Responsable RH BU Data & IA chez Faceel-IT dans la métropole lilloise',
-      quote: ['[Citation à venir]'],
+      quote: ["« L'exigence dans la méthode, la bienveillance", 'dans la relation. »'],
     },
   ],
   digital: [
@@ -205,7 +205,7 @@ onBeforeUnmount(stopAutoSlide)
   <section
     id="business-units"
     data-theme="light"
-    class="h-dvh shrink-0 w-full snap-start snap-always flex flex-col bg-light px-4 pt-20 md:pt-36 [@media(max-height:850px)]:pt-20 md:[@media(max-height:850px)]:pt-28 pb-8 sm:px-6 lg:px-8 xl:px-12"
+    class="h-dvh shrink-0 w-full snap-start snap-always flex flex-col bg-light px-4 pt-20 md:pt-36 [@media(max-height:850px)]:pt-20 md:[@media(max-height:850px)]:pt-28 pb-8 max-[459px]:[@media(max-height:690px)]:pb-3 sm:px-6 lg:px-8 xl:px-12"
   >
     <header class="w-full max-w-5xl lg:max-w-none px-0 md:px-24 2xl:px-28">
       <h2
@@ -228,7 +228,7 @@ onBeforeUnmount(stopAutoSlide)
          + trait vert DA en décor (accent-500 ne tient que 1,9:1 en texte sur
          fond clair). Inactif : primary-900/70, solide sur fond clair. -->
     <div
-      class="flex w-full justify-between items-end mt-8 mb-8 px-4 md:px-24 2xl:px-28 max-[459px]:hidden"
+      class="flex w-full justify-between items-end mt-8 mb-8 2xl:mt-6 2xl:mb-6 px-4 md:px-24 2xl:px-28 max-[459px]:hidden"
     >
       <h3
         v-for="(tab, index) in TABS"
@@ -257,14 +257,14 @@ onBeforeUnmount(stopAutoSlide)
         <!-- Nom/poste/citation : copie compacte, visible uniquement sous
              985px, où le texte se retrouvait coincé entre les deux cartes
              (cf. zone centrale ci-dessous, cachée à cette largeur). -->
-        <div class="mb-4 max-w-32 text-center min-[985px]:hidden">
+        <div class="mb-4 max-w-32 min-[630px]:max-w-64 text-center min-[985px]:hidden">
           <p class="text-sm font-bold text-primary-950">{{ leftMember.name }}</p>
           <!-- fix wcag contrast : /50 ne tenait pas le ratio 4.5 sur bg-light -->
           <p class="text-[11px] font-medium text-primary-900/70">{{ leftMember.role }}</p>
           <Transition name="fade" mode="out-in">
             <p
               :key="leftMember.id"
-              class="mt-1 min-h-[72px] text-xs italic leading-snug text-primary-900/80 transition-all duration-300 ease-in-out"
+              class="mt-1 min-h-[72px] text-xs min-[630px]:text-sm italic leading-snug text-primary-900/80 transition-all duration-300 ease-in-out"
             >
               <span v-for="(line, idx) in leftMember.quote" :key="idx" class="block">{{
                 line
@@ -283,7 +283,7 @@ onBeforeUnmount(stopAutoSlide)
         >
           <div :key="activeBUIndex" class="flex flex-col items-center">
             <div
-              class="w-32 h-48 min-[985px]:w-48 min-[985px]:h-72 2xl:w-[320px] 2xl:h-[480px] bg-primary-950 rounded-2xl shadow-[-40px_20px_50px_-15px_rgba(0,0,50,0.4)] flex items-center justify-center overflow-hidden"
+              class="w-32 h-48 min-[985px]:w-48 min-[985px]:h-72 2xl:w-[270px] 2xl:h-[405px] bg-primary-950 rounded-2xl shadow-[-40px_20px_50px_-15px_rgba(0,0,50,0.4)] flex items-center justify-center overflow-hidden"
             >
               <img
                 v-if="leftMember.photo"
@@ -314,7 +314,7 @@ onBeforeUnmount(stopAutoSlide)
              à ses coins plutôt que distribués en flex : élimine toute
              dépendance aux conteneurs flex environnants. -mt-2/-mb-2 :
              compensation optique du line-height. -->
-        <div class="relative w-full h-48 min-[985px]:h-72 2xl:h-[480px]">
+        <div class="relative w-full h-48 min-[985px]:h-72 2xl:h-[405px]">
           <div class="-mt-2 absolute inset-x-0 top-0 w-full px-4 text-left">
             <p class="text-base 2xl:text-2xl font-bold text-primary-950 mb-1">
               {{ leftMember.name }}
@@ -371,7 +371,7 @@ onBeforeUnmount(stopAutoSlide)
         >
           <div :key="activeBUIndex" class="flex flex-col items-center">
             <div
-              class="w-32 h-48 min-[985px]:w-48 min-[985px]:h-72 2xl:w-[320px] 2xl:h-[480px] bg-primary-950 rounded-2xl shadow-[40px_20px_50px_-15px_rgba(0,0,50,0.4)] flex items-center justify-center overflow-hidden"
+              class="w-32 h-48 min-[985px]:w-48 min-[985px]:h-72 2xl:w-[270px] 2xl:h-[405px] bg-primary-950 rounded-2xl shadow-[40px_20px_50px_-15px_rgba(0,0,50,0.4)] flex items-center justify-center overflow-hidden"
             >
               <img
                 v-if="rightMember.photo"
@@ -390,13 +390,13 @@ onBeforeUnmount(stopAutoSlide)
           </div>
         </Transition>
         <!-- Nom/poste/citation : copie compacte, sous la carte, sous 985px uniquement. -->
-        <div class="mt-4 max-w-32 text-center min-[985px]:hidden">
+        <div class="mt-4 max-w-32 min-[630px]:max-w-64 text-center min-[985px]:hidden">
           <p class="text-sm font-bold text-primary-950">{{ rightMember.name }}</p>
           <p class="text-[11px] font-medium text-primary-900/70">{{ rightMember.role }}</p>
           <Transition name="fade" mode="out-in">
             <p
               :key="rightMember.id"
-              class="mt-1 min-h-[72px] text-xs italic leading-snug text-primary-900/80 transition-all duration-300 ease-in-out"
+              class="mt-1 min-h-[72px] text-xs min-[630px]:text-sm italic leading-snug text-primary-900/80 transition-all duration-300 ease-in-out"
             >
               <span v-for="(line, idx) in rightMember.quote" :key="idx" class="block">{{
                 line
@@ -426,12 +426,12 @@ onBeforeUnmount(stopAutoSlide)
             <!-- accent-700, pas accent-500 : 1,9:1 sur blanc, sous le seuil
                  WCAG même en grand gras (cf. sélecteur desktop ci-dessus). -->
             <div
-              class="mb-4 [@media(max-height:690px)]:mb-2 flex items-center justify-center gap-2 text-center font-display text-4xl font-black text-accent-700"
+              class="mb-4 [@media(max-height:690px)]:mb-2 flex items-center justify-center gap-2 text-center font-display text-4xl [@media(max-height:690px)]:text-3xl font-black text-accent-700"
             >
               {{ currentMobileProfile.buLabel }}
             </div>
             <div
-              class="flex h-[clamp(200px,40dvh,350px)] w-52 shrink min-h-0 items-center justify-center overflow-hidden rounded-2xl bg-primary-950 [@media(max-height:690px)]:max-h-[25dvh]"
+              class="flex h-[clamp(200px,40dvh,350px)] w-52 shrink min-h-0 items-center justify-center overflow-hidden rounded-2xl bg-primary-950 [@media(max-height:690px)]:max-h-[34dvh] [@media(max-height:690px)]:w-40"
             >
               <img
                 v-if="currentMobileProfile.photo"
@@ -449,7 +449,7 @@ onBeforeUnmount(stopAutoSlide)
             </div>
 
             <div
-              class="mt-4 [@media(max-height:690px)]:mt-2 min-h-[160px] w-full max-w-[18rem] flex flex-col justify-start text-center"
+              class="mt-4 [@media(max-height:690px)]:mt-2 min-h-[160px] w-full max-w-[21rem] flex flex-col justify-start text-center"
             >
               <p class="text-xl font-bold text-primary-950">{{ currentMobileProfile.name }}</p>
               <p class="text-sm font-medium text-primary-900/70">{{ currentMobileProfile.role }}</p>
@@ -467,7 +467,7 @@ onBeforeUnmount(stopAutoSlide)
         <button
           type="button"
           aria-label="Profil suivant"
-          class="absolute right-2 top-36 z-10 -translate-y-1/2 inline-flex size-10 items-center justify-center rounded-full text-primary-900 transition-colors duration-200 hover:bg-primary-900/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary-900 motion-reduce:transition-none"
+          class="absolute right-2 top-36 [@media(max-height:690px)]:top-40 z-10 -translate-y-1/2 inline-flex size-10 items-center justify-center rounded-full text-primary-900 transition-colors duration-200 hover:bg-primary-900/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary-900 motion-reduce:transition-none"
           @click="handleNextMobileCardClick"
         >
           <svg class="size-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">

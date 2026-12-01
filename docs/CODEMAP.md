@@ -87,6 +87,8 @@
  ├─→ `@/assets/images/photos/f-it-01.webp`
  ├─→ `@/assets/images/photos/bus/digital/noemie.jpeg`
  ├─→ `@/assets/images/photos/bus/digital/stephanie.jpeg`
+ ├─→ `@/assets/video/temoignage_quentin_cheruel.mp4`
+ ├─→ `@/assets/video/temoignage_romain_senechal.mp4`
  ├─→ `@/assets/images/stacks/angular.svg`
  ├─→ `@/assets/images/stacks/docker.svg`
  ├─→ `@/assets/images/stacks/java.svg`

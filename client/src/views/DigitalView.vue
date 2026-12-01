@@ -4,6 +4,8 @@ import { useRouter } from 'vue-router'
 import imgHero from '@/assets/images/photos/f-it-01.webp'
 import imgNoemie from '@/assets/images/photos/bus/digital/noemie.jpeg'
 import imgStephanie from '@/assets/images/photos/bus/digital/stephanie.jpeg'
+import videoQuentin from '@/assets/video/temoignage_quentin_cheruel.mp4'
+import videoRomain from '@/assets/video/temoignage_romain_senechal.mp4'
 import imgAngular from '@/assets/images/stacks/angular.svg'
 import imgDocker from '@/assets/images/stacks/docker.svg'
 import imgJava from '@/assets/images/stacks/java.svg'
@@ -119,23 +121,16 @@ const approcheEl = useTemplateRef<HTMLElement>('approcheEl')
 const approcheReveal = useScrollReveal(approcheEl)
 const isApprocheVisible = computed(() => approcheReveal.value !== 'hidden')
 
-const testimonials = [
-  "Témoignage générique illustrant l'expérience d'un collaborateur ou d'un client de cette Business Unit.",
-  'Deuxieme témoignage générique mettant en avant un autre aspect de la Business Unit Digital.',
-  'Troisieme témoignage générique, pour varier le discours affiche sur cette section.',
+/* Vidéos de collaborateurs (section « Paroles de collaborateurs »).
+   TODO: faire valider par les RH le choix des 2 collaborateurs pour la BU
+   Digital et l'orthographe de « Quentin Cheruel » (repris du nom de fichier).
+   - Quentin Cheruel : poste repris de `BoulangerView.vue` (« Quentin C. »,
+     Développeur Android), à confirmer.
+   - Romain Sénéchal : nom et poste fournis (Développeur Full Stack). */
+const COLLAB_VIDEOS: { name: string; role: string; src: string }[] = [
+  { name: 'Quentin Cheruel', role: 'Développeur Android', src: videoQuentin },
+  { name: 'Romain Sénéchal', role: 'Développeur Full Stack', src: videoRomain },
 ]
-const activeTestimonial = ref(0)
-let testimonialInterval: ReturnType<typeof setInterval> | undefined
-
-onMounted(() => {
-  testimonialInterval = setInterval(() => {
-    activeTestimonial.value = (activeTestimonial.value + 1) % testimonials.length
-  }, 4500)
-})
-
-onUnmounted(() => {
-  clearInterval(testimonialInterval)
-})
 
 interface Stack {
   name: string
@@ -619,81 +614,48 @@ function goToSelectedJobDetail() {
       </div>
     </section>
 
-    <!-- SECTION 3 (Wireframe 7) - photo empilée à gauche, témoignage à droite. -->
+    <!-- SECTION 3 - « Paroles de collaborateurs » : 2 vidéos, sans témoignage
+         écrit pour le moment (l'ancien placeholder photo + citation générique
+         est remplacé). Côte à côte à partir de `lg` (1024px, tablette paysage
+         incluse), empilées en dessous. La largeur de chaque vidéo est bornée
+         par la hauteur d'écran (cf. `.paroles-item` dans le <style>) : la
+         section tient dans `100dvh` sans rognage sous le header fixe ni sous la
+         bulle « it ». `preload="metadata"` : les fichiers font ~15 Mo. -->
     <section
       id="temoignage"
       data-theme="dark"
-      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] grid grid-cols-1 pt-24 lg:grid-cols-2 lg:pt-0"
+      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center px-4 pt-20 pb-6 sm:px-6 md:pt-24 md:pb-24 lg:px-8"
     >
-      <div class="flex items-center justify-center px-8 pb-6 lg:px-24 lg:py-12">
-        <div class="relative aspect-square max-h-[220px] w-full max-w-md md:max-h-[300px] lg:max-h-none lg:max-w-xl [@media(max-height:700px)]:max-h-[150px]">
-          <div
-            class="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl bg-gray-100"
-            aria-hidden="true"
-          />
-          <div
-            class="relative flex h-full w-full items-center justify-center rounded-3xl border border-gray-300 bg-white"
-          >
-            <p class="text-lg font-semibold text-gray-800">Photo</p>
-          </div>
-        </div>
-      </div>
-
       <div
-        class="relative z-10 flex flex-col justify-center overflow-hidden px-8 pb-6 lg:px-24 lg:py-12"
-      >
+        class="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[80%] w-[90%] max-w-4xl -translate-x-1/2 -translate-y-1/2 rounded-[4rem] bg-primary-500/30 blur-[80px]"
+        aria-hidden="true"
+      />
+
+      <div class="mx-auto w-full max-w-[1400px]">
+        <h2
+          class="text-center font-display text-2xl font-black text-white sm:text-3xl md:text-4xl lg:text-5xl"
+        >
+          Paroles de collaborateurs
+        </h2>
+
         <div
-          class="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[80%] w-[90%] max-w-2xl -translate-x-1/2 -translate-y-1/2 rounded-[4rem] bg-primary-500/30 blur-[80px]"
-          aria-hidden="true"
-        />
-
-        <p class="text-sm font-bold uppercase tracking-widest text-accent-500">Surtitre</p>
-
-        <div class="mt-4 flex flex-col md:mt-6">
-          <span
-            class="self-start font-display text-4xl md:text-6xl font-black leading-none text-white"
-            aria-hidden="true"
-          >
-            &ldquo;
-          </span>
-          <!-- hauteur fixe pour que le changement de citation ne bouge pas la mise en page -->
-          <div class="flex h-32 flex-col justify-center md:h-48">
-            <Transition mode="out-in" name="slide-fade">
-              <p
-                :key="activeTestimonial"
-                class="mx-auto max-w-md text-center text-lg md:text-xl leading-relaxed text-white"
-              >
-                {{ testimonials[activeTestimonial] }}
-              </p>
-            </Transition>
-          </div>
-          <span
-            class="self-end font-display text-4xl md:text-6xl font-black leading-none text-white"
-            aria-hidden="true"
-          >
-            &rdquo;
-          </span>
-        </div>
-
-        <div class="mt-4 md:mt-6">
-          <p class="font-semibold text-white">Nom Prénom</p>
-          <p class="text-sm text-blue-200">Poste</p>
-        </div>
-
-        <!-- Navigation visuelle : trait plein, deux segments pointillés, flèche -->
-        <div class="mt-4 flex items-center gap-2 md:mt-8">
-          <span class="h-0.5 w-10 bg-accent-500" aria-hidden="true" />
-          <span class="h-0 w-6 border-t-2 border-dashed border-accent-500" aria-hidden="true" />
-          <span class="h-0 w-6 border-t-2 border-dashed border-accent-500" aria-hidden="true" />
-          <svg class="size-5 text-accent-500" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M5 12h14M13 6l6 6-6 6"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+          class="paroles-grid mt-4 flex flex-col items-center gap-4 md:mt-8 lg:flex-row lg:items-start lg:justify-center lg:gap-8"
+        >
+          <figure v-for="video in COLLAB_VIDEOS" :key="video.name" class="paroles-item">
+            <!-- TODO: sous-titres (<track kind="captions">) à fournir avec les vidéos. -->
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              :src="video.src"
+              :aria-label="'Témoignage vidéo de ' + video.name"
+              class="aspect-video w-full rounded-2xl border border-white/15 bg-black object-cover shadow-2xl shadow-black/30"
             />
-          </svg>
+            <figcaption class="mt-2 text-center">
+              <span class="block font-semibold text-white">{{ video.name }}</span>
+              <span v-if="video.role" class="block text-sm text-blue-200">{{ video.role }}</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -1072,14 +1034,28 @@ function goToSelectedJobDetail() {
   opacity: 0;
 }
 
-.slide-fade-enter-active,
-.slide-fade-leave-active {
-  transition: all 0.3s ease;
+/* Section « Paroles de collaborateurs » : la largeur de chaque vidéo (16:9) est
+   bornée par la hauteur d'écran pour que la section tienne dans `100dvh`.
+   `--vid-reserve` = hauteur de tout ce qui n'est pas vidéo (padding haut sous
+   la navbar, titre, marges, légendes, padding bas dont la bulle « it »).
+   Empilées (< 1024px) : 2 vidéos se partagent `100dvh - reserve`, d'où
+   `x 8/9` (= 16/9 / 2). Côte à côte (>= 1024px) : une seule vidéo en hauteur.
+   Valeurs estimées, non mesurées au navigateur. */
+.paroles-item {
+  --vid-reserve: 17rem;
+  width: min(100%, 40rem, calc((100dvh - var(--vid-reserve)) * 8 / 9));
 }
 
-.slide-fade-enter-from,
-.slide-fade-leave-to {
-  opacity: 0;
-  transform: translateX(30px);
+@media (min-width: 768px) {
+  .paroles-item {
+    --vid-reserve: 27rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .paroles-item {
+    --vid-reserve: 20rem;
+    width: min(calc(50% - 1rem), calc((100dvh - var(--vid-reserve)) * 16 / 9));
+  }
 }
 </style>

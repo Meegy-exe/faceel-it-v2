@@ -37,26 +37,24 @@ const props = withDefaults(
 // sans anim footer : prop explicite ou route marquee staticFooter (ex: offres)
 const isStaticFooter = computed(() => props.disableAnimation || route.meta.staticFooter === true)
 
-/**
- * `fullPageScroll` ne donne PAS le même rendu à toutes les tailles d'écran :
- *  - mobile/tablette (< `lg`) : bleu et blanc restent deux écrans `h-dvh
- *    snap-start` indépendants (validé sur plusieurs itérations) ;
- *  - desktop (`lg:`) : le `<footer>` lui-même est verrouillé à `lg:h-dvh` et
- *    devient l'unique point d'ancrage snap (cf. `lg:snap-start` plus bas) ;
- *    `lg:snap-align-none` retire CHAQUE section de ce rôle individuellement,
- *    et `lg:flex-1` force bleu/blanc à se partager exactement 50/50 cette
- *    hauteur verrouillée (plus de `lg:h-auto` : la hauteur n'est plus dictée
- *    par le contenu).
+/*
+  * `fullPageScroll` ne donne PAS le même rendu à toutes les tailles d'écran :
+  *  - mobile (< `md`) : bleu et blanc restent deux écrans `h-dvh snap-start`
+  *    indépendants ;
+  *  - tablette/desktop (`md:`) : le `<footer>` est verrouillé à `md:h-dvh` et
+  *    devient l'unique point d'ancrage snap ; le blanc prend la hauteur de son
+  *    contenu (`md:h-auto`), le bleu prend le reste (`md:flex-1`) avec un
+  *    padding haut pour passer sous le header fixe.
  */
 const blueSectionClass = computed(() =>
   props.fullPageScroll
-    ? 'relative isolate h-dvh shrink-0 w-full snap-start snap-always lg:flex lg:flex-1 lg:flex-col lg:justify-center lg:snap-align-none overflow-hidden flex flex-col justify-center [@media(max-height:568px)]:justify-end bg-[#000066] text-white'
+    ? 'relative isolate h-dvh shrink-0 w-full snap-start snap-always md:flex md:flex-1 md:flex-col md:justify-center md:snap-align-none md:pt-16 lg:pt-20 overflow-hidden flex flex-col justify-center [@media(max-height:568px)]:justify-end bg-[#000066] text-white'
     : 'relative isolate w-full flex-1 flex flex-col justify-center overflow-hidden bg-[#000066] text-white',
 )
 
 const whiteSectionClass = computed(() =>
   props.fullPageScroll
-    ? 'h-dvh shrink-0 w-full snap-start snap-always lg:flex lg:flex-1 lg:flex-col lg:justify-center lg:snap-align-none overflow-hidden flex flex-col justify-center bg-white text-gray-800'
+    ? 'h-dvh shrink-0 w-full snap-start snap-always md:flex md:flex-none md:h-auto md:flex-col md:justify-center md:snap-align-none overflow-hidden flex flex-col justify-center bg-white text-gray-800'
     : 'w-full bg-white text-gray-800',
 )
 
@@ -69,12 +67,12 @@ const whiteReveal = useScrollReveal(whiteEl)
 <template>
   <footer
     class="flex w-full shrink-0 flex-col"
-    :class="fullPageScroll ? 'lg:flex lg:h-dvh lg:flex-col lg:snap-start lg:snap-always' : 'h-full'"
+    :class="fullPageScroll ? 'md:flex md:h-dvh md:flex-col md:snap-start md:snap-always' : 'h-full'"
   >
     <section data-theme="dark" :class="blueSectionClass">
       <div
         ref="blueEl"
-        class="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 [@media(max-height:568px)]:pt-20 [@media(max-height:568px)]:pb-2 transition-all duration-700 ease-out motion-reduce:transition-none sm:px-6 lg:px-8 lg:py-12 xl:px-12"
+        class="relative z-10 mx-auto w-full max-w-7xl px-4 py-8 [@media(max-height:568px)]:pt-20 [@media(max-height:568px)]:pb-2 transition-all duration-700 ease-out motion-reduce:transition-none sm:px-6 lg:px-8 lg:py-6 xl:px-12"
         :class="[
           isStaticFooter ? '' : scrollRevealClass(blueReveal, 'up', { durationClass: 'duration-1000' }),
           // pas d'anim mobile footer
@@ -290,7 +288,7 @@ const whiteReveal = useScrollReveal(whiteEl)
     <section data-theme="light" :class="whiteSectionClass">
       <div
         ref="whiteEl"
-        class="mx-auto w-full max-w-7xl px-4 py-12 [@media(max-width:1023px)_and_(max-height:610px)]:pt-20 [@media(max-width:1023px)_and_(max-height:610px)]:pb-2 transition-all duration-700 ease-out motion-reduce:transition-none"
+        class="mx-auto w-full max-w-7xl px-4 py-12 lg:py-8 [@media(max-width:1023px)_and_(max-height:610px)]:pt-20 [@media(max-width:1023px)_and_(max-height:610px)]:pb-2 transition-all duration-700 ease-out motion-reduce:transition-none"
         :class="[
           isStaticFooter ? '' : scrollRevealClass(whiteReveal, 'up', { durationClass: 'duration-1000' }),
           // pas d'anim mobile footer
@@ -428,7 +426,7 @@ const whiteReveal = useScrollReveal(whiteEl)
         </div>
 
         <div
-          class="mt-12 [@media(max-width:1023px)_and_(max-height:610px)]:mt-4 border-t border-gray-200 pt-10 [@media(max-width:1023px)_and_(max-height:610px)]:pt-4"
+          class="mt-12 lg:mt-8 [@media(max-width:1023px)_and_(max-height:610px)]:mt-4 border-t border-gray-200 pt-10 lg:pt-6 [@media(max-width:1023px)_and_(max-height:610px)]:pt-4"
         >
           <div
             class="hidden flex-col items-center gap-6 sm:w-full sm:flex-row sm:justify-between lg:flex"
@@ -531,7 +529,7 @@ const whiteReveal = useScrollReveal(whiteEl)
               </a>
             </div>
 
-            <div class="flex flex-col items-center gap-4 w-full sm:w-auto sm:flex-row">
+            <div class="flex flex-col items-center gap-4 w-full sm:w-auto sm:flex-row lg:mr-20">
               <RouterLink
                 v-if="profileStore.profile !== 'candidat'"
                 to="/contact-entreprise"
@@ -550,7 +548,7 @@ const whiteReveal = useScrollReveal(whiteEl)
           </div>
 
           <p
-            class="mt-8 [@media(max-width:1023px)_and_(max-height:610px)]:mt-4 text-center text-sm text-gray-400"
+            class="mt-8 lg:mt-4 [@media(max-width:1023px)_and_(max-height:610px)]:mt-4 text-center text-sm text-gray-400"
           >
             Faceel-IT - ESN, Wasquehal, Hauts-de-France.
           </p>

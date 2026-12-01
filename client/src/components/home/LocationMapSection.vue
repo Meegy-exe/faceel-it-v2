@@ -10,10 +10,10 @@ const infoReveal = useScrollReveal(infoEl)
   <section
     id="localisation"
     data-theme="dark"
-    class="relative bg-core-glow h-dvh shrink-0 w-full snap-start snap-always overflow-hidden flex flex-col justify-between lg:justify-center pt-24 [@media(max-height:690px)]:pt-16 pb-8 px-4 sm:px-6 lg:px-8 xl:px-12"
+    class="relative bg-core-glow h-dvh shrink-0 w-full snap-start snap-always overflow-hidden flex flex-col justify-between lg:justify-center pt-24 [@media(max-height:690px)]:pt-16 pb-8 max-[459px]:pb-4 lg:[@media(min-height:651px)_and_(max-height:800px)]:pt-24 lg:[@media(min-height:651px)_and_(max-height:800px)]:pb-6 px-4 sm:px-6 lg:px-8 xl:px-12"
   >
     <h2
-      class="shrink-0 mb-8 [@media(max-height:568px)]:mb-4 text-center font-display text-display text-balance text-white [@media(min-height:569px)_and_(max-height:690px)]:text-4xl [@media(max-height:568px)]:text-3xl lg:mb-12"
+      class="shrink-0 mb-8 [@media(max-height:568px)]:mb-4 text-center font-display text-display text-balance text-white [@media(min-height:569px)_and_(max-height:690px)]:text-4xl max-[459px]:[@media(min-height:569px)_and_(max-height:690px)]:text-2xl max-[459px]:text-2xl max-[459px]:leading-tight max-[459px]:mb-2 [@media(max-height:568px)]:text-3xl lg:mb-12 lg:[@media(min-height:651px)_and_(max-height:800px)]:mb-6"
     >
       Où nous trouver à Wasquehal, au coeur de la Métropole lilloise
     </h2>
@@ -35,14 +35,14 @@ const infoReveal = useScrollReveal(infoEl)
            `lg:flex-row` l'axe transversal (hauteur) n'est plus piloté par
            `flex-1` (qui ne joue que sur la largeur, axe principal de la ligne). -->
       <div
-        class="relative flex min-h-0 flex-1 items-center justify-center my-4 lg:my-0 lg:h-[600px] lg:w-auto lg:max-h-full lg:flex-none"
+        class="relative flex min-h-0 flex-1 items-center justify-center my-4 max-[459px]:my-2 lg:my-0 lg:h-[600px] lg:[@media(min-height:651px)_and_(max-height:800px)]:h-[400px] lg:w-auto lg:max-h-full lg:flex-none"
       >
         <div class="absolute inset-10 rounded-full bg-[#5EC6FF]/15 blur-3xl" />
         <!-- fix focus svg : decoratif mais porte un vrai lien, neutralise le
              focus natif du svg racine pour ne pas laisser d'element orphelin -->
         <svg
           viewBox="0 0 864 865"
-          class="relative z-10 h-full max-h-full w-auto max-w-full object-contain lg:w-[500px]"
+          class="relative z-10 h-full max-h-full w-auto max-w-full object-contain lg:w-[500px] lg:[@media(min-height:651px)_and_(max-height:800px)]:w-[400px]"
           aria-hidden="true"
           focusable="false"
           tabindex="-1"
@@ -125,7 +125,7 @@ const infoReveal = useScrollReveal(infoEl)
         "
       >
         <h3
-          class="font-display text-2xl font-bold text-white sm:text-3xl lg:text-4xl [@media(max-height:568px)]:text-xl"
+          class="font-display text-2xl max-[459px]:text-lg max-[459px]:leading-snug font-bold text-white sm:text-3xl lg:text-4xl lg:[@media(min-height:651px)_and_(max-height:800px)]:text-3xl [@media(max-height:568px)]:text-xl"
         >
           Faceel IT - ESN, siège social à Wasquehal
         </h3>
@@ -135,7 +135,9 @@ const infoReveal = useScrollReveal(infoEl)
           Hauts-de-France · Métropole Lilloise
         </p>
 
-        <div class="mt-4 grid gap-3 [@media(max-height:568px)]:gap-2 lg:gap-8">
+        <div
+          class="mt-4 max-[459px]:mt-2 grid gap-3 max-[459px]:gap-2 [@media(max-height:568px)]:gap-2 lg:gap-8 lg:[@media(min-height:651px)_and_(max-height:800px)]:gap-4"
+        >
           <div class="flex items-start gap-3">
             <svg
               viewBox="0 0 20 20"
@@ -219,7 +221,9 @@ const infoReveal = useScrollReveal(infoEl)
           </div>
         </div>
 
-        <div class="flex items-center gap-3 pt-4 lg:pt-8">
+        <div
+          class="flex items-center gap-3 pt-4 max-[459px]:pt-2 lg:pt-8 lg:[@media(min-height:651px)_and_(max-height:800px)]:pt-4"
+        >
           <span class="relative flex size-3">
             <span
               class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#12D80A] opacity-75 motion-reduce:animate-none"

@@ -312,7 +312,9 @@ function nextCaHighlight() {
        `meta.fullPageScroll` évoqué plus haut n'existe nulle part ailleurs
        dans le dépôt (routes.ts / App.vue), ce conteneur local est donc le
        seul mécanisme réel de snap sur cette page. -->
-  <div class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory">
+  <div
+    class="h-dvh w-full overflow-y-auto overflow-x-hidden snap-y snap-mandatory max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
+  >
     <!-- 1. INTRODUCTION  sombre, titre à gauche / texte à droite. -->
     <section
       id="introduction"
@@ -560,7 +562,10 @@ function nextCaHighlight() {
       data-theme="light"
       class="min-h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center px-4 pt-24 pb-10 sm:px-6 lg:px-8 xl:px-12 bg-white"
     >
-      <div ref="croissanceEl" class="mx-auto w-full max-w-6xl space-y-4 sm:space-y-6">
+      <div
+        ref="croissanceEl"
+        class="mx-auto w-full max-w-6xl space-y-4 sm:space-y-6 lg:[@media(max-height:800px)]:grid lg:[@media(max-height:800px)]:grid-cols-2 lg:[@media(max-height:800px)]:items-center lg:[@media(max-height:800px)]:gap-6 lg:[@media(max-height:800px)]:space-y-0"
+      >
         <!-- Courbe de croissance : le tracé se dessine au scroll via
              `stroke-dashoffset`. `chartDrawn` (et non `=== 'visible'`
              directement) : sous `prefers-reduced-motion`, l'état reste
@@ -568,7 +573,7 @@ function nextCaHighlight() {
              sur `'visible'` aurait laissé le graphique éternellement
              masqué pour ces visiteurs, pire qu'une absence d'animation. -->
         <div
-          class="flex min-w-0 w-full max-w-full flex-col justify-center rounded-card bg-white p-6 ring-1 ring-primary-900/8 shadow-soft md:max-lg:portrait:p-5 sm:p-8"
+          class="flex min-w-0 w-full max-w-full flex-col justify-center rounded-card bg-white p-6 ring-1 ring-primary-900/8 shadow-soft md:max-lg:portrait:p-5 sm:p-8 lg:[@media(max-height:800px)]:p-6"
         >
           <p class="text-eyebrow uppercase text-primary-700">Croissance</p>
 
@@ -665,7 +670,7 @@ function nextCaHighlight() {
         </div>
 
         <div
-          class="mt-6 hidden gap-4 sm:grid sm:grid-cols-3 md:max-lg:portrait:mt-4 md:max-lg:portrait:gap-3"
+          class="mt-6 lg:[@media(max-height:800px)]:mt-0 hidden gap-4 sm:grid sm:grid-cols-3 lg:[@media(max-height:800px)]:grid-cols-1 md:max-lg:portrait:mt-4 md:max-lg:portrait:gap-3"
         >
           <div
             v-for="highlight in CA_HIGHLIGHTS"
@@ -687,21 +692,25 @@ function nextCaHighlight() {
     <section
       id="recommandation"
       data-theme="dark"
-      class="h-dvh shrink-0 w-full snap-start snap-always flex flex-col items-center justify-center bg-[#000066] px-4 py-16 text-center text-white sm:px-6 lg:px-8 xl:px-12"
+      class="h-dvh max-sm:[@media(max-height:700px)]:h-auto max-sm:[@media(max-height:700px)]:min-h-dvh shrink-0 w-full snap-start snap-always flex flex-col items-center justify-center bg-[#000066] px-4 py-16 max-sm:[@media(max-height:700px)]:pt-20 max-sm:[@media(max-height:700px)]:pb-8 text-center text-white sm:px-6 lg:px-8 xl:px-12"
     >
       <div
         ref="recoEl"
         class="mx-auto w-full max-w-4xl transition-all duration-700 ease-out motion-reduce:transition-none"
         :class="scrollRevealClass(recoReveal)"
       >
-        <p class="font-display text-7xl font-extrabold tracking-tight text-accent-500 sm:text-8xl">
+        <p
+          class="font-display text-7xl max-sm:[@media(max-height:700px)]:text-6xl font-extrabold tracking-tight text-accent-500 sm:text-8xl"
+        >
           89&nbsp;%
         </p>
         <p class="mt-2 text-lg font-semibold text-white sm:text-xl">
           de taux de recommandation parmi nos clients.
         </p>
 
-        <div class="mt-12 flex items-center justify-center gap-4">
+        <div
+          class="mt-12 max-sm:[@media(max-height:700px)]:mt-6 flex items-center justify-center gap-4 max-sm:[@media(max-height:700px)]:gap-3"
+        >
           <button
             type="button"
             aria-label="Témoignage précédent"
@@ -719,28 +728,33 @@ function nextCaHighlight() {
             </svg>
           </button>
 
-          <div ref="clientTestimonialEl" class="w-full max-w-2xl">
-            <Transition
-              enter-active-class="transition-all duration-500 ease-out motion-reduce:transition-none"
-              enter-from-class="opacity-0 translate-y-4"
-              enter-to-class="opacity-100 translate-y-0"
-              leave-active-class="transition-all duration-300 ease-in motion-reduce:transition-none"
-              leave-from-class="opacity-100 translate-y-0"
-              leave-to-class="opacity-0 -translate-y-4"
-              mode="out-in"
+          <!-- Tous les témoignages sont superposés dans la même case de grille :
+               la hauteur de la zone est celle du plus long à la largeur
+               courante, donc aucun saut au changement de slide (ni hauteur
+               figée en pixels). Les inactifs restent dans le flux mais
+               `invisible` : absents de l'arbre d'accessibilité. -->
+          <div ref="clientTestimonialEl" class="grid w-full max-w-2xl" aria-live="polite">
+            <blockquote
+              v-for="(testimonial, index) in CLIENT_TESTIMONIALS"
+              :key="testimonial.author"
+              class="col-start-1 row-start-1 border-t border-white/10 pt-8 max-sm:[@media(max-height:700px)]:pt-4 transition-all duration-500 ease-out motion-reduce:transition-none"
+              :class="
+                index === clientTestimonialIndex ? 'visible opacity-100' : 'invisible opacity-0'
+              "
+              :aria-hidden="index === clientTestimonialIndex ? undefined : 'true'"
             >
-              <blockquote :key="clientTestimonialIndex" class="border-t border-white/10 pt-8">
-                <p class="text-lg leading-relaxed text-balance text-white sm:text-xl">
-                  « {{ CLIENT_TESTIMONIALS[clientTestimonialIndex]!.quote }} »
-                </p>
-                <footer class="mt-6 text-sm font-semibold text-white/60">
-                  {{ CLIENT_TESTIMONIALS[clientTestimonialIndex]!.author }}
-                  <span class="font-normal italic">
-                    , {{ CLIENT_TESTIMONIALS[clientTestimonialIndex]!.role }}
-                  </span>
-                </footer>
-              </blockquote>
-            </Transition>
+              <p
+                class="text-lg max-sm:[@media(max-height:700px)]:text-sm leading-relaxed max-sm:[@media(max-height:700px)]:leading-snug text-balance text-white sm:text-xl"
+              >
+                « {{ testimonial.quote }} »
+              </p>
+              <footer
+                class="mt-6 max-sm:[@media(max-height:700px)]:mt-3 text-sm font-semibold text-white/60"
+              >
+                {{ testimonial.author }}
+                <span class="font-normal italic">, {{ testimonial.role }}</span>
+              </footer>
+            </blockquote>
           </div>
 
           <button
@@ -761,7 +775,7 @@ function nextCaHighlight() {
           </button>
         </div>
 
-        <p class="mt-6 text-sm font-semibold text-white/50">
+        <p class="mt-6 max-sm:[@media(max-height:700px)]:mt-3 text-sm font-semibold text-white/50">
           {{ clientTestimonialIndex + 1 }} / {{ CLIENT_TESTIMONIALS.length }}
         </p>
       </div>
@@ -776,15 +790,13 @@ function nextCaHighlight() {
       <ReferencesSection />
     </section>
 
-    <!-- 7. FOOTER  repris dans le flux snap local (cf. HomeView.vue) ;
-       App.vue masque son footer global pour cette route pour éviter le
-       doublon. -->
-    <section
-      data-theme="dark"
-      class="h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-end bg-[#000066]"
-    >
-      <TheFooter />
-    </section>
+    <!-- 7. FOOTER  `full-page-scroll`, comme HomeView.vue : sur mobile, la
+       partie bleue et la partie blanche sont deux écrans snap indépendants.
+       L'ancien enrobage dans une unique section `h-dvh` rendait le footer en
+       flux normal (bleu + blanc cumulés dépassaient l'écran) et le snap
+       s'arrêtait entre deux blocs. App.vue masque son footer global pour
+       cette route pour éviter le doublon. -->
+    <TheFooter full-page-scroll />
   </div>
   <!-- /conteneur snap -->
 </template>

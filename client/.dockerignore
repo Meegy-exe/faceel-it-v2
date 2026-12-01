@@ -4,7 +4,13 @@ dist
 coverage
 playwright-report
 test-results
-.env.local
-.env.*.local
+.git
+.github
+.idea
+.env
+.env.*
+!.env.example
+docs
+*.md
 Dockerfile
 .dockerignore

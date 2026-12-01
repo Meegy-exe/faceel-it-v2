@@ -1,37 +1,53 @@
-name: Build and Push to GHCR
+name: Deploy (self-hosted VPS)
 
 on:
   push:
+    # TEMPORAIRE : la branche main n'existe pas encore. On déclenche sur
+    # deploy/staging le temps de valider la pipeline de bout en bout, puis
+    # bascule définitive sur [ "main" ].
     branches: [ "deploy/staging" ]
+  workflow_dispatch:
+
+# Un seul déploiement à la fois ; un nouveau push attend la fin du précédent
+# plutôt que d'interrompre un `up` en cours.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 
 jobs:
-  build-and-push:
-    runs-on: ubuntu-latest
+  deploy:
+    runs-on: self-hosted
+    timeout-minutes: 20
     permissions:
       contents: read
-      packages: write
 
     steps:
-      - name: Checkout repository
+      - name: Refuser l'exécution en root
+        run: |
+          if [ "$(id -u)" -eq 0 ]; then
+            echo "Le runner ne doit jamais tourner en root." >&2
+            exit 1
+          fi
+
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Log in to the Container registry
-        uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build
+        run: docker compose build --pull
 
-      - name: Extract metadata (tags, labels)
-        id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ghcr.io/${{ github.repository }}
+      - name: Déploiement
+        run: docker compose up -d --remove-orphans
 
-      - name: Build and push Docker image
-        uses: docker/build-push-action@v5
-        with:
-          context: .
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
+      - name: Vérifier que le conteneur est sain
+        run: |
+          for i in $(seq 1 60); do
+            status="$(docker inspect -f '{{.State.Health.Status}}' faceelit-client 2>/dev/null || echo missing)"
+            echo "health=$status"
+            [ "$status" = "healthy" ] && exit 0
+            sleep 2
+          done
+          docker compose logs --tail=50 client
+          exit 1
+
+      - name: Nettoyer les images orphelines
+        run: docker image prune -f

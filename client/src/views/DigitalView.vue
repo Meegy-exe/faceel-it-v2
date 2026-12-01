@@ -222,6 +222,7 @@ const TEAM_PROFILES = [
     initials: 'NV',
     name: 'Noémie Vannoye',
     role: 'Responsable RH BU Digital',
+    photo: imgNoemie,
     quote: [
       "« Révéler les talents, valoriser les compétences et ouvrir de nouvelles perspectives : j'ai à cœur de contribuer à l'épanouissement professionnel de chacun, car le sourire de mes consultants est ma plus belle satisfaction. »",
     ],
@@ -229,7 +230,8 @@ const TEAM_PROFILES = [
   {
     initials: 'SD',
     name: 'Stéphanie Demarez',
-    role: 'Directrice BU Digital',
+    role: 'Directrice Commerciale BU Digital',
+    photo: imgStephanie,
     quote: [
       "« Écouter, comprendre, répondre juste... et recommencer ! C'est comme ça qu'une belle relation client se construit. »",
     ],
@@ -324,7 +326,7 @@ function goToSelectedJobDetail() {
     <section
       id="hero"
       data-theme="dark"
-      class="relative min-h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col"
+      class="relative min-h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] flex flex-col justify-center"
     >
       <div
         class="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-primary-700/40 to-transparent"
@@ -332,7 +334,7 @@ function goToSelectedJobDetail() {
       />
 
       <div
-        class="grid w-full grid-cols-1 items-stretch gap-4 px-4 pt-24 pb-2 sm:gap-6 sm:px-6 sm:pt-28 md:gap-8 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:pt-32 lg:pb-8 xl:px-12"
+        class="grid w-full grid-cols-1 items-stretch gap-4 px-4 pt-20 pb-2 sm:gap-6 sm:px-6 sm:pt-20 md:gap-8 lg:grid-cols-[3fr_2fr] lg:gap-12 lg:px-8 lg:pt-24 lg:pb-2 xl:px-12"
       >
         <div
           ref="heroTextEl"
@@ -345,14 +347,14 @@ function goToSelectedJobDetail() {
           "
         >
           <!-- fix contraste texte : vert accent trop sombre une fois rendu sur navy -->
-          <p class="mb-3 font-bold uppercase tracking-widest text-blue-100 lg:mb-6">BU Digital</p>
-          <h1 class="mb-4 font-display text-2xl font-black leading-tight text-white sm:text-3xl md:text-4xl lg:mb-8 lg:text-5xl">
+          <p class="mb-3 font-bold uppercase tracking-widest text-blue-100 lg:mb-2">BU Digital</p>
+          <h1 class="mb-3 font-display text-2xl font-black leading-tight text-white md:text-4xl lg:mb-3 lg:text-5xl">
             Web & mobile, notre spécialité à Lille
           </h1>
           <!-- sous lg : les 2 parties s'alternent dans la meme cellule de grille (la plus haute
                fixe la hauteur, donc aucun saut de layout) ; des lg : texte complet d'un bloc -->
           <p
-            class="mb-6 grid max-w-xl text-sm leading-relaxed text-white sm:text-base lg:mb-8 lg:block lg:text-lg"
+            class="mb-2 grid max-w-xl text-sm leading-relaxed lg:leading-relaxed text-white sm:text-base lg:mb-4 lg:block lg:max-w-2xl"
           >
             <span
               class="col-start-1 row-start-1 transition-opacity duration-500 motion-reduce:transition-none"
@@ -373,7 +375,7 @@ function goToSelectedJobDetail() {
             >
           </p>
 
-          <ul class="mt-2 flex flex-col gap-3 text-sm sm:text-base md:mt-4 lg:gap-4 lg:text-lg">
+          <ul class="mt-1 mb-1 hidden flex-col gap-3 text-sm sm:text-base md:mt-4 lg:mt-2 md:flex lg:gap-2">
             <li class="flex items-start gap-2.5 text-white">
               <span class="shrink-0 text-accent-500" aria-hidden="true">&bull;</span>
               Expertise reconnue sur les technos du marché
@@ -391,7 +393,7 @@ function goToSelectedJobDetail() {
           <!-- fix wcag button : primary-950 restait a 4.29, noir pur passe 6.8:1 -->
           <button
             type="button"
-            class="mt-8 hidden w-fit self-start rounded-full bg-accent-500 px-10 py-4 text-lg font-bold text-black shadow-soft transition-all duration-300 hover:scale-105 hover:shadow-glow md:inline-flex"
+            class="mt-6 lg:mt-4 hidden w-fit self-center rounded-full bg-accent-500 px-8 py-3 text-base font-bold text-black shadow-soft transition-all duration-300 hover:scale-105 hover:shadow-glow md:inline-flex lg:self-start"
             @click="router.push({ name: 'offres', query: { bu: 'Digital' } })"
           >
             Découvrir nos offres
@@ -402,7 +404,7 @@ function goToSelectedJobDetail() {
           ref="heroImageEl"
           :src="imgHero"
           alt="Equipe Faceel-IT"
-          class="mx-auto h-44 w-full max-w-md rounded-2xl object-cover shadow-2xl transition-all duration-500 ease-out hover:scale-[1.02] hover:shadow-2xl sm:h-64 md:h-72 lg:ml-10 lg:mr-16 lg:mt-0 lg:h-full lg:max-h-[80vh] lg:max-w-none xl:mr-24"
+          class="mx-auto h-40 w-full max-w-md rounded-2xl object-cover shadow-2xl transition-all duration-500 ease-out hover:scale-[1.02] hover:shadow-2xl md:h-56 mt-3 lg:mt-0 lg:h-full lg:max-h-[80vh] lg:max-w-none "
           :class="
             scrollRevealClass(heroImageReveal, 'right', {
               offsetClass: 'translate-x-16',
@@ -433,7 +435,7 @@ function goToSelectedJobDetail() {
         </Transition>
 
         <div
-          class="relative z-20 mt-10 hidden w-full grid-cols-4 gap-6 px-2 pb-8 text-center sm:grid md:px-8 lg:mt-16 lg:px-16 xl:px-32"
+          class="relative z-20 mt-6 hidden w-full grid-cols-4 gap-6 px-2 pb-8 text-center sm:grid md:px-8 lg:mt-4 lg:pb-4 lg:px-4 xl:px-32"
         >
           <div v-for="kpi in KPIS" :key="kpi.label">
             <p class="font-display text-xl font-bold text-accent-500 sm:text-2xl lg:text-3xl">
@@ -452,7 +454,7 @@ function goToSelectedJobDetail() {
     <section
       id="equipe"
       data-theme="light"
-      class="relative h-dvh w-full shrink-0 snap-start snap-always flex flex-col bg-light px-4 pt-36 [@media(max-height:850px)]:pt-16 pb-8 sm:px-6 lg:px-8 xl:px-12"
+      class="relative h-dvh w-full shrink-0 snap-start snap-always flex flex-col bg-light px-4 pt-36 [@media(max-height:850px)]:pt-16 lg:[@media(max-height:850px)]:pt-24 pb-8 sm:px-6 lg:px-8 xl:px-12"
     >
       <header
         ref="teamHeaderEl"
@@ -460,7 +462,7 @@ function goToSelectedJobDetail() {
         :class="scrollRevealClass(teamHeaderReveal, 'up')"
       >
         <h2
-          class="mt-4 [@media(max-height:850px)]:mt-2 font-display text-display min-[1030px]:whitespace-nowrap text-primary-900"
+          class="mt-1 md:mt-4 [@media(max-height:850px)]:mt-2 font-display text-display min-[1030px]:whitespace-nowrap text-primary-900"
         >
           Nos BUs, Expertes de vos besoins.
         </h2>
@@ -474,7 +476,7 @@ function goToSelectedJobDetail() {
       <!-- Rangée statique : une seule BU sur cette page, « Digital » occupe
            désormais seule cette rangée, centrée sous la description. -->
       <div
-        class="flex w-full justify-center items-end mt-8 mb-8 px-4 md:px-24 2xl:px-28 max-[459px]:hidden"
+        class="flex w-full justify-center items-end mt-6 mb-8 px-4 md:px-24 2xl:px-28 max-[459px]:hidden"
       >
         <h3 class="font-display font-bold text-3xl md:text-4xl text-accent-700 text-center">
           Digital
@@ -491,15 +493,15 @@ function goToSelectedJobDetail() {
            Noémie à gauche, Stéphanie à droite - photos réelles sur la face
            avant des cartes à la place des initiales. -->
       <div
-        class="relative flex w-full flex-1 items-stretch max-[984px]:justify-center min-[985px]:justify-between gap-4 min-[985px]:gap-8 px-4 md:px-24 2xl:px-28 max-[459px]:hidden"
+        class="relative flex w-full flex-1 items-stretch max-[985px]:justify-center min-[985px]:justify-between gap-20 min-[630px]:gap-4 min-[985px]:gap-8 px-4 md:px-24 2xl:px-28 max-[459px]:hidden"
       >
         <div
-          class="flex w-auto shrink-0 flex-col items-center justify-center min-[630px]:max-[984px]:-translate-x-16"
+          class="flex w-auto shrink-0 flex-col items-center justify-center min-[630px]:max-[985px]:-translate-x-16"
         >
-          <div class="mb-4 max-w-32 text-center min-[985px]:hidden">
-            <p class="text-sm font-bold text-primary-950">Noémie Vannoye</p>
-            <p class="text-[11px] font-medium text-primary-900/80">Responsable RH BU Digital</p>
-            <p class="mt-1 min-h-[72px] text-xs italic leading-snug text-primary-900/80">
+          <div class="mb-4 max-w-32 text-center min-[630px]:max-w-56 md:max-w-64 min-[985px]:hidden">
+            <p class="text-sm md:text-base font-bold text-primary-950">Noémie Vannoye</p>
+            <p class="text-[11px] md:text-sm font-medium text-primary-900/80">Responsable RH BU Digital</p>
+            <p class="mt-1 min-h-[72px] text-xs md:text-sm italic leading-snug text-primary-900/80">
               <span class="block"
                 >« Révéler les talents, valoriser les compétences et ouvrir de nouvelles
                 perspectives : j'ai à cœur de contribuer à l'épanouissement professionnel de chacun,
@@ -509,7 +511,7 @@ function goToSelectedJobDetail() {
           </div>
           <div class="flex flex-col items-center">
             <div
-              class="w-32 h-48 min-[985px]:w-48 min-[985px]:h-72 2xl:w-[320px] 2xl:h-[480px] bg-primary-950 rounded-2xl flex items-center justify-center overflow-hidden"
+              class="w-32 h-48 md:w-48 md:h-72 min-[985px]:w-48 min-[985px]:h-72 2xl:w-[320px] 2xl:h-[480px] bg-primary-950 rounded-2xl flex items-center justify-center overflow-hidden"
             >
               <img :src="imgNoemie" class="h-full w-full object-cover" alt="Noémie" />
             </div>
@@ -520,8 +522,8 @@ function goToSelectedJobDetail() {
              sous 985px : le texte y est remplacé par les copies compactes
              attachées à chaque carte (cf. ci-dessus/dessous). -->
         <div class="hidden min-[985px]:flex flex-1 items-center px-4">
-          <div class="relative w-full h-48 min-[985px]:h-72 2xl:h-[480px]">
-            <div class="-mt-2 absolute inset-x-0 top-0 w-full px-4 text-left">
+          <div class="flex w-full min-h-72 flex-col justify-between gap-6 2xl:h-[480px]">
+            <div class="w-full px-4 text-left">
               <p class="text-base 2xl:text-2xl font-bold text-primary-950 mb-1">Noémie Vannoye</p>
               <p class="text-sm font-medium text-primary-900/80 mb-2">Responsable RH BU Digital</p>
               <p
@@ -534,12 +536,12 @@ function goToSelectedJobDetail() {
                 >
               </p>
             </div>
-            <div class="-mb-2 absolute inset-x-0 bottom-0 w-full px-4 text-right">
+            <div class="w-full px-4 text-right">
               <p class="text-base 2xl:text-2xl font-bold text-primary-950 mb-1">
                 Stéphanie Demarez
               </p>
               <p class="text-sm font-medium text-primary-900/80 mb-2">
-                Directrice Commercial BU Digital
+                Directrice Commerciale BU Digital
               </p>
               <p
                 class="min-h-[100px] 2xl:min-h-[120px] w-full max-w-full overflow-hidden text-xs 2xl:text-lg italic text-primary-900/80 leading-relaxed"
@@ -553,19 +555,19 @@ function goToSelectedJobDetail() {
         </div>
 
         <div
-          class="flex w-auto shrink-0 flex-col items-center justify-center min-[630px]:max-[984px]:translate-x-16"
+          class="flex w-auto shrink-0 flex-col items-center justify-center min-[630px]:max-[985px]:translate-x-16"
         >
           <div class="flex flex-col items-center">
             <div
-              class="w-32 h-48 min-[985px]:w-48 min-[985px]:h-72 2xl:w-[320px] 2xl:h-[480px] bg-primary-950 rounded-2xl flex items-center justify-center overflow-hidden"
+              class="w-32 h-48 md:w-48 md:h-72 min-[985px]:w-48 min-[985px]:h-72 2xl:w-[320px] 2xl:h-[480px] bg-primary-950 rounded-2xl flex items-center justify-center overflow-hidden"
             >
               <img :src="imgStephanie" class="h-full w-full object-cover" alt="Stéphanie" />
             </div>
           </div>
-          <div class="mt-4 max-w-32 text-center min-[985px]:hidden">
-            <p class="text-sm font-bold text-primary-950">Stéphanie Demarez</p>
-            <p class="text-[11px] font-medium text-primary-900/80">Directrice Commercial BU Digital</p>
-            <p class="mt-1 min-h-[72px] text-xs italic leading-snug text-primary-900/80">
+          <div class="mt-4 max-w-32 text-center min-[630px]:max-w-56 md:max-w-64 min-[985px]:hidden">
+            <p class="text-sm md:text-base font-bold text-primary-950">Stéphanie Demarez</p>
+            <p class="text-[11px] md:text-sm font-medium text-primary-900/80">Directrice Commerciale BU Digital</p>
+            <p class="mt-1 min-h-[72px] text-xs md:text-sm italic leading-snug text-primary-900/80">
               <span class="block">« Écouter, comprendre, répondre juste... et recommencer ! C'est comme ça qu'une belle relation client se construit. »</span>
             </p>
           </div>
@@ -586,11 +588,13 @@ function goToSelectedJobDetail() {
             class="flex h-full w-full flex-col items-center justify-center gap-4"
           >
             <div
-              class="flex h-40 w-52 shrink min-h-0 items-center justify-center overflow-hidden rounded-2xl bg-primary-950 [@media(max-height:690px)]:h-28"
+              class="flex h-48 w-52 shrink min-h-0 items-center justify-center overflow-hidden rounded-2xl bg-primary-950 [@media(max-height:690px)]:h-40 [@media(max-height:690px)]:w-32"
             >
-              <span class="font-display text-6xl font-extrabold text-white/10">{{
-                TEAM_PROFILES[currentProfileIndex]!.initials
-              }}</span>
+              <img
+                :src="TEAM_PROFILES[currentProfileIndex]!.photo"
+                :alt="TEAM_PROFILES[currentProfileIndex]!.name"
+                class="h-full w-full object-cover object-top"
+              />
             </div>
             <div class="w-full max-w-[18rem] flex flex-col justify-start text-center">
               <p class="text-xl font-bold text-primary-950">
@@ -622,7 +626,7 @@ function goToSelectedJobDetail() {
       class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-[#000066] grid grid-cols-1 pt-24 lg:grid-cols-2 lg:pt-0"
     >
       <div class="flex items-center justify-center px-8 pb-6 lg:px-24 lg:py-12">
-        <div class="relative aspect-square max-h-[150px] w-full max-w-md lg:max-h-none">
+        <div class="relative aspect-square max-h-[220px] w-full max-w-md md:max-h-[300px] lg:max-h-none lg:max-w-xl [@media(max-height:700px)]:max-h-[150px]">
           <div
             class="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl bg-gray-100"
             aria-hidden="true"
@@ -645,39 +649,39 @@ function goToSelectedJobDetail() {
 
         <p class="text-sm font-bold uppercase tracking-widest text-accent-500">Surtitre</p>
 
-        <div class="mt-6 flex flex-col">
+        <div class="mt-4 flex flex-col md:mt-6">
           <span
-            class="self-start font-display text-6xl font-black leading-none text-white"
+            class="self-start font-display text-4xl md:text-6xl font-black leading-none text-white"
             aria-hidden="true"
           >
             &ldquo;
           </span>
           <!-- hauteur fixe pour que le changement de citation ne bouge pas la mise en page -->
-          <div class="flex h-40 flex-col justify-center md:h-48">
+          <div class="flex h-32 flex-col justify-center md:h-48">
             <Transition mode="out-in" name="slide-fade">
               <p
                 :key="activeTestimonial"
-                class="mx-auto max-w-md text-center text-xl leading-relaxed text-white"
+                class="mx-auto max-w-md text-center text-lg md:text-xl leading-relaxed text-white"
               >
                 {{ testimonials[activeTestimonial] }}
               </p>
             </Transition>
           </div>
           <span
-            class="self-end font-display text-6xl font-black leading-none text-white"
+            class="self-end font-display text-4xl md:text-6xl font-black leading-none text-white"
             aria-hidden="true"
           >
             &rdquo;
           </span>
         </div>
 
-        <div class="mt-6">
+        <div class="mt-4 md:mt-6">
           <p class="font-semibold text-white">Nom Prénom</p>
           <p class="text-sm text-blue-200">Poste</p>
         </div>
 
         <!-- Navigation visuelle : trait plein, deux segments pointillés, flèche -->
-        <div class="mt-8 flex items-center gap-2">
+        <div class="mt-4 flex items-center gap-2 md:mt-8">
           <span class="h-0.5 w-10 bg-accent-500" aria-hidden="true" />
           <span class="h-0 w-6 border-t-2 border-dashed border-accent-500" aria-hidden="true" />
           <span class="h-0 w-6 border-t-2 border-dashed border-accent-500" aria-hidden="true" />
@@ -698,7 +702,7 @@ function goToSelectedJobDetail() {
       id="expertises"
       ref="approcheEl"
       data-theme="light"
-      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center pt-24 pb-10 sm:py-24 md:py-32"
+      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center pt-24 pb-6 sm:py-24 md:py-32 lg:py-24"
     >
       <p
         class="mb-4 text-center text-sm font-bold uppercase tracking-widest text-accent-500 sm:mb-6 sm:text-base"
@@ -711,7 +715,7 @@ function goToSelectedJobDetail() {
         Notre approche
       </p>
       <h2
-        class="mx-auto mb-6 max-w-5xl px-4 text-center font-display text-3xl font-black leading-snug text-primary-900 sm:mb-8 sm:text-4xl md:mb-24 lg:text-5xl"
+        class="mx-auto mb-8 max-w-5xl px-4 text-center font-display text-2xl font-black leading-snug text-primary-900 sm:mb-8 sm:text-4xl md:mb-24 lg:text-5xl lg:mb-10"
         :class="
           isApprocheVisible
             ? 'translate-y-0 opacity-100 transition-all duration-700 delay-150 ease-out'
@@ -739,7 +743,7 @@ function goToSelectedJobDetail() {
           "
         >
           <p
-            class="text-lg leading-relaxed text-gray-700 transition-opacity duration-500 motion-reduce:transition-none sm:text-xl"
+            class="text-base leading-relaxed text-gray-700 transition-opacity duration-500 motion-reduce:transition-none sm:text-xl"
             :class="showApproachPart2 ? 'opacity-0 md:opacity-100' : 'opacity-100'"
           >
             Notre approche commence par l'analyse de votre contexte technique : architecture
@@ -757,7 +761,7 @@ function goToSelectedJobDetail() {
           "
         >
           <p
-            class="text-lg leading-relaxed text-gray-700 transition-opacity duration-500 motion-reduce:transition-none sm:text-xl"
+            class="text-base leading-relaxed text-gray-700 transition-opacity duration-500 motion-reduce:transition-none sm:text-xl"
             :class="showApproachPart2 ? 'opacity-100' : 'opacity-0 md:opacity-100'"
           >
             Nous plaçons la qualité logicielle et l'automatisation au cœur de chaque projet : bonnes
@@ -770,7 +774,7 @@ function goToSelectedJobDetail() {
       </div>
 
       <!-- pagination de la rotation, sous md uniquement -->
-      <div class="mt-8 flex justify-center gap-2 md:hidden" aria-hidden="true">
+      <div class="mt-6 sm:mt-8 flex justify-center gap-2 md:hidden" aria-hidden="true">
         <span
           class="h-2 rounded-full bg-accent-500 transition-all duration-500 motion-reduce:transition-none"
           :class="showApproachPart2 ? 'w-2 opacity-40' : 'w-6'"
@@ -798,7 +802,7 @@ function goToSelectedJobDetail() {
           Un écosystème technologique au service de vos ambitions digitales
         </p>
         <h2
-          class="mb-8 font-display text-4xl font-black text-white sm:mb-16 sm:text-5xl md:text-7xl"
+          class="mb-8 font-display text-4xl font-black text-white sm:mb-16 sm:text-5xl md:text-7xl lg:mb-8 lg:text-6xl"
         >
           Notre expertise technologique
         </h2>
@@ -823,11 +827,11 @@ function goToSelectedJobDetail() {
       </div>
 
       <!-- grille complete, statique a partir de md -->
-      <div class="mx-auto hidden w-full max-w-7xl md:grid md:grid-cols-3 md:gap-8">
+      <div class="mx-auto hidden w-full max-w-7xl md:grid md:grid-cols-3 md:gap-8 lg:gap-6">
         <div
           v-for="(stack, index) in displayedStacks"
           :key="index"
-          class="group flex h-64 cursor-pointer flex-col items-center justify-center gap-4 rounded-3xl border border-transparent bg-white/10 p-10 transition-colors hover:border-accent-500 active:scale-95"
+          class="group flex h-64 cursor-pointer flex-col items-center justify-center gap-4 rounded-3xl border border-transparent bg-white/10 p-10 transition-colors hover:border-accent-500 active:scale-95 lg:h-48 lg:p-8"
           @click="changeSpecificStack(index)"
         >
           <Transition mode="out-in" name="fade">
@@ -835,7 +839,7 @@ function goToSelectedJobDetail() {
               <img
                 :src="stack.icon"
                 :alt="stack.name"
-                class="h-40 w-40 object-contain"
+                class="h-40 w-40 object-contain lg:h-28 lg:w-28"
                 :class="{ 'brightness-0 invert': stack.needsInvert }"
               />
             </div>
@@ -851,16 +855,16 @@ function goToSelectedJobDetail() {
     <section
       id="offres"
       data-theme="light"
-      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center px-8 pt-24 pb-6 text-center sm:py-24 md:py-32 lg:px-24"
+      class="relative h-dvh w-full shrink-0 snap-start snap-always overflow-hidden bg-white flex flex-col justify-center px-8 pt-24 pb-6 text-center sm:py-24 md:py-32 lg:px-12 lg:pt-24 lg:pb-8"
     >
       <div>
         <p class="text-sm font-bold uppercase tracking-widest text-accent-500">Rejoignez-nous</p>
         <h2
-          class="mt-2 mb-3 font-display text-3xl font-black text-[#000066] sm:mb-6 md:text-6xl xl:text-7xl"
+          class="mt-2 mb-3 font-display text-2xl font-black text-[#000066] sm:mb-6 sm:text-3xl md:text-6xl lg:mb-4"
         >
           Nos offres du moment
         </h2>
-        <p class="mx-auto mt-2 max-w-2xl text-lg text-gray-600 sm:mt-4 md:text-xl">
+        <p class="mx-auto mt-2 max-w-2xl text-base text-gray-600 sm:mt-4 sm:text-lg md:text-xl">
           Portez la vision produit, priorisez le backlog et faites le lien entre les besoins métiers
           et l'équipe technique.
         </p>
@@ -875,18 +879,18 @@ function goToSelectedJobDetail() {
       >
       <!-- sous md : cartes superposees dans la meme cellule (la plus haute fixe la hauteur), fondu ;
            des md : grille de 3 -->
-      <div class="grid md:grid-cols-3 md:gap-12">
+      <div class="grid md:grid-cols-3 md:gap-4 lg:gap-8">
         <div
           v-for="(job, index) in digitalJobs"
           :key="index"
-          class="relative col-start-1 row-start-1 flex min-h-[260px] w-full cursor-pointer flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none transition-opacity duration-500 motion-reduce:transition-none md:col-auto md:row-auto md:min-h-[400px] md:p-12 md:opacity-100 md:shadow-2xl md:pointer-events-auto"
+          class="relative col-start-1 row-start-1 flex min-h-[260px] w-full cursor-pointer flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none transition-opacity duration-500 motion-reduce:transition-none md:col-auto md:row-auto md:min-h-[400px] lg:min-h-[340px] md:p-6 lg:p-8 md:opacity-100 md:shadow-2xl md:pointer-events-auto"
           :class="index === activeJobIndex ? 'opacity-100' : 'pointer-events-none opacity-0'"
           @click="openModal(job)"
         >
           <div>
             <router-link
               :to="{ name: 'offre-detail', params: { id: job.id } }"
-              class="block text-2xl font-bold text-[#000066] transition-colors hover:text-accent-500 md:text-3xl"
+              class="block text-xl font-bold text-[#000066] transition-colors hover:text-accent-500 sm:text-2xl md:text-xl lg:text-2xl"
               @click.stop
             >
               {{ job.title }}
@@ -894,12 +898,12 @@ function goToSelectedJobDetail() {
             <p class="mt-2 text-sm text-gray-700">{{ job.contract }} - {{ job.location }}</p>
           </div>
 
-          <p class="my-4 line-clamp-2 text-sm leading-relaxed text-gray-600 md:my-6">
+          <p class="my-4 line-clamp-2 text-sm leading-relaxed text-gray-600 md:my-6 lg:my-4">
             {{ job.shortDescription }}
           </p>
 
           <!-- badges stack tech, limite a 3 stacks. couleurs opaques : texte blanc sur vert echouait -->
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div class="mt-4 flex flex-wrap gap-3 pr-12 sm:mt-8 lg:mt-4">
             <span
               v-for="(stack, stackIndex) in job.stacks.slice(0, 3)"
               :key="stackIndex"
@@ -956,10 +960,10 @@ function goToSelectedJobDetail() {
         spontanée !
       </p>
 
-      <div class="mt-4 flex w-full justify-center sm:mt-12">
+      <div class="mt-4 flex w-full justify-center sm:mt-12 lg:mt-6">
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-full bg-[#12D80A] px-10 py-4 text-lg font-bold text-[#000066] shadow-[0_10px_30px_rgba(18,216,10,0.3)] transition-transform hover:scale-105 md:text-xl"
+          class="inline-flex items-center gap-2 rounded-full bg-[#12D80A] px-8 py-3 text-base font-bold text-[#000066] shadow-[0_10px_30px_rgba(18,216,10,0.3)] transition-transform hover:scale-105 sm:px-10 sm:py-4 sm:text-lg md:text-xl"
           @click="router.push({ name: 'offres', query: { bu: 'Digital' } })"
         >
           Découvrez plus d'offres

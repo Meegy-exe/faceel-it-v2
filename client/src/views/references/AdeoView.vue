@@ -278,10 +278,10 @@ function nextTech2() {
 
     <section
       data-theme="light"
-      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-[#059dab] py-12 pt-24 lg:py-24 lg:pt-24"
+      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-[#059dab] py-12 pt-24 max-sm:[@media(max-height:700px)]:pt-20 max-sm:[@media(max-height:700px)]:pb-8 lg:py-24 lg:pt-24"
     >
       <div
-        class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 max-w-[1700px] mx-auto px-6 lg:px-24 xl:px-32 items-center"
+        class="grid grid-cols-1 lg:grid-cols-2 gap-16 max-sm:[@media(max-height:700px)]:gap-10 lg:gap-24 max-w-[1700px] mx-auto px-6 lg:px-24 xl:px-32 items-center"
       >
         <div
           ref="accessImageEl"
@@ -290,12 +290,12 @@ function nextTech2() {
         >
           <div
             aria-hidden="true"
-            class="absolute -bottom-8 -left-8 w-full h-full bg-white rounded-2xl z-0"
+            class="absolute -bottom-8 -left-8 max-sm:[@media(max-height:700px)]:-bottom-4 max-sm:[@media(max-height:700px)]:-left-3 w-full h-full bg-white rounded-2xl z-0"
           />
           <img
             src="/images/partners/adeo/tt.png"
             alt="Équipe au travail"
-            class="relative z-10 w-full max-h-[30vh] object-cover rounded-2xl shadow-xl animate-float motion-reduce:animate-none lg:max-h-none"
+            class="relative z-10 w-full max-h-[30vh] max-sm:[@media(max-height:700px)]:max-h-[170px] object-cover rounded-2xl shadow-xl animate-float motion-reduce:animate-none lg:max-h-none"
           />
         </div>
 
@@ -304,10 +304,10 @@ function nextTech2() {
           class="mx-auto justify-self-center"
           :class="scrollRevealClass(accessTextReveal, 'left', { delayClass: 'delay-200' })"
         >
-          <h2 class="text-white text-4xl lg:text-5xl font-bold mb-8">
+          <h2 class="text-white text-4xl max-sm:[@media(max-height:700px)]:text-3xl lg:text-5xl font-bold mb-8 max-sm:[@media(max-height:700px)]:mb-4">
             Accélérer l'accès à la donnée
           </h2>
-          <p class="text-white/90 text-lg leading-relaxed">
+          <p class="text-white/90 text-lg max-sm:[@media(max-height:700px)]:text-base leading-relaxed max-sm:[@media(max-height:700px)]:leading-snug">
             Dès leur arrivée, <strong>Clément</strong> et <strong>Lauriane</strong> ont commencé par
             prendre en main l'écosystème data du client, notamment les flux issus de
             <strong>Workday</strong>. Cette phase d'onboarding leur a permis de comprendre les
@@ -359,17 +359,17 @@ function nextTech2() {
 
     <section
       data-theme="light"
-      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-white py-12 pt-24 lg:py-24 lg:pt-24"
+      class="relative min-h-dvh w-full snap-start snap-always flex items-center bg-white py-12 pt-24 max-sm:[@media(max-height:700px)]:pt-20 max-sm:[@media(max-height:700px)]:pb-8 lg:py-24 lg:pt-24 xl:[@media(max-height:800px)]:pt-24 xl:[@media(max-height:800px)]:pb-10 lg:max-xl:[@media(max-height:800px)]:pt-24 lg:max-xl:[@media(max-height:800px)]:pb-10"
     >
       <div
-        class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 max-w-[1700px] mx-auto px-6 lg:px-24 xl:px-32 items-center"
+        class="grid grid-cols-1 lg:grid-cols-2 gap-16 max-sm:[@media(max-height:700px)]:gap-6 lg:gap-24 lg:max-xl:[@media(max-height:800px)]:gap-10 xl:[@media(max-height:800px)]:gap-12 max-w-[1700px] mx-auto px-6 lg:px-24 lg:max-xl:[@media(max-height:800px)]:px-10 xl:px-32 items-center"
       >
         <div ref="resultsTextEl" :class="scrollRevealClass(resultsTextReveal)">
-          <h2 class="text-[#059dab] text-4xl lg:text-5xl font-bold mb-8">Des résultats concrets</h2>
-          <p class="text-lg text-gray-800 mb-6">
+          <h2 class="text-[#059dab] text-4xl max-sm:[@media(max-height:700px)]:text-3xl lg:text-5xl lg:max-xl:[@media(max-height:800px)]:text-3xl xl:[@media(max-height:800px)]:text-4xl font-bold mb-8 max-sm:[@media(max-height:700px)]:mb-4 lg:max-xl:[@media(max-height:800px)]:mb-4 xl:[@media(max-height:800px)]:mb-5">Des résultats concrets</h2>
+          <p class="text-lg max-sm:[@media(max-height:700px)]:text-base text-gray-800 mb-6 max-sm:[@media(max-height:700px)]:mb-3 lg:max-xl:[@media(max-height:800px)]:text-base lg:max-xl:[@media(max-height:800px)]:mb-3 xl:[@media(max-height:800px)]:text-base xl:[@media(max-height:800px)]:mb-4">
             Grâce à leur intervention, le client a rapidement constaté&nbsp;:
           </p>
-          <ul class="list-disc pl-6 space-y-3 text-lg text-gray-800 mb-8">
+          <ul class="list-disc pl-6 space-y-3 max-sm:[@media(max-height:700px)]:space-y-2.5 lg:max-xl:[@media(max-height:800px)]:space-y-2 xl:[@media(max-height:800px)]:space-y-2 text-lg lg:max-xl:[@media(max-height:800px)]:text-base xl:[@media(max-height:800px)]:text-base max-sm:[@media(max-height:700px)]:text-base max-sm:[@media(max-height:700px)]:leading-snug text-gray-800 mb-8 max-sm:[@media(max-height:700px)]:mb-0 lg:max-xl:[@media(max-height:800px)]:mb-4 xl:[@media(max-height:800px)]:mb-5">
             <li>
               <strong>Des requêtes plus rapides et plus fiables, améliorant l'exploitation</strong>
               des données
@@ -381,7 +381,7 @@ function nextTech2() {
             </li>
             <li>Une meilleure continuité opérationnelle grâce à une gestion efficace du RUN</li>
           </ul>
-          <p class="hidden lg:block text-lg text-gray-800">
+          <p class="hidden lg:block text-lg lg:max-xl:[@media(max-height:800px)]:text-base xl:[@media(max-height:800px)]:text-base text-gray-800">
             Au final, cette mission
             <strong
               >a permis de renforcer la performance data du client tout en s'appuyant sur un contact
@@ -450,15 +450,15 @@ function nextTech2() {
 
     <section
       data-theme="light"
-      class="w-full min-h-screen flex flex-col justify-center snap-start snap-always bg-[#faf9f6] py-24"
+      class="w-full min-h-screen flex flex-col justify-center snap-start snap-always bg-[#faf9f6] py-24 max-sm:[@media(max-height:700px)]:pt-20 max-sm:[@media(max-height:700px)]:pb-6"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div
           ref="techs1HeaderEl"
-          class="flex flex-col items-center mb-16 lg:mb-24"
+          class="flex flex-col items-center mb-16 max-sm:[@media(max-height:700px)]:mb-5 lg:mb-24"
           :class="scrollRevealClass(techs1HeaderReveal)"
         >
-          <h2 class="font-display text-4xl lg:text-5xl font-medium text-[#0b0c10] mb-4 text-center">
+          <h2 class="font-display text-4xl max-sm:[@media(max-height:700px)]:text-2xl lg:text-5xl font-medium text-[#0b0c10] mb-4 max-sm:[@media(max-height:700px)]:mb-2 text-center">
             Les technos que nous avons utilisées
           </h2>
           <div class="w-48 h-1 bg-green-500"></div>
@@ -468,22 +468,22 @@ function nextTech2() {
           <Transition mode="out-in" name="fade">
             <div
               :key="activeTech1.title"
-              class="flex min-h-[280px] w-full flex-col items-center text-center"
+              class="flex min-h-[280px] max-sm:[@media(max-height:700px)]:min-h-0 w-full flex-col items-center text-center"
             >
               <img
                 :src="activeTech1.icon"
                 :alt="activeTech1.title"
-                class="h-32 object-contain mb-8 drop-shadow-sm"
+                class="h-32 max-sm:[@media(max-height:700px)]:h-28 object-contain mb-8 max-sm:[@media(max-height:700px)]:mb-3 drop-shadow-sm"
               />
               <h3 class="text-xl font-bold text-[#0b0c10] mb-2">{{ activeTech1.title }}</h3>
               <div class="w-12 h-[3px] bg-green-500 mb-4"></div>
-              <p class="text-[16px] text-primary-950/80 leading-relaxed">
+              <p class="text-[16px] max-sm:[@media(max-height:700px)]:text-sm text-primary-950/80 leading-relaxed max-sm:[@media(max-height:700px)]:leading-snug">
                 {{ activeTech1.description }}
               </p>
             </div>
           </Transition>
 
-          <div class="mt-8 flex items-center gap-6">
+          <div class="mt-8 max-sm:[@media(max-height:700px)]:mt-4 flex items-center gap-6">
             <button
               type="button"
               aria-label="Techno précédente"
@@ -579,15 +579,15 @@ function nextTech2() {
 
     <section
       data-theme="light"
-      class="w-full min-h-screen flex flex-col justify-center snap-start snap-always bg-[#faf9f6] py-24"
+      class="w-full min-h-screen flex flex-col justify-center snap-start snap-always bg-[#faf9f6] py-24 max-sm:[@media(max-height:700px)]:pt-20 max-sm:[@media(max-height:700px)]:pb-6"
     >
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div
           ref="techs2HeaderEl"
-          class="flex flex-col items-center mb-16 lg:mb-24"
+          class="flex flex-col items-center mb-16 max-sm:[@media(max-height:700px)]:mb-5 lg:mb-24"
           :class="scrollRevealClass(techs2HeaderReveal)"
         >
-          <h2 class="font-display text-4xl lg:text-5xl font-medium text-[#0b0c10] mb-4 text-center">
+          <h2 class="font-display text-4xl max-sm:[@media(max-height:700px)]:text-2xl lg:text-5xl font-medium text-[#0b0c10] mb-4 max-sm:[@media(max-height:700px)]:mb-2 text-center">
             Les technos que nous avons utilisées
           </h2>
           <div class="w-48 h-1 bg-green-500"></div>
@@ -597,22 +597,22 @@ function nextTech2() {
           <Transition mode="out-in" name="fade">
             <div
               :key="activeTech2.title"
-              class="flex min-h-[280px] w-full flex-col items-center text-center"
+              class="flex min-h-[280px] max-sm:[@media(max-height:700px)]:min-h-0 w-full flex-col items-center text-center"
             >
               <img
                 :src="activeTech2.icon"
                 :alt="activeTech2.title"
-                class="h-32 object-contain mb-8 drop-shadow-sm"
+                class="h-32 max-sm:[@media(max-height:700px)]:h-28 object-contain mb-8 max-sm:[@media(max-height:700px)]:mb-3 drop-shadow-sm"
               />
               <h3 class="text-xl font-bold text-[#0b0c10] mb-2">{{ activeTech2.title }}</h3>
               <div class="w-12 h-[3px] bg-green-500 mb-4"></div>
-              <p class="text-[16px] text-primary-950/80 leading-relaxed">
+              <p class="text-[16px] max-sm:[@media(max-height:700px)]:text-sm text-primary-950/80 leading-relaxed max-sm:[@media(max-height:700px)]:leading-snug">
                 {{ activeTech2.description }}
               </p>
             </div>
           </Transition>
 
-          <div class="mt-8 flex items-center gap-6">
+          <div class="mt-8 max-sm:[@media(max-height:700px)]:mt-4 flex items-center gap-6">
             <button
               type="button"
               aria-label="Techno précédente"

@@ -41,6 +41,8 @@ const statsEl = useTemplateRef<HTMLElement>('statsEl')
 const statsReveal = useScrollReveal(statsEl)
 const valeursEl = useTemplateRef<HTMLElement>('valeursEl')
 const valeursReveal = useScrollReveal(valeursEl)
+const croissanceEl = useTemplateRef<HTMLElement>('croissanceEl')
+const croissanceReveal = useScrollReveal(croissanceEl)
 const recoEl = useTemplateRef<HTMLElement>('recoEl')
 const recoReveal = useScrollReveal(recoEl)
 
@@ -254,6 +256,31 @@ interface CaHighlight {
   description: string
 }
 
+// Mobile (< sm) : un seul bloc chiffre affiché à la fois, on passe au suivant
+// au clic. Pas de minuteur : rien ne bouge sans action de l'utilisateur, donc
+// rien à neutraliser sous `prefers-reduced-motion`. Mêmes données que la
+// grille desktop, aucun texte nouveau.
+const caIndex = ref(0)
+
+// Même principe pour les 4 tuiles de valeurs : 2 groupes de 2, un seul groupe
+// visible sous `sm`, le bouton passe à l'autre. Au-dessus de `sm`, les 4
+// restent visibles (classe `max-sm:hidden` seulement).
+const VALUE_GROUP_SIZE = 2
+const valueGroup = ref(0)
+const valueGroupCount = computed(() => Math.ceil(VALUE_BLOCKS.length / VALUE_GROUP_SIZE))
+
+function isValueOnActiveGroup(index: number): boolean {
+  return Math.floor(index / VALUE_GROUP_SIZE) === valueGroup.value
+}
+
+function prevValueGroup() {
+  valueGroup.value = (valueGroup.value - 1 + valueGroupCount.value) % valueGroupCount.value
+}
+
+function nextValueGroup() {
+  valueGroup.value = (valueGroup.value + 1) % valueGroupCount.value
+}
+
 const CA_HIGHLIGHTS: CaHighlight[] = [
   {
     title: 'x 10 de CA en cinq ans',
@@ -269,6 +296,12 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
       'Un choix assumé depuis le début : des équipes stables plutôt qu’une variable d’ajustement.',
   },
 ]
+
+const activeCaHighlight = computed(() => CA_HIGHLIGHTS[caIndex.value]!)
+
+function nextCaHighlight() {
+  caIndex.value = (caIndex.value + 1) % CA_HIGHLIGHTS.length
+}
 </script>
 
 <template>
@@ -284,14 +317,14 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
     <section
       id="introduction"
       data-theme="dark"
-      class="h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center px-4 py-16 text-white sm:px-6 lg:px-8 xl:px-12 bg-[#000066]"
+      class="h-dvh max-sm:[@media(max-height:700px)]:h-auto max-sm:[@media(max-height:700px)]:min-h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center px-4 py-16 max-sm:[@media(max-height:700px)]:pt-20 max-sm:[@media(max-height:700px)]:pb-8 text-white sm:px-6 lg:px-8 xl:px-12 bg-[#000066]"
     >
       <div
         ref="introEl"
-        class="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-20"
+        class="mx-auto grid w-full max-w-6xl items-center gap-12 max-sm:[@media(max-height:700px)]:gap-6 lg:grid-cols-2 lg:gap-20"
       >
         <h1
-          class="font-display text-display text-balance transition-all duration-700 ease-out motion-reduce:transition-none [animation-delay:80ms]"
+          class="font-display text-display max-sm:[@media(max-height:700px)]:text-[1.75rem] text-balance transition-all duration-700 ease-out motion-reduce:transition-none [animation-delay:80ms]"
           :class="scrollRevealClass(introReveal, 'left')"
         >
           Notre histoire au
@@ -310,12 +343,16 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
           class="transition-all duration-700 ease-out motion-reduce:transition-none [animation-delay:160ms]"
           :class="scrollRevealClass(introReveal, 'right')"
         >
-          <p class="text-lg leading-relaxed text-white sm:text-xl">
+          <p
+            class="text-lg max-sm:[@media(max-height:700px)]:text-base leading-relaxed max-sm:[@media(max-height:700px)]:leading-snug text-white sm:text-xl"
+          >
             Depuis notre création en 2021, de nombreuses entreprises nous confient leurs projets les
             plus stratégiques&nbsp;: grandes enseignes, PME innovantes ou startups ambitieuses.
             Toutes partagent une même exigence de qualité, de proximité et de performance.
           </p>
-          <p class="mt-6 text-lg leading-relaxed text-white sm:text-xl">
+          <p
+            class="mt-6 max-sm:[@media(max-height:700px)]:mt-3 text-lg max-sm:[@media(max-height:700px)]:text-base leading-relaxed max-sm:[@media(max-height:700px)]:leading-snug text-white sm:text-xl"
+          >
             Chez Faceel-IT, nous allons au-delà de la simple prestation&nbsp;: nous co-construisons
             des solutions durables, agiles et sur-mesure. La satisfaction de nos clients est notre
             plus grande fierté.
@@ -338,11 +375,14 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
     <section
       id="offres"
       data-theme="light"
-      class="h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center px-4 pt-24 pb-16 md:pt-16 sm:px-6 lg:px-8 xl:px-12 bg-light"
+      class="h-dvh max-sm:[@media(max-height:700px)]:h-auto max-sm:[@media(max-height:700px)]:min-h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center px-4 pt-24 max-sm:[@media(max-height:700px)]:pt-20 pb-16 max-sm:[@media(max-height:700px)]:pb-8 md:pt-16 sm:px-6 lg:px-8 xl:px-12 bg-light"
     >
-      <div ref="offresEl" class="mx-auto grid w-full max-w-6xl gap-8 sm:grid-cols-2">
+      <div
+        ref="offresEl"
+        class="mx-auto grid w-full max-w-6xl gap-8 max-sm:[@media(max-height:700px)]:gap-4 sm:grid-cols-2"
+      >
         <article
-          class="group relative isolate min-h-[22rem] overflow-hidden rounded-3xl bg-primary-900 p-8 shadow-lift transition-all duration-700 ease-out motion-reduce:transition-none sm:p-10"
+          class="group relative isolate min-h-[22rem] max-sm:[@media(max-height:700px)]:min-h-0 overflow-hidden rounded-3xl bg-primary-900 p-8 max-sm:[@media(max-height:700px)]:p-5 shadow-lift transition-all duration-700 ease-out motion-reduce:transition-none sm:p-10"
           :class="scrollRevealClass(offresReveal, 'left')"
         >
           <div
@@ -358,7 +398,7 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
         </article>
 
         <article
-          class="group relative isolate min-h-[22rem] overflow-hidden rounded-3xl bg-primary-900 p-8 shadow-lift transition-all duration-700 ease-out motion-reduce:transition-none sm:p-10 [animation-delay:120ms]"
+          class="group relative isolate min-h-[22rem] max-sm:[@media(max-height:700px)]:min-h-0 overflow-hidden rounded-3xl bg-primary-900 p-8 max-sm:[@media(max-height:700px)]:p-5 shadow-lift transition-all duration-700 ease-out motion-reduce:transition-none sm:p-10 [animation-delay:120ms]"
           :class="scrollRevealClass(offresReveal, 'right')"
         >
           <div
@@ -380,11 +420,11 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
     <section
       id="philosophie"
       data-theme="dark"
-      class="h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center px-4 py-16 text-center text-white sm:px-6 lg:px-8 xl:px-12 bg-[#000066]"
+      class="h-dvh max-sm:[@media(max-height:700px)]:h-auto max-sm:[@media(max-height:700px)]:min-h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center px-4 py-16 max-sm:[@media(max-height:700px)]:pt-20 max-sm:[@media(max-height:700px)]:pb-8 text-center text-white sm:px-6 lg:px-8 xl:px-12 bg-[#000066]"
     >
       <div ref="statsEl" class="mx-auto w-full max-w-5xl" :class="scrollRevealClass(statsReveal)">
         <blockquote
-          class="mx-auto max-w-4xl font-display text-3xl leading-snug text-balance sm:text-4xl lg:text-5xl"
+          class="mx-auto max-w-4xl font-display text-3xl max-sm:[@media(max-height:700px)]:text-xl leading-snug text-balance sm:text-4xl lg:text-5xl"
         >
           Chez Faceel-it, nous ne nous contentons pas de vous délivrer une prestation&nbsp;: nous
           co-construisons des solutions durables, agiles et sur-mesure.
@@ -395,30 +435,50 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
            `[animation-delay]` croissant sur la même transition d'apparition
            que le bloc parent  l'effet « waouh » demandé sans réinventer de
            mécanique d'animation à part. -->
-        <dl class="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-3">
-          <div class="[animation-delay:80ms]">
+        <dl
+          class="mt-16 max-sm:[@media(max-height:700px)]:mt-6 grid grid-cols-1 gap-8 max-sm:[@media(max-height:700px)]:gap-3 sm:grid-cols-3"
+        >
+          <div
+            class="[animation-delay:80ms] max-sm:[@media(max-height:700px)]:flex max-sm:[@media(max-height:700px)]:items-baseline max-sm:[@media(max-height:700px)]:justify-center max-sm:[@media(max-height:700px)]:gap-3"
+          >
             <dd
-              class="font-display text-6xl font-extrabold tracking-tight text-accent-500 sm:text-7xl"
+              class="font-display text-6xl max-sm:[@media(max-height:700px)]:text-4xl font-extrabold tracking-tight text-accent-500 sm:text-7xl"
             >
               {{ statCollaborateurs }}
             </dd>
-            <dt class="mt-2 text-eyebrow uppercase text-white">Collaborateurs</dt>
+            <dt
+              class="mt-2 max-sm:[@media(max-height:700px)]:mt-0 text-eyebrow uppercase text-white"
+            >
+              Collaborateurs
+            </dt>
           </div>
-          <div class="[animation-delay:200ms]">
+          <div
+            class="[animation-delay:200ms] max-sm:[@media(max-height:700px)]:flex max-sm:[@media(max-height:700px)]:items-baseline max-sm:[@media(max-height:700px)]:justify-center max-sm:[@media(max-height:700px)]:gap-3"
+          >
             <dd
-              class="font-display text-6xl font-extrabold tracking-tight text-accent-500 sm:text-7xl"
+              class="font-display text-6xl max-sm:[@media(max-height:700px)]:text-4xl font-extrabold tracking-tight text-accent-500 sm:text-7xl"
             >
               {{ statProjets }}+
             </dd>
-            <dt class="mt-2 text-eyebrow uppercase text-white">Projets réalisés</dt>
+            <dt
+              class="mt-2 max-sm:[@media(max-height:700px)]:mt-0 text-eyebrow uppercase text-white"
+            >
+              Projets réalisés
+            </dt>
           </div>
-          <div class="[animation-delay:320ms]">
+          <div
+            class="[animation-delay:320ms] max-sm:[@media(max-height:700px)]:flex max-sm:[@media(max-height:700px)]:items-baseline max-sm:[@media(max-height:700px)]:justify-center max-sm:[@media(max-height:700px)]:gap-3"
+          >
             <dd
-              class="font-display text-6xl font-extrabold tracking-tight text-accent-500 sm:text-7xl"
+              class="font-display text-6xl max-sm:[@media(max-height:700px)]:text-4xl font-extrabold tracking-tight text-accent-500 sm:text-7xl"
             >
               {{ statClients }}
             </dd>
-            <dt class="mt-2 text-eyebrow uppercase text-white">Clients satisfaits</dt>
+            <dt
+              class="mt-2 max-sm:[@media(max-height:700px)]:mt-0 text-eyebrow uppercase text-white"
+            >
+              Clients satisfaits
+            </dt>
           </div>
         </dl>
       </div>
@@ -428,9 +488,9 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
     <section
       id="valeurs"
       data-theme="light"
-      class="min-h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center px-4 py-16 sm:px-6 lg:px-8 xl:px-12 bg-light"
+      class="min-h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center px-4 pt-24 pb-10 sm:px-6 lg:px-8 xl:px-12 bg-light"
     >
-      <div ref="valeursEl" class="mx-auto w-full max-w-6xl">
+      <div ref="valeursEl" class="mx-auto w-full max-w-6xl space-y-4 sm:space-y-6">
         <h2
           class="font-display text-display text-balance text-primary-900 transition-all duration-700 ease-out motion-reduce:transition-none"
           :class="scrollRevealClass(valeursReveal)"
@@ -438,109 +498,183 @@ const CA_HIGHLIGHTS: CaHighlight[] = [
           Nos chiffres parlent d’eux-mêmes
         </h2>
 
-        <div class="mt-10 grid gap-6 lg:grid-cols-2 lg:items-stretch lg:gap-10">
-          <!-- Bento des 4 valeurs : chaque tuile décale son entrée d'un cran
+        <!-- Bento des 4 valeurs : chaque tuile décale son entrée d'un cran
              (« stagger », `[animation-delay]` croissant par index) via une
              classe utilitaire calculée déterministe (dérivée de `index`,
              jamais de `Math.random()`, cf. CLAUDE.md). -->
-          <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <li
-              v-for="(value, index) in VALUE_BLOCKS"
-              :key="value.title"
-              class="rounded-card bg-white p-6 ring-1 ring-primary-900/8 shadow-soft transition-all duration-700 ease-out motion-reduce:transition-none"
-              :style="{ transitionDelay: `${index * 120}ms` }"
-              :class="scrollRevealClass(valeursReveal)"
-            >
-              <span aria-hidden="true" class="block h-1 w-8 rounded-full bg-accent-500" />
-              <p class="mt-4 font-display text-lg font-bold text-primary-900">{{ value.title }}</p>
-              <p class="mt-2 text-sm leading-relaxed text-primary-900/70">
-                {{ value.description }}
-              </p>
-            </li>
-          </ul>
+        <ul
+          aria-live="polite"
+          class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4"
+        >
+          <li
+            v-for="(value, index) in VALUE_BLOCKS"
+            :key="value.title"
+            class="rounded-card bg-white p-6 max-sm:p-4 md:max-lg:portrait:p-4 ring-1 ring-primary-900/8 shadow-soft transition-all duration-700 ease-out motion-reduce:transition-none"
+            :style="{ transitionDelay: `${index * 120}ms` }"
+            :class="[
+              scrollRevealClass(valeursReveal),
+              isValueOnActiveGroup(index) ? '' : 'max-sm:hidden',
+            ]"
+          >
+            <span aria-hidden="true" class="block h-1 w-8 rounded-full bg-accent-500" />
+            <p class="mt-4 font-display text-lg font-bold text-primary-900">
+              {{ value.title }}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-primary-900/70">
+              {{ value.description }}
+            </p>
+          </li>
+        </ul>
 
-          <!-- Courbe de croissance : le tracé se dessine au scroll via
+        <!-- Mobile : 2 pages de 2 cartes, au clic (pas de minuteur). -->
+        <div class="flex items-center gap-3 sm:hidden">
+          <button
+            type="button"
+            class="inline-flex min-h-11 items-center rounded-full bg-primary-900/5 px-4 text-sm font-semibold text-primary-900 transition-colors duration-200 hover:bg-primary-900/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
+            :aria-label="`Valeurs précédentes, page ${valueGroup + 1} sur ${valueGroupCount}`"
+            @click="prevValueGroup"
+          >
+            Précédent
+          </button>
+          <span class="text-sm text-primary-900/70" aria-hidden="true">
+            {{ valueGroup + 1 }}/{{ valueGroupCount }}
+          </span>
+          <button
+            type="button"
+            class="inline-flex min-h-11 items-center rounded-full bg-primary-900/5 px-4 text-sm font-semibold text-primary-900 transition-colors duration-200 hover:bg-primary-900/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
+            :aria-label="`Valeurs suivantes, page ${valueGroup + 1} sur ${valueGroupCount}`"
+            @click="nextValueGroup"
+          >
+            Suivant
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 bis. CROISSANCE ET CHIFFRES CLÉS : section séparée de « Piliers ».
+         Deux sections claires se suivent ici (alternance sombre/clair rompue
+         une fois) : `bg-white` les distingue de `bg-light`. -->
+    <section
+      id="croissance"
+      aria-label="Croissance et chiffres clés"
+      data-theme="light"
+      class="min-h-dvh shrink-0 w-full snap-start snap-always flex flex-col justify-center px-4 pt-24 pb-10 sm:px-6 lg:px-8 xl:px-12 bg-white"
+    >
+      <div ref="croissanceEl" class="mx-auto w-full max-w-6xl space-y-4 sm:space-y-6">
+        <!-- Courbe de croissance : le tracé se dessine au scroll via
              `stroke-dashoffset`. `chartDrawn` (et non `=== 'visible'`
              directement) : sous `prefers-reduced-motion`, l'état reste
              `idle` pour toujours (cf. `useScrollReveal.ts`)  un test strict
              sur `'visible'` aurait laissé le graphique éternellement
              masqué pour ces visiteurs, pire qu'une absence d'animation. -->
-          <div
-            class="flex flex-col justify-center rounded-card bg-white p-6 ring-1 ring-primary-900/8 shadow-soft sm:p-8"
-          >
-            <p class="text-eyebrow uppercase text-primary-700">Croissance</p>
+        <div
+          class="flex min-w-0 w-full max-w-full flex-col justify-center rounded-card bg-white p-6 ring-1 ring-primary-900/8 shadow-soft md:max-lg:portrait:p-5 sm:p-8"
+        >
+          <p class="text-eyebrow uppercase text-primary-700">Croissance</p>
 
-            <div class="mt-4 grid grid-cols-[3rem_1fr] gap-2">
-              <!-- axe vertical ca : couleurs solides wcag -->
-              <div class="flex flex-col justify-between py-1 text-right">
-                <span v-for="tick in Y_AXIS_TICKS" :key="tick" class="text-xs text-primary-700">
-                  {{ tick === 0 ? '0' : `${tick} M€` }}
-                </span>
-              </div>
+          <div class="mt-4 grid grid-cols-[3rem_1fr] gap-2">
+            <!-- axe vertical ca : couleurs solides wcag -->
+            <div class="flex flex-col justify-between py-1 text-right">
+              <span v-for="tick in Y_AXIS_TICKS" :key="tick" class="text-xs text-primary-700">
+                {{ tick === 0 ? '0' : `${tick} M€` }}
+              </span>
+            </div>
 
-              <div>
-                <svg viewBox="0 0 400 220" class="h-auto w-full" aria-hidden="true">
-                  <line
-                    v-for="tick in Y_AXIS_TICKS"
-                    :key="`grid-${tick}`"
-                    x1="20"
-                    x2="380"
-                    :y1="chartY(tick)"
-                    :y2="chartY(tick)"
-                    stroke="currentColor"
-                    class="text-gray-200"
-                    stroke-width="1"
-                  />
-                  <path
-                    v-for="point in CHART_POINTS"
-                    :key="`tick-${point.year}`"
-                    :d="`M${point.x},180 L${point.x},190`"
-                    stroke="currentColor"
-                    class="text-primary-900/15"
-                    stroke-width="2"
-                  />
-                  <path
-                    :d="CHART_PATH"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="text-accent-500 transition-[stroke-dashoffset] duration-[1800ms] ease-out motion-reduce:transition-none"
-                    :stroke-dasharray="GROWTH_DASH_LENGTH"
-                    :stroke-dashoffset="valeursReveal !== 'hidden' ? 0 : GROWTH_DASH_LENGTH"
-                  />
-                  <!-- realise : rond plein vert. prevision/objectif : fond sombre, bord vert -->
-                  <circle
-                    v-for="point in CHART_POINTS"
-                    :key="point.year"
-                    :cx="point.x"
-                    :cy="point.y"
-                    r="5"
-                    :class="
-                      point.status === 'realise'
-                        ? 'fill-accent-500'
-                        : 'fill-primary-950 stroke-accent-500 stroke-2'
-                    "
-                  />
-                </svg>
+            <div>
+              <svg
+                viewBox="0 0 400 220"
+                class="h-auto w-full md:max-lg:portrait:max-h-[190px]"
+                aria-hidden="true"
+              >
+                <line
+                  v-for="tick in Y_AXIS_TICKS"
+                  :key="`grid-${tick}`"
+                  x1="20"
+                  x2="380"
+                  :y1="chartY(tick)"
+                  :y2="chartY(tick)"
+                  stroke="currentColor"
+                  class="text-gray-200"
+                  stroke-width="1"
+                />
+                <path
+                  v-for="point in CHART_POINTS"
+                  :key="`tick-${point.year}`"
+                  :d="`M${point.x},180 L${point.x},190`"
+                  stroke="currentColor"
+                  class="text-primary-900/15"
+                  stroke-width="2"
+                />
+                <path
+                  :d="CHART_PATH"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="text-accent-500 transition-[stroke-dashoffset] duration-[1800ms] ease-out motion-reduce:transition-none"
+                  :stroke-dasharray="GROWTH_DASH_LENGTH"
+                  :stroke-dashoffset="croissanceReveal !== 'hidden' ? 0 : GROWTH_DASH_LENGTH"
+                />
+                <!-- realise : rond plein vert. prevision/objectif : fond sombre, bord vert -->
+                <circle
+                  v-for="point in CHART_POINTS"
+                  :key="point.year"
+                  :cx="point.x"
+                  :cy="point.y"
+                  r="5"
+                  :class="
+                    point.status === 'realise'
+                      ? 'fill-accent-500'
+                      : 'fill-primary-950 stroke-accent-500 stroke-2'
+                  "
+                />
+              </svg>
 
-                <!-- axe horizontal annees : meme repartition que chartX, couleurs solides wcag -->
-                <div class="mt-1 flex justify-between px-[5%] text-xs text-primary-700">
-                  <span v-for="point in CHART_POINTS" :key="point.year">{{ point.year }}</span>
-                </div>
+              <!-- axe horizontal annees : meme repartition que chartX, couleurs solides wcag -->
+              <div class="mt-1 flex justify-between px-[5%] text-xs text-primary-700">
+                <span v-for="point in CHART_POINTS" :key="point.year">{{ point.year }}</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        <!-- Mobile : une seule carte à la fois, alternée au clic. -->
+        <div class="mt-4 sm:hidden">
+          <div class="min-w-0 rounded-card bg-white p-4 ring-1 ring-primary-900/8 shadow-soft">
+            <div aria-live="polite">
+              <p class="font-display text-lg font-bold text-primary-900">
+                {{ activeCaHighlight.title }}
+              </p>
+              <p class="mt-1 text-sm leading-snug text-primary-900/70">
+                {{ activeCaHighlight.description }}
+              </p>
+            </div>
+            <button
+              type="button"
+              class="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary-900/5 px-4 text-sm font-semibold text-primary-900 transition-colors duration-200 hover:bg-primary-900/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
+              :aria-label="`Chiffre suivant, ${caIndex + 1} sur ${CA_HIGHLIGHTS.length}`"
+              @click="nextCaHighlight"
+            >
+              Suivant
+              <span class="text-primary-900/60" aria-hidden="true">
+                {{ caIndex + 1 }}/{{ CA_HIGHLIGHTS.length }}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="mt-6 hidden gap-4 sm:grid sm:grid-cols-3 md:max-lg:portrait:mt-4 md:max-lg:portrait:gap-3"
+        >
           <div
             v-for="highlight in CA_HIGHLIGHTS"
             :key="highlight.title"
-            class="rounded-card bg-white p-6 ring-1 ring-primary-900/8 shadow-soft"
+            class="min-w-0 rounded-card bg-white p-6 md:max-lg:portrait:p-4 ring-1 ring-primary-900/8 shadow-soft"
           >
-            <p class="font-display text-lg font-bold text-primary-900">{{ highlight.title }}</p>
+            <p class="font-display text-lg md:max-lg:portrait:text-base font-bold text-primary-900">
+              {{ highlight.title }}
+            </p>
             <p class="mt-2 text-sm leading-relaxed text-primary-900/70">
               {{ highlight.description }}
             </p>

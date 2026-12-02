@@ -1,56 +1,3 @@
-<<<<<<< HEAD
-name: Deploy (self-hosted VPS)
-
-on:
-  push:
-    # Un merge ou push sur main déclenche le déploiement en production.
-    branches: [ "main" ]
-  workflow_dispatch:
-
-# Un seul déploiement à la fois ; un nouveau push attend la fin du précédent
-# plutôt que d'interrompre un `up` en cours.
-concurrency:
-  group: deploy-production
-  cancel-in-progress: false
-
-jobs:
-  deploy:
-    runs-on: self-hosted
-    timeout-minutes: 20
-    permissions:
-      contents: read
-
-    steps:
-      - name: Refuser l'exécution en root
-        run: |
-          if [ "$(id -u)" -eq 0 ]; then
-            echo "Le runner ne doit jamais tourner en root." >&2
-            exit 1
-          fi
-
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Build
-        run: docker compose build --pull
-
-      - name: Déploiement
-        run: docker compose up -d --remove-orphans
-
-      - name: Vérifier que le conteneur est sain
-        run: |
-          for i in $(seq 1 60); do
-            status="$(docker inspect -f '{{.State.Health.Status}}' faceelit-client 2>/dev/null || echo missing)"
-            echo "health=$status"
-            [ "$status" = "healthy" ] && exit 0
-            sleep 2
-          done
-          docker compose logs --tail=50 client
-          exit 1
-
-      - name: Nettoyer les images orphelines
-        run: docker image prune -f
-=======
 name: Deploy to GitHub Pages
 
 on:
@@ -105,4 +52,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
->>>>>>> main

@@ -77,6 +77,10 @@
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
 
+### `src/views/OffersView.vue`
+ ├─→ `@/composables/useScrollReveal`
+ ├─→ `@/composables/useSeo`
+
 ### `src/views/CollectifView.vue`
  ├─→ `@/components/ui/ProfileCard.vue`
  ├─→ `@/components/ui/AnimatedBackground.vue`
@@ -177,6 +181,9 @@
  ├─→ `@/assets/images/photos/f-it-02.webp`
  ├─→ `@/assets/images/photos/f-it-03.webp`
  ├─→ `@/assets/images/photos/afterwork.webp`
+
+### `src/views/OfferDetailView.vue`
+ ├─→ `@/composables/useSeo`
 
 ### `src/views/EnterpriseView.vue`
  ├─→ `@/components/ui/ReferencesSection.vue`
@@ -291,8 +298,14 @@
  ├─→ `./types`
 
 ### `src/components/ui/MegaMenu.vue`
+<<<<<<< HEAD
  ├─→ `@/assets/images/logo-bleu-280.webp`
  ├─→ `@/assets/images/logo-blanc-280.webp`
+=======
+ ├─→ `@/assets/images/logo-bleu.png`
+ ├─→ `@/assets/images/logo-blanc.png`
+ ├─→ `./types`
+>>>>>>> main
  ├─→ `@/features/navigation/mainNav`
 
 ### `src/components/ui/BaseButton.vue`

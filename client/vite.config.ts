@@ -5,7 +5,7 @@
 // (valeur) ou le référence explicitement (comme ici) - ce fichier ne fait
 // que lire `ssgOptions`, il n'importe jamais `ViteSSG` lui-même (ça, c'est le
 // rôle de `src/app.ts`).
-import { existsSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, rmSync, writeFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 
 import { defineConfig, type Plugin } from 'vite'
@@ -70,6 +70,10 @@ function writeSitemap() {
 
 // https://vite.dev/config/
 export default defineConfig({
+  // GitHub Pages sert un site de projet sous /<repo>/ : le workflow fournit
+  // VITE_BASE_PATH ; en local (et pour l'image Docker) on garde '/'.
+  base: process.env.VITE_BASE_PATH || '/',
+
   plugins: [
     vue(),
     tailwindcss(),
@@ -136,6 +140,11 @@ export default defineConfig({
     },
     onFinished() {
       writeSitemap()
+      // GitHub Pages ne sait pas faire de fallback SPA : une URL non
+      // prérendue renvoie 404.html, qui doit donc être l'app (le routeur
+      // prend alors le relais côté client).
+      const dist = (f: string) => fileURLToPath(new URL(`./dist/${f}`, import.meta.url))
+      copyFileSync(dist('index.html'), dist('404.html'))
     },
   },
 })

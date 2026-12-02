@@ -118,20 +118,21 @@ function handleSubmit() {
 </script>
 
 <template>
-  <!-- Pas de <main> ici : App.vue le fournit déjà. Scroll-snap local : cette
-       route n'est pas dans `LOCAL_SNAP_FOOTER_ROUTES` (chemin dynamique
+  <!-- Pas de <main> ici : App.vue le fournit déjà. Défilement naturel de la
+       page (hauteur figée + scroll interne retirés : ils coupaient le formulaire
+       en 1366x768). Le footer reste intégré ici car cette route n'est pas dans `LOCAL_SNAP_FOOTER_ROUTES` (chemin dynamique
        `/offres/:id/postuler`, pas compatible avec le `Set` de chemins exacts
        d'App.vue) - exclue via les noms de route à la place, cf. App.vue. -->
   <div
-    class="flex flex-col h-auto min-h-screen w-full overflow-x-hidden overflow-y-visible snap-none scroll-smooth md:block md:h-dvh md:overflow-y-auto md:snap-y md:snap-mandatory"
+    class="flex flex-col h-auto min-h-screen w-full overflow-x-hidden overflow-y-visible snap-none scroll-smooth lg:block"
   >
     <div
-      class="flex-1 h-auto min-h-dvh w-full shrink-0 snap-none flex flex-col pt-0 md:pt-20 md:h-dvh md:snap-start md:snap-always lg:flex-row lg:pt-0"
+      class="flex-1 h-auto min-h-dvh w-full shrink-0 snap-none flex flex-col pt-0 lg:flex-row"
     >
       <!-- Colonne gauche : résumé de l'offre (ou message spontané) -->
       <div
         data-theme="dark"
-        class="w-full lg:w-1/2 lg:sticky lg:top-20 lg:h-[calc(100vh-5rem)] bg-gradient-to-b from-[#000066] via-[#000066] via-65% to-blue-800 text-white px-8 pt-24 pb-8 md:p-12 flex flex-col justify-center overflow-y-auto"
+        class="w-full lg:w-1/2 bg-gradient-to-b from-[#000066] via-[#000066] via-65% to-blue-800 text-white px-8 pt-24 pb-10 md:px-12 md:pt-28 md:pb-12 lg:px-12 lg:pt-32 lg:pb-16 flex flex-col justify-center"
       >
         <template v-if="isSpontaneous">
           <RouterLink
@@ -242,7 +243,7 @@ function handleSubmit() {
       <!-- Colonne droite : formulaire -->
       <div
         data-theme="light"
-        class="w-full lg:w-1/2 max-h-none overflow-y-visible bg-white px-8 pt-8 pb-4 md:max-h-screen md:overflow-y-auto md:p-12 md:pt-40 flex flex-col justify-center"
+        class="w-full lg:w-1/2 max-h-none overflow-y-visible bg-white px-8 pt-10 pb-16 md:px-12 md:pb-20 lg:px-12 lg:pt-24 lg:pb-8 flex flex-col justify-center"
       >
         <div
           v-if="submitted"
@@ -284,14 +285,14 @@ function handleSubmit() {
         </div>
 
         <template v-else>
-          <h2 class="text-2xl font-bold text-[#000066] mb-4">
+          <h2 class="text-2xl font-bold text-[#000066] mb-4 lg:mb-2">
             {{ isSpontaneous ? 'Candidature spontanée' : 'Postuler à cette offre' }}
           </h2>
 
-          <form class="space-y-3" novalidate @submit.prevent="handleSubmit">
-            <div class="grid gap-4 sm:grid-cols-2">
+          <form class="space-y-3 lg:space-y-2" novalidate @submit.prevent="handleSubmit">
+            <div class="grid gap-4 sm:grid-cols-2 lg:gap-3">
               <div>
-                <label for="firstName" class="mb-1.5 block text-sm font-medium text-primary-900">
+                <label for="firstName" class="mb-1.5 block text-sm lg:mb-1 font-medium text-primary-900">
                   Prénom <span class="text-red-500">*</span>
                 </label>
                 <input
@@ -301,11 +302,11 @@ function handleSubmit() {
                   type="text"
                   autocomplete="given-name"
                   required
-                  class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
+                  class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm lg:py-1.5 text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
                 />
               </div>
               <div>
-                <label for="lastName" class="mb-1.5 block text-sm font-medium text-primary-900">
+                <label for="lastName" class="mb-1.5 block text-sm lg:mb-1 font-medium text-primary-900">
                   Nom <span class="text-red-500">*</span>
                 </label>
                 <input
@@ -315,13 +316,13 @@ function handleSubmit() {
                   type="text"
                   autocomplete="family-name"
                   required
-                  class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
+                  class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm lg:py-1.5 text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
                 />
               </div>
             </div>
 
             <div>
-              <label for="email" class="mb-1.5 block text-sm font-medium text-primary-900">
+              <label for="email" class="mb-1.5 block text-sm lg:mb-1 font-medium text-primary-900">
                 Email <span class="text-red-500">*</span>
               </label>
               <input
@@ -331,12 +332,12 @@ function handleSubmit() {
                 type="email"
                 autocomplete="email"
                 required
-                class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
+                class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm lg:py-1.5 text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
               />
             </div>
 
             <div>
-              <label for="linkedinUrl" class="mb-1.5 block text-sm font-medium text-primary-900">
+              <label for="linkedinUrl" class="mb-1.5 block text-sm lg:mb-1 font-medium text-primary-900">
                 Profil LinkedIn
               </label>
               <input
@@ -347,7 +348,7 @@ function handleSubmit() {
                 type="url"
                 autocomplete="url"
                 placeholder="https://www.linkedin.com/in/votre-profil"
-                class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
+                class="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm lg:py-1.5 text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
               />
               <p v-if="!isLinkedinValid" role="alert" class="mt-1 text-xs text-red-700">
                 Le lien doit commencer par https://
@@ -355,7 +356,7 @@ function handleSubmit() {
             </div>
 
             <div>
-              <label for="motivation" class="mb-1.5 block text-sm font-medium text-primary-900">
+              <label for="motivation" class="mb-1.5 block text-sm lg:mb-1 font-medium text-primary-900">
                 Parlez nous de vous <span class="text-red-500">*</span>
               </label>
               <textarea
@@ -364,12 +365,12 @@ function handleSubmit() {
                 maxlength="1500"
                 rows="2"
                 required
-                class="w-full resize-none rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
+                class="w-full resize-none rounded-lg border border-gray-200 px-4 py-2.5 text-sm lg:py-1.5 text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
               />
             </div>
 
             <div>
-              <label for="moreInfo" class="mb-1.5 block text-sm font-medium text-primary-900">
+              <label for="moreInfo" class="mb-1.5 block text-sm lg:mb-1 font-medium text-primary-900">
                 Que voudriez-vous savoir de plus ? <span class="text-red-500">*</span>
               </label>
               <textarea
@@ -378,7 +379,7 @@ function handleSubmit() {
                 maxlength="1000"
                 rows="2"
                 required
-                class="w-full resize-none rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
+                class="w-full resize-none rounded-lg border border-gray-200 px-4 py-2.5 text-sm lg:py-1.5 text-primary-900 outline-none transition-shadow focus:border-transparent focus:ring-2 focus:ring-[#000066]"
               />
             </div>
 
@@ -388,7 +389,7 @@ function handleSubmit() {
               </p>
               <label
                 for="cvFile"
-                class="flex cursor-pointer items-center gap-3 rounded-lg border-2 border-dashed border-gray-300 px-4 py-3 text-left transition-colors"
+                class="flex cursor-pointer items-center gap-3 rounded-lg border-2 border-dashed border-gray-300 px-4 py-3 text-left lg:py-1.5 transition-colors"
                 :class="
                   cvDragOver
                     ? 'border-[#000066] bg-blue-50'
@@ -438,7 +439,7 @@ function handleSubmit() {
               </label>
             </div>
 
-            <div class="space-y-2 border-t border-gray-100 pt-3">
+            <div class="space-y-2 border-t border-gray-100 pt-3 lg:space-y-1 lg:pt-2">
               <label
                 v-if="requiredCity"
                 class="flex cursor-pointer items-start gap-3 text-sm text-primary-900"
@@ -490,7 +491,7 @@ function handleSubmit() {
 
             <p
               v-if="!isCvUploadEnabled"
-              class="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-primary-900"
+              class="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm lg:p-2.5 lg:text-xs text-primary-900"
             >
               Au clic, votre messagerie s'ouvrira avec un mail pré-rempli. Pensez à joindre votre
               CV en PDF directement dans cet email avant de l'envoyer.
@@ -499,7 +500,7 @@ function handleSubmit() {
             <button
               type="submit"
               :disabled="!isFormValid"
-              class="w-full rounded-xl bg-[#12D80A] px-6 py-4 text-base font-semibold text-gray-900 transition-colors hover:bg-[#0fc009] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12D80A] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#12D80A]"
+              class="w-full rounded-xl bg-[#12D80A] px-6 py-4 text-base font-semibold lg:py-2.5 text-gray-900 transition-colors hover:bg-[#0fc009] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#12D80A] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#12D80A]"
             >
               Envoyer ma candidature
             </button>
@@ -509,7 +510,7 @@ function handleSubmit() {
     </div>
 
     <section
-      class="h-auto shrink-0 w-full snap-none flex flex-col justify-end bg-[#000066] md:h-dvh md:snap-start md:snap-always"
+      class="h-auto shrink-0 w-full snap-none flex flex-col justify-end bg-[#000066] "
     >
       <TheFooter />
     </section>

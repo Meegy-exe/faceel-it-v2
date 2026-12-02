@@ -47,6 +47,7 @@
  ├─→ `@/components/icons/IconSnowflake.vue`
  ├─→ `@/components/home/UseCasesSection.vue`
  ├─→ `@/components/layout/TheFooter.vue`
+ ├─→ `@/data/jobOffers`
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
 
@@ -102,6 +103,7 @@
  ├─→ `@/assets/images/stacks/vue-js.svg`
  ├─→ `@/components/home/UseCasesSection.vue`
  ├─→ `@/components/layout/TheFooter.vue`
+ ├─→ `@/data/jobOffers`
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
 
@@ -131,6 +133,7 @@
  ├─→ `@/assets/images/photos/bus/product/victoire.webp`
  ├─→ `@/assets/video/temoignage_vincent_delevoye.mp4`
  ├─→ `@/components/layout/TheFooter.vue`
+ ├─→ `@/data/jobOffers`
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
 

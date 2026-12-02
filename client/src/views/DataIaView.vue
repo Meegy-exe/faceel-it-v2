@@ -14,6 +14,7 @@ import IconPowerBi from '@/components/icons/IconPowerBi.vue'
 import IconSnowflake from '@/components/icons/IconSnowflake.vue'
 import UseCasesSection from '@/components/home/UseCasesSection.vue'
 import TheFooter from '@/components/layout/TheFooter.vue'
+import { OFFERS, type JobOffer } from '@/data/jobOffers'
 import { useScrollReveal } from '@/composables/useScrollReveal'
 import { useSeo } from '@/composables/useSeo'
 
@@ -297,56 +298,13 @@ const nextIaCard = () => {
 onMounted(startIaCarousel)
 onUnmounted(stopIaCarousel)
 
-const allJobs = [
-  {
-    id: 201,
-    title: 'Data Scientist',
-    contract: 'CDI',
-    location: 'Lille',
-    buTag: 'Data',
-    shortDescription:
-      'Concevez des modèles de machine learning innovants pour répondre aux enjeux métier de nos clients.',
-    stacks: ['Python', 'PyTorch', 'Hadoop'],
-  },
-  {
-    id: 202,
-    title: 'Data Engineer',
-    contract: 'CDI',
-    location: 'Lille',
-    buTag: 'Data',
-    shortDescription:
-      'Construisez et fiabilisez les pipelines de données qui alimentent les projets analytics de nos clients.',
-    stacks: ['Python', 'Spark', 'Airflow'],
-  },
-  {
-    id: 203,
-    title: 'Tech Lead Data',
-    contract: 'CDI',
-    location: 'Lille',
-    buTag: 'Data',
-    shortDescription:
-      'Encadrez une équipe de data engineers et garantissez la qualité technique des projets data.',
-    stacks: ['Python', 'SQL', 'Docker'],
-  },
-  {
-    id: 204,
-    title: 'Product Owner',
-    contract: 'CDI',
-    location: 'Lille',
-    buTag: 'Digital',
-    shortDescription:
-      'Pilotez le backlog produit et faites le lien entre les besoins métier et les équipes de développement.',
-    stacks: ['Agile', 'Jira'],
-  },
-]
+// Source unique : meme catalogue que /consulter-nos-offres, filtre sur la BU.
+const dataJobs = computed(() => OFFERS.filter((offer) => offer.category === 'Data & IA'))
 
-const dataJobs = computed(() => allJobs.filter((job) => job.buTag === 'Data'))
-
-type Job = (typeof allJobs)[number]
-const selectedJob = ref<Job | null>(null)
+const selectedJob = ref<JobOffer | null>(null)
 const isModalOpen = ref(false)
 
-function openModal(job: Job) {
+function openModal(job: JobOffer) {
   selectedJob.value = job
   isModalOpen.value = true
 }
@@ -1199,18 +1157,21 @@ function goToSelectedJobDetail() {
 
       <div
         v-if="dataJobs.length > 0"
-        class="jobs-list mx-auto mt-4 flex w-full max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto pb-4 hide-scrollbar sm:mt-10 lg:grid lg:grid-cols-3 lg:gap-12 lg:overflow-visible lg:pb-0"
+        class="jobs-list mx-auto mt-4 flex w-full max-w-[1400px] snap-x snap-mandatory gap-4 overflow-x-auto pb-4 hide-scrollbar sm:mt-10 lg:gap-12 lg:overflow-visible lg:pb-0"
+        :class="dataJobs.length <= 2 ? 'lg:justify-center' : 'lg:grid lg:grid-cols-3'"
       >
         <div
           v-for="(job, index) in dataJobs"
-          :key="index"
-          class="jobs-card relative flex w-[85vw] min-h-[260px] shrink-0 cursor-pointer snap-center flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none lg:w-auto lg:min-h-[400px] lg:p-12 lg:shadow-2xl"
+          :key="job.id"
+          class="jobs-card relative flex w-[85vw] min-h-[260px] shrink-0 cursor-pointer snap-center flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none lg:min-h-[400px] lg:p-12 lg:shadow-2xl"
           :style="{ transitionDelay: isJobsVisible ? `${index * 150}ms` : '0ms' }"
-          :class="
+          :class="[
+            // Peu d'offres : largeur d'une colonne sur 3, cartes centrees par le parent.
+            dataJobs.length <= 2 ? 'lg:w-[calc((100%-6rem)/3)]' : 'lg:w-auto',
             isJobsVisible
               ? 'translate-y-0 opacity-100 transition-all duration-700 ease-out'
-              : 'translate-y-8 opacity-0 transition-none'
-          "
+              : 'translate-y-8 opacity-0 transition-none',
+          ]"
           @click="openModal(job)"
         >
           <div>
@@ -1221,19 +1182,31 @@ function goToSelectedJobDetail() {
             >
               {{ job.title }}
             </router-link>
-            <p class="mt-2 text-sm text-gray-700">{{ job.contract }} - {{ job.location }}</p>
+            <p class="mt-2 text-sm text-gray-700">{{ job.location }}</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span
+                class="rounded-full bg-accent-500/15 px-2.5 py-0.5 text-xs font-medium text-primary-900"
+              >
+                {{ job.contract }}
+              </span>
+              <span
+                class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-primary-900/70"
+              >
+                {{ job.level }}
+              </span>
+            </div>
           </div>
 
           <p class="jobs-card-desc my-4 line-clamp-2 text-sm leading-relaxed text-gray-600 md:my-6">
-            {{ job.shortDescription }}
+            {{ job.description }}
           </p>
 
           <!-- badges stack tech, limite a 3 stacks -->
-          <div class="jobs-tags mt-8 flex flex-wrap gap-3">
+          <div class="jobs-tags mt-4 flex flex-wrap gap-2 pr-12 md:mt-8">
             <span
-              v-for="(stack, stackIndex) in job.stacks.slice(0, 3)"
+              v-for="(stack, stackIndex) in job.stack.slice(0, 3)"
               :key="stackIndex"
-              class="rounded-full bg-accent-500 px-4 py-2 text-sm font-bold text-white"
+              class="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-primary-900/70"
             >
               {{ stack }}
             </span>
@@ -1266,10 +1239,10 @@ function goToSelectedJobDetail() {
       <div class="jobs-cta mt-4 flex w-full justify-center sm:mt-12">
         <button
           type="button"
-          class="inline-flex items-center gap-2 rounded-full bg-[#12D80A] px-10 py-4 text-lg font-bold text-[#000066] shadow-[0_10px_30px_rgba(18,216,10,0.3)] transition-transform hover:scale-105 md:text-xl"
+          class="inline-flex items-center gap-2 rounded-full border-2 border-[#000066] px-8 py-3 text-base font-bold text-[#000066] transition-colors hover:bg-[#000066] hover:text-white md:text-lg"
           @click="router.push({ name: 'offres', query: { bu: 'Data & IA' } })"
         >
-          Découvrez plus d'offres
+          Consulter toutes nos offres
           <span aria-hidden="true">&rarr;</span>
         </button>
       </div>
@@ -1290,7 +1263,7 @@ function goToSelectedJobDetail() {
         <div class="flex items-start justify-between gap-4 bg-[#000066] px-6 py-5 md:px-8">
           <div class="pr-8">
             <p class="text-xs font-semibold uppercase tracking-widest text-white/50">
-              {{ selectedJob.buTag }}
+              {{ selectedJob.category }}
             </p>
             <h2 class="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
               {{ selectedJob.title }}
@@ -1327,7 +1300,7 @@ function goToSelectedJobDetail() {
           <!-- stacks, pas de limite ici, apercu complet -->
           <div class="mt-4 flex flex-wrap gap-2">
             <span
-              v-for="(stack, stackIndex) in selectedJob.stacks"
+              v-for="(stack, stackIndex) in selectedJob.stack"
               :key="stackIndex"
               class="rounded-full bg-accent-500 px-3 py-1 text-xs font-bold text-white"
             >
@@ -1336,7 +1309,7 @@ function goToSelectedJobDetail() {
           </div>
 
           <p class="mt-6 text-sm leading-relaxed text-primary-900/70">
-            {{ selectedJob.shortDescription }}
+            {{ selectedJob.description }}
           </p>
         </div>
 

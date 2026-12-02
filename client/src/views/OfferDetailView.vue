@@ -282,7 +282,7 @@ useSeo({
             </ul>
           </section>
 
-          <section>
+          <section v-if="offer.stack.length">
             <h2 class="text-xl font-bold text-primary-900 mb-4">Ton environnement technique</h2>
             <ul class="flex flex-wrap gap-2">
               <li

@@ -9,6 +9,7 @@ import imgLaetitia from '@/assets/images/photos/bus/product/leatitia.webp'
 import imgVictoire from '@/assets/images/photos/bus/product/victoire.webp'
 import videoVincent from '@/assets/video/temoignage_vincent_delevoye.mp4'
 import TheFooter from '@/components/layout/TheFooter.vue'
+import { OFFERS, type JobOffer } from '@/data/jobOffers'
 import { scrollRevealClass, useScrollReveal } from '@/composables/useScrollReveal'
 import { useSeo } from '@/composables/useSeo'
 
@@ -363,47 +364,13 @@ const jobsEl = useTemplateRef<HTMLElement>('jobsEl')
 const jobsReveal = useScrollReveal(jobsEl)
 const isJobsVisible = computed(() => jobsReveal.value !== 'hidden')
 
-// TODO: brancher sur les vraies offres de la BU Product (ids fictifs : la fiche detaillee n'existe pas encore)
-const allJobs = [
-  {
-    id: 301,
-    title: 'Product Owner',
-    contract: 'CDI',
-    location: 'Lille',
-    buTag: 'Product',
-    shortDescription:
-      'Pilotez le backlog produit et faites le lien entre les besoins métier et les équipes de développement.',
-    stacks: ['Agile', 'Scrum', 'Jira'],
-  },
-  {
-    id: 302,
-    title: 'Product Manager',
-    contract: 'CDI',
-    location: 'Lille',
-    buTag: 'Product',
-    shortDescription:
-      "Définissez la vision et la roadmap produit, de la découverte des besoins jusqu'au suivi des résultats.",
-    stacks: ['Roadmap', 'Stratégie', 'Discovery'],
-  },
-  {
-    id: 303,
-    title: 'UX/UI Designer',
-    contract: 'CDI',
-    location: 'Lille',
-    buTag: 'Product',
-    shortDescription:
-      "Concevez des interfaces claires et utiles, de la recherche utilisateur jusqu'au prototype.",
-    stacks: ['Figma', 'Recherche UX', 'Prototypage'],
-  },
-]
+// Source unique : meme catalogue que /consulter-nos-offres, filtre sur la BU.
+const productJobs = computed(() => OFFERS.filter((offer) => offer.category === 'Product'))
 
-const productJobs = computed(() => allJobs.filter((job) => job.buTag === 'Product'))
-
-type Job = (typeof allJobs)[number]
-const selectedJob = ref<Job | null>(null)
+const selectedJob = ref<JobOffer | null>(null)
 const isModalOpen = ref(false)
 
-function openModal(job: Job) {
+function openModal(job: JobOffer) {
   selectedJob.value = job
   isModalOpen.value = true
 }
@@ -1214,7 +1181,7 @@ onUnmounted(() => {
       >
         <div
           v-for="(job, index) in productJobs"
-          :key="index"
+          :key="job.id"
                     class="relative flex w-[75vw] min-h-[260px] shrink-0 cursor-pointer snap-center flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none sm:w-[60vw] lg:w-auto lg:min-h-[340px] lg:p-8 lg:shadow-2xl"
           :style="{ transitionDelay: isJobsVisible ? `${index * 150}ms` : '0ms' }"
           :class="
@@ -1232,16 +1199,28 @@ onUnmounted(() => {
             >
               {{ job.title }}
             </router-link>
-            <p class="mt-2 text-sm text-gray-700">{{ job.contract }} - {{ job.location }}</p>
+            <p class="mt-2 text-sm text-gray-700">{{ job.location }}</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span
+                class="rounded-full bg-accent-500/15 px-2.5 py-0.5 text-xs font-medium text-primary-900"
+              >
+                {{ job.contract }}
+              </span>
+              <span
+                class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-primary-900/70"
+              >
+                {{ job.level }}
+              </span>
+            </div>
           </div>
 
           <p class="my-4 line-clamp-2 text-sm leading-relaxed text-gray-600 md:my-6">
-            {{ job.shortDescription }}
+            {{ job.description }}
           </p>
 
           <div class="mt-4 flex flex-wrap gap-3 pr-12 sm:mt-8 lg:mt-4">
             <span
-              v-for="(stack, stackIndex) in job.stacks.slice(0, 3)"
+              v-for="(stack, stackIndex) in job.stack.slice(0, 3)"
               :key="stackIndex"
               class="rounded-full bg-accent-500 px-4 py-2 text-sm font-bold text-black"
             >
@@ -1268,12 +1247,28 @@ onUnmounted(() => {
           </button>
         </div>
       </div>
-      <p v-else class="mt-4 text-center text-primary-900/80 sm:mt-10">
-        Aucune offre spécifique pour le moment. N'hésitez pas à nous envoyer une candidature
-        spontanée !
-      </p>
+      <!-- Etat vide : fond sombre, donc texte clair (l'ancien texte sombre y etait illisible). -->
+      <div
+        v-else
+        class="mx-auto mt-6 flex max-w-xl flex-col items-center rounded-[2rem] border border-white/20 bg-white/5 px-6 py-8 text-center sm:mt-10 sm:px-10 sm:py-12"
+      >
+        <p class="font-display text-xl font-bold text-white sm:text-2xl">
+          Aucune offre disponible dans la BU Product pour le moment
+        </p>
+        <p class="mt-3 text-base text-gray-300">
+          D'autres opportunités vous attendent dans nos autres Business Units.
+        </p>
+        <button
+          type="button"
+          class="mt-6 inline-flex items-center gap-2 rounded-full bg-[#12D80A] px-8 py-3 text-base font-bold text-[#000066] transition-transform hover:scale-105 motion-reduce:hover:scale-100 sm:text-lg"
+          @click="router.push({ name: 'offres' })"
+        >
+          Découvrir nos autres offres
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
 
-      <div class="mt-4 flex w-full justify-center sm:mt-12 lg:mt-6">
+      <div v-if="productJobs.length > 0" class="mt-4 flex w-full justify-center sm:mt-12 lg:mt-6">
         <button
           type="button"
           class="inline-flex items-center gap-2 rounded-full bg-[#12D80A] px-8 py-3 text-base font-bold text-[#000066] shadow-[0_10px_30px_rgba(18,216,10,0.3)] transition-transform hover:scale-105 sm:px-10 sm:py-4 sm:text-lg md:text-xl"
@@ -1300,7 +1295,7 @@ onUnmounted(() => {
         <div class="flex items-start justify-between gap-4 bg-[#000066] px-6 py-5 md:px-8">
           <div class="pr-8">
             <p class="text-xs font-semibold uppercase tracking-widest text-white/50">
-              {{ selectedJob.buTag }}
+              {{ selectedJob.category }}
             </p>
             <h2 class="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
               {{ selectedJob.title }}
@@ -1337,7 +1332,7 @@ onUnmounted(() => {
           <!-- stacks, pas de limite ici, apercu complet -->
           <div class="mt-4 flex flex-wrap gap-2">
             <span
-              v-for="(stack, stackIndex) in selectedJob.stacks"
+              v-for="(stack, stackIndex) in selectedJob.stack"
               :key="stackIndex"
               class="rounded-full bg-accent-500 px-3 py-1 text-xs font-bold text-white"
             >
@@ -1346,7 +1341,7 @@ onUnmounted(() => {
           </div>
 
           <p class="mt-6 text-sm leading-relaxed text-primary-900/70">
-            {{ selectedJob.shortDescription }}
+            {{ selectedJob.description }}
           </p>
         </div>
 

@@ -19,6 +19,7 @@ import imgTypescript from '@/assets/images/stacks/typescript.svg'
 import imgVueJs from '@/assets/images/stacks/vue-js.svg'
 import UseCasesSection from '@/components/home/UseCasesSection.vue'
 import TheFooter from '@/components/layout/TheFooter.vue'
+import { OFFERS, type JobOffer } from '@/data/jobOffers'
 import { scrollRevealClass, useScrollReveal } from '@/composables/useScrollReveal'
 import { useSeo } from '@/composables/useSeo'
 
@@ -246,57 +247,13 @@ onUnmounted(() => {
   clearInterval(profileInterval)
 })
 
-// fausses offres, toutes bu confondues
-const allJobs = [
-  {
-    id: 101,
-    title: 'Développeur Fullstack',
-    contract: 'CDI',
-    location: 'Lille',
-    buTag: 'Digital',
-    shortDescription:
-      'Rejoignez notre équipe pour concevoir et développer des applications web modernes et performantes, du back-end au front-end.',
-    stacks: ['Vue.js', 'Node.js', 'PostgreSQL', 'Docker'],
-  },
-  {
-    id: 102,
-    title: 'Tech Lead Web',
-    contract: 'CDI',
-    location: 'Lille',
-    buTag: 'Digital',
-    shortDescription:
-      'Encadrez une équipe de développeurs et garantissez la qualité technique des projets web confiés à la BU Digital.',
-    stacks: ['TypeScript', 'Angular', 'Java'],
-  },
-  {
-    id: 103,
-    title: 'Product Owner',
-    contract: 'CDI',
-    location: 'Lille',
-    buTag: 'Digital',
-    shortDescription:
-      'Pilotez le backlog produit et faites le lien entre les besoins métier et les équipes de développement.',
-    stacks: ['Agile', 'Jira'],
-  },
-  {
-    id: 104,
-    title: 'Data Engineer',
-    contract: 'CDI',
-    location: 'Lille',
-    buTag: 'Data',
-    shortDescription:
-      'Construisez et fiabilisez les pipelines de données qui alimentent les projets analytics de nos clients.',
-    stacks: ['Python', 'Spark'],
-  },
-]
+// Source unique : meme catalogue que /consulter-nos-offres, filtre sur la BU.
+const digitalJobs = computed(() => OFFERS.filter((offer) => offer.category === 'Digital'))
 
-const digitalJobs = computed(() => allJobs.filter((job) => job.buTag === 'Digital'))
-
-type Job = (typeof allJobs)[number]
-const selectedJob = ref<Job | null>(null)
+const selectedJob = ref<JobOffer | null>(null)
 const isModalOpen = ref(false)
 
-function openModal(job: Job) {
+function openModal(job: JobOffer) {
   selectedJob.value = job
   isModalOpen.value = true
 }
@@ -841,12 +798,19 @@ function goToSelectedJobDetail() {
       >
       <!-- sous md : cartes superposees dans la meme cellule (la plus haute fixe la hauteur), fondu ;
            des md : grille de 3 -->
-      <div class="grid md:grid-cols-3 md:gap-4 lg:gap-8">
+      <div
+        class="grid md:gap-4 lg:gap-8"
+        :class="digitalJobs.length <= 2 ? 'md:flex md:justify-center' : 'md:grid-cols-3'"
+      >
         <div
           v-for="(job, index) in digitalJobs"
-          :key="index"
+          :key="job.id"
           class="relative col-start-1 row-start-1 flex min-h-[260px] w-full cursor-pointer flex-col justify-between rounded-[2rem] border border-gray-100 bg-white p-6 text-left shadow-none transition-opacity duration-500 motion-reduce:transition-none md:col-auto md:row-auto md:min-h-[400px] lg:min-h-[340px] md:p-6 lg:p-8 md:opacity-100 md:shadow-2xl md:pointer-events-auto"
-          :class="index === activeJobIndex ? 'opacity-100' : 'pointer-events-none opacity-0'"
+          :class="[
+            index === activeJobIndex ? 'opacity-100' : 'pointer-events-none opacity-0',
+            // Peu d'offres : largeur d'une colonne sur 3, centrees par le parent.
+            digitalJobs.length <= 2 ? 'md:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-4rem)/3)]' : '',
+          ]"
           @click="openModal(job)"
         >
           <div>
@@ -857,17 +821,29 @@ function goToSelectedJobDetail() {
             >
               {{ job.title }}
             </router-link>
-            <p class="mt-2 text-sm text-gray-700">{{ job.contract }} - {{ job.location }}</p>
+            <p class="mt-2 text-sm text-gray-700">{{ job.location }}</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span
+                class="rounded-full bg-accent-500/15 px-2.5 py-0.5 text-xs font-medium text-primary-900"
+              >
+                {{ job.contract }}
+              </span>
+              <span
+                class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-primary-900/70"
+              >
+                {{ job.level }}
+              </span>
+            </div>
           </div>
 
           <p class="my-4 line-clamp-2 text-sm leading-relaxed text-gray-600 md:my-6 lg:my-4">
-            {{ job.shortDescription }}
+            {{ job.description }}
           </p>
 
           <!-- badges stack tech, limite a 3 stacks. couleurs opaques : texte blanc sur vert echouait -->
           <div class="mt-4 flex flex-wrap gap-3 pr-12 sm:mt-8 lg:mt-4">
             <span
-              v-for="(stack, stackIndex) in job.stacks.slice(0, 3)"
+              v-for="(stack, stackIndex) in job.stack.slice(0, 3)"
               :key="stackIndex"
               class="rounded-full bg-accent-500 px-4 py-2 text-sm font-bold text-black"
             >
@@ -949,7 +925,7 @@ function goToSelectedJobDetail() {
         <div class="flex items-start justify-between gap-4 bg-[#000066] px-6 py-5 md:px-8">
           <div class="pr-8">
             <p class="text-xs font-semibold uppercase tracking-widest text-white/50">
-              {{ selectedJob.buTag }}
+              {{ selectedJob.category }}
             </p>
             <h2 class="mt-1 font-display text-xl font-bold text-white sm:text-2xl">
               {{ selectedJob.title }}
@@ -986,7 +962,7 @@ function goToSelectedJobDetail() {
           <!-- stacks, pas de limite ici, apercu complet -->
           <div class="mt-4 flex flex-wrap gap-2">
             <span
-              v-for="(stack, stackIndex) in selectedJob.stacks"
+              v-for="(stack, stackIndex) in selectedJob.stack"
               :key="stackIndex"
               class="rounded-full bg-accent-500 px-3 py-1 text-xs font-bold text-black"
             >
@@ -995,8 +971,7 @@ function goToSelectedJobDetail() {
           </div>
 
           <p class="mt-6 text-sm leading-relaxed text-primary-900/70">
-            Description générique présentant cette offre, le temps que la BU complète sa fiche
-            définitive.
+            {{ selectedJob.description }}
           </p>
         </div>
 

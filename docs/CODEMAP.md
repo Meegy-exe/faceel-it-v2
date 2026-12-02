@@ -34,6 +34,10 @@
  ├─→ `@/composables/useScrollReveal`
  ├─→ `@/composables/useSeo`
 
+### `src/views/OffersView.vue`
+ ├─→ `@/composables/useScrollReveal`
+ ├─→ `@/composables/useSeo`
+
 ### `src/views/CollectifView.vue`
  ├─→ `@/components/ui/ProfileCard.vue`
  ├─→ `@/components/ui/AnimatedBackground.vue`
@@ -80,6 +84,9 @@
  ├─→ `@/assets/images/photos/paintball.jpg`
  ├─→ `@/assets/images/photos/course-solo.jpg`
  ├─→ `@/assets/images/photos/fondateurs.jpg`
+
+### `src/views/OfferDetailView.vue`
+ ├─→ `@/composables/useSeo`
 
 ### `src/views/EnterpriseView.vue`
  ├─→ `@/components/ui/PartnerCarousel.vue`
@@ -129,6 +136,7 @@
  ├─→ `@/assets/images/logo-bleu.png`
  ├─→ `@/assets/images/logo-blanc.png`
  ├─→ `./types`
+ ├─→ `@/features/navigation/mainNav`
 
 ### `src/components/ui/BaseButton.vue`
  ├─→ `./types`
